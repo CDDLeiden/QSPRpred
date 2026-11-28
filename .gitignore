@@ -21,6 +21,9 @@
 /**/tutorials/tutorial_data/AR_LIGANDS_pivot.tsv
 /**/tutorials/tutorial_output
 
+# Mac stuff
+.DS_Store
+
 ### Python template
 # Byte-compiled / optimized / DLL files
 __pycache__/
@@ -160,3 +163,8 @@ dmypy.json
 
 # Cython debug symbols
 cython_debug/
+
+# Ignor lokalnich promenych
+.env
+.env.*
+!.env.example

@@ -44,75 +44,10 @@ class RepresentationMol(TabularMol):
         return filename
 
 
-class PandasRepresentationStore(
-    ParallelizedChemStore
-):
+class HierarchicalRepresentationStore(ParallelizedChemStore):
+    """Shared logic for hierarchical molecular storage."""
+
     _notJSON: ClassVar = [*ChemStore._notJSON, "representations"]
-
-    def __init__(
-            self,
-            name: str,
-            path: str,
-            chem_store: ChemStore | None = None,
-            df: pd.DataFrame | None = None,
-            store_format: str = "pkl",
-            add_rdkit: bool = False,
-            overwrite: bool = False,
-            chunk_processor: ParallelGenerator = None,
-            chunk_size: int | None = None,
-            n_jobs: int = 1,
-    ) -> None:
-        super().__init__()
-        self.storage = chem_store
-        self.rootDir = path
-        self.path = os.path.abspath(os.path.join(self.rootDir, name))
-        self.name = name
-        if df is not None:
-            raise NotImplementedError(
-                "Supplying an initial set of representations is not yet supported."
-            )
-        if overwrite:
-            logger.warning(
-                "Overwriting the representations will not clear the main storage."
-                "Run clear() on the main storage to clear it separately."
-            )
-            self.clear()
-        if not os.path.exists(self.metaFile):
-            logger.info(f"Creating new representation store at {self.baseDir}")
-            assert self.storage is not None, "Storage with molecules must be provided"
-            self.representations = PandasChemStore(
-                f"{self.name}_representations",
-                path=self.baseDir,
-                df=pd.DataFrame(
-                    columns=[
-                        self.idProp,
-                        "parent_id",
-                        self.smilesProp,
-                        "sdf"
-                    ]
-                ),
-                smiles_col=self.smilesProp,
-                add_rdkit=add_rdkit,
-                overwrite=overwrite,
-                store_format=store_format,
-                chunk_processor=chunk_processor,
-                chunk_size=chunk_size,
-                n_jobs=n_jobs,
-            )
-        else:
-            logger.info(f"Loading representation store at {self.baseDir}")
-            self.reload()
-
-    @property
-    def name(self) -> str:
-        """Name of the data set."""
-        return self._name
-
-    @name.setter
-    def name(self, value: str):
-        """Set the name of the data set."""
-        self._name = value
-        self.path = os.path.abspath(os.path.join(self.rootDir, value))
 
     @property
     def nJobs(self) -> int:
@@ -125,14 +60,6 @@ class PandasRepresentationStore(
     @property
     def chunkProcessor(self) -> ParallelGenerator:
         return self.representations.chunkProcessor
-
-    @property
-    def baseDir(self) -> str:
-        return os.path.join(self.path, self.name)
-
-    @property
-    def metaFile(self) -> str:
-        return os.path.join(self.baseDir, "meta.json")
 
     @property
     def smilesProp(self) -> str:
@@ -357,30 +284,6 @@ class PandasRepresentationStore(
         # FIXME: add checks for the parent_id and sdf properties
         return self.representations.addEntries(ids, props, raise_on_existing)
 
-    def __getstate__(self):
-        o_dict = super().__getstate__()
-        o_dict["representations"] = os.path.relpath(self.representations.save(),
-                                                    self.baseDir)
-        return o_dict
-
-    def __setstate__(self, state):
-        super().__setstate__(state)
-        self.representations = PandasChemStore.fromFile(
-            os.path.join(self.baseDir, state["representations"])
-        )
-
-    def save(self) -> str:
-        return self.toFile(self.metaFile)
-
-    def reload(self):
-        self.__dict__.update(self.fromFile(self.metaFile).__dict__)
-
-    def clear(self, files_only: bool = True):
-        """Clear the storage."""
-        self.representations.clear(files_only)
-        if os.path.exists(self.path):
-            shutil.rmtree(self.path)
-
     @property
     def chunkSize(self) -> int:
         return self.representations.chunkSize
@@ -416,3 +319,104 @@ class PandasRepresentationStore(
         """Show the number of representations for each parent molecule."""
         reps = self.representations.getDF()
         return reps.groupby("parent_id").size().to_frame("num_reps")
+
+
+class PandasRepresentationStore(HierarchicalRepresentationStore):
+    """Filesystem-backed hierarchical molecular storage."""
+
+    def __init__(
+            self,
+            name: str,
+            path: str,
+            chem_store: ChemStore | None = None,
+            df: pd.DataFrame | None = None,
+            store_format: str = "pkl",
+            add_rdkit: bool = False,
+            overwrite: bool = False,
+            chunk_processor: ParallelGenerator = None,
+            chunk_size: int | None = None,
+            n_jobs: int = 1,
+    ) -> None:
+        super().__init__()
+        self.storage = chem_store
+        self.rootDir = path
+        self.path = os.path.abspath(os.path.join(self.rootDir, name))
+        self.name = name
+        if df is not None:
+            raise NotImplementedError(
+                "Supplying an initial set of representations is not yet supported."
+            )
+        if overwrite:
+            logger.warning(
+                "Overwriting the representations will not clear the main storage."
+                "Run clear() on the main storage to clear it separately."
+            )
+            self.clear()
+        if not os.path.exists(self.metaFile):
+            logger.info(f"Creating new representation store at {self.baseDir}")
+            assert self.storage is not None, "Storage with molecules must be provided"
+            self.representations = PandasChemStore(
+                f"{self.name}_representations",
+                path=self.baseDir,
+                df=pd.DataFrame(
+                    columns=[
+                        self.idProp,
+                        "parent_id",
+                        self.smilesProp,
+                        "sdf"
+                    ]
+                ),
+                smiles_col=self.smilesProp,
+                add_rdkit=add_rdkit,
+                overwrite=overwrite,
+                store_format=store_format,
+                chunk_processor=chunk_processor,
+                chunk_size=chunk_size,
+                n_jobs=n_jobs,
+            )
+        else:
+            logger.info(f"Loading representation store at {self.baseDir}")
+            self.reload()
+
+    @property
+    def name(self) -> str:
+        """Name of the data set."""
+        return self._name
+
+    @name.setter
+    def name(self, value: str):
+        """Set the name of the data set."""
+        self._name = value
+        self.path = os.path.abspath(os.path.join(self.rootDir, value))
+
+    @property
+    def baseDir(self) -> str:
+        return os.path.join(self.path, self.name)
+
+    @property
+    def metaFile(self) -> str:
+        return os.path.join(self.baseDir, "meta.json")
+
+    def __getstate__(self):
+        o_dict = super().__getstate__()
+        o_dict["representations"] = os.path.relpath(self.representations.save(),
+                                                    self.baseDir)
+        return o_dict
+
+    def __setstate__(self, state):
+        super().__setstate__(state)
+        self.representations = PandasChemStore.fromFile(
+            os.path.join(self.baseDir, state["representations"])
+        )
+
+    def save(self) -> str:
+        return self.toFile(self.metaFile)
+
+    def reload(self):
+        self.__dict__.update(self.fromFile(self.metaFile).__dict__)
+
+    def clear(self, files_only: bool = True):
+        """Clear the storage."""
+        self.representations.clear(files_only)
+        if os.path.exists(self.path):
+            shutil.rmtree(self.path)

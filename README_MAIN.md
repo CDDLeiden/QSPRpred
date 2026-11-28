@@ -62,6 +62,12 @@ The following options are available:
 - full : include all optional dependecies (requires cupy, `pip install cupy-cudaX`,
   replace X with your [cuda version](https://docs.cupy.dev/en/stable/install.html))
 
+## PostgreSQL Storage Backends
+
+This development branch provides PostgreSQL-backed molecular, hierarchical representation and protein storage while preserving the original Pandas backends.
+
+See the [PostgreSQL Storage Documentation](README-POSTGRES.md) for architecture, installation, configuration, API examples, validation results and current limitations.
+
 ### Note on PCM Modelling
 
 If you plan to optionally use QSPRpred to calculate protein descriptors for PCM, make

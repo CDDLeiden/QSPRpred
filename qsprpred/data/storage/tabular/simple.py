@@ -175,6 +175,68 @@ class ParallelizedChemStore(
             yield result
 
 
+    @staticmethod
+    def _apply_standardizer_to_data_frame(
+            df: pd.DataFrame, smiles_prop: str, standardizer: ChemStandardizer
+    ) -> list[tuple[int, str, str]]:
+        """Apply a standardizer to the SMILES in a data frame.
+
+        Args:
+            df (pd.DataFrame): Data frame to apply the standardizer to.
+            smiles_prop (str): Name of the column containing the SMILES.
+            standardizer (ChemStandardizer): Standardizer to apply to the SMILES.
+
+        Returns:
+            (list[tuple[int, str, str]]):
+                List of tuples containing the index, standardized SMILES,
+                and original SMILES.
+        """
+        smiles = df[smiles_prop].values
+        output = []
+        for i, smi in enumerate(smiles):
+            try:
+                standardized = standardizer(smi)
+                if standardized is None:
+                    raise ChemStandardizationException(
+                        f"Standardizer {standardizer} returned None."
+                    )
+            except ChemStandardizationException:
+                logger.warning(
+                    f"Molecule refused by standardizer: {smi}. Molecule removed."
+                )
+                standardized = None
+            except Exception as e:
+                logger.error(
+                    f"Error ({e}) standardizing SMILES: {smi}. Molecule removed."
+                )
+                standardized = None
+            output.append((df.index[i], standardized, smi))
+        return output
+
+
+    @staticmethod
+    def _apply_identifier_to_data_frame(
+            df: pd.DataFrame,
+            smiles_col: str,
+            id_prop: str,
+            identifier: Callable[[str], str],
+    ) -> pd.Series:
+        """Apply an identifier to the SMILES in a data frame.
+
+        Args:
+            df (pd.DataFrame): Data frame to apply the identifier to.
+            smiles_col (str): Name of the column containing the SMILES.
+            id_prop (str): Name of the column containing the molecule IDs.
+            identifier (callable): Identifier to apply to the SMILES.
+
+        Returns:
+            (pd.Series): Series containing the identifiers.
+        """
+        identifiers = df[smiles_col].apply(identifier)
+        ids = df[id_prop]
+        return pd.Series(identifiers, index=ids)
+
+
 class PandasChemStore(ParallelizedChemStore):
     """Tabular storage for molecules. An example implementations of `ChemStore`
     that uses `PandasDataTable` to store the data.
@@ -499,44 +561,6 @@ class PandasChemStore(ParallelizedChemStore):
         name = name or repr(df)
         return cls(*args, df=df, name=name, **kwargs)
 
-    @staticmethod
-    def _apply_standardizer_to_data_frame(
-            df: pd.DataFrame, smiles_prop: str, standardizer: ChemStandardizer
-    ) -> list[tuple[int, str, str]]:
-        """Apply a standardizer to the SMILES in a data frame.
-
-        Args:
-            df (pd.DataFrame): Data frame to apply the standardizer to.
-            smiles_prop (str): Name of the column containing the SMILES.
-            standardizer (ChemStandardizer): Standardizer to apply to the SMILES.
-
-        Returns:
-            (list[tuple[int, str, str]]):
-                List of tuples containing the index, standardized SMILES,
-                and original SMILES.
-        """
-        smiles = df[smiles_prop].values
-        output = []
-        for i, smi in enumerate(smiles):
-            try:
-                standardized = standardizer(smi)
-                if standardized is None:
-                    raise ChemStandardizationException(
-                        f"Standardizer {standardizer} returned None."
-                    )
-            except ChemStandardizationException:
-                logger.warning(
-                    f"Molecule refused by standardizer: {smi}. Molecule removed."
-                )
-                standardized = None
-            except Exception as e:
-                logger.error(
-                    f"Error ({e}) standardizing SMILES: {smi}. Molecule removed."
-                )
-                standardized = None
-            output.append((df.index[i], standardized, smi))
-        return output
-
     def _remove_duplicates_from_table(self, pd_table: PandasDataTable, ids: pd.Series):
         """Remove duplicates from the table using a list of identifiers.
 
@@ -586,28 +610,6 @@ class PandasChemStore(ParallelizedChemStore):
                     f"{ids}, {orig_smiles}"
                 )
                 pd_table.dropEntries(overlap, ignore_missing=True)
-
-    @staticmethod
-    def _apply_identifier_to_data_frame(
-            df: pd.DataFrame,
-            smiles_col: str,
-            id_prop: str,
-            identifier: Callable[[str], str],
-    ) -> pd.Series:
-        """Apply an identifier to the SMILES in a data frame.
-
-        Args:
-            df (pd.DataFrame): Data frame to apply the identifier to.
-            smiles_col (str): Name of the column containing the SMILES.
-            id_prop (str): Name of the column containing the molecule IDs.
-            identifier (callable): Identifier to apply to the SMILES.
-
-        Returns:
-            (pd.Series): Series containing the identifiers.
-        """
-        identifiers = df[smiles_col].apply(identifier)
-        ids = df[id_prop]
-        return pd.Series(identifiers, index=ids)
 
     def addEntries(
             self,
