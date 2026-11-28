@@ -20,7 +20,7 @@ class PostgresRepresentationStore(HierarchicalRepresentationStore):
     def __init__(
         self,
         name: str,
-        chem_store: PostgresChemStore,
+        chem_store: "PostgresChemStore | PostgresRepresentationStore",
         table_name: str | None = None,
         create: bool = True,
         overwrite: bool = False,
@@ -30,12 +30,28 @@ class PostgresRepresentationStore(HierarchicalRepresentationStore):
     ):
         super().__init__()
 
-        if not isinstance(chem_store, PostgresChemStore):
+        if not isinstance(
+            chem_store,
+            (PostgresChemStore, PostgresRepresentationStore),
+        ):
             raise TypeError(
-                "A PostgreSQL parent ChemStore is required."
+                "A PostgreSQL parent ChemStore or "
+                "RepresentationStore is required."
             )
 
-        if chem_store.runId is None:
+        parent_backend = (
+            chem_store.representations
+            if isinstance(chem_store, PostgresRepresentationStore)
+            else chem_store
+        )
+
+        self._hierarchy_depth = (
+            getattr(chem_store, "_hierarchy_depth", 1) + 1
+            if isinstance(chem_store, PostgresRepresentationStore)
+            else 1
+        )
+
+        if parent_backend.runId is None:
             raise ValueError(
                 "Hierarchical PostgreSQL storage requires a run_id."
             )
@@ -49,22 +65,24 @@ class PostgresRepresentationStore(HierarchicalRepresentationStore):
 
         table_name = table_name or default_table
 
-        if table_name == chem_store.tableName:
+        if table_name == parent_backend.tableName:
             raise ValueError(
                 "Parent and representation tables must differ."
             )
 
         self.representations = PostgresChemStore(
             name=f"{name}_representations",
-            connection_string=chem_store.connectionString,
-            schema=chem_store.schema,
+            connection_string=parent_backend.connectionString,
+            schema=parent_backend.schema,
             table_name=table_name,
-            run_id=chem_store.runId,
+            run_id=parent_backend.runId,
             smiles_col=chem_store.smilesProp,
             id_col=chem_store.idProp,
-            identifier=IndexIdentifier(zfill=20),
+            identifier=IndexIdentifier(
+                zfill=20 + 4 * (self._hierarchy_depth - 1)
+            ),
             standardizer=None,
-            use_rdkit_cartridge=chem_store.useRdkitCartridge,
+            use_rdkit_cartridge=parent_backend.useRdkitCartridge,
             create=create,
             chunk_processor=chunk_processor,
             chunk_size=chunk_size,
@@ -147,9 +165,18 @@ class PostgresRepresentationStore(HierarchicalRepresentationStore):
             raise ValueError("Cycle in molecular hierarchy.")
 
         visited = visited | {mol.id}
+
+        existing = list(mol.representations or [])
         children = self._children(mol.id)
 
-        for child in children:
+        existing_ids = {child.id for child in existing}
+
+        if existing_ids.intersection(child.id for child in children):
+            raise ValueError("Representation ID collision.")
+
+        combined = existing + children
+
+        for child in combined:
             child.parent = mol
 
             if recursive:
@@ -159,7 +186,7 @@ class PostgresRepresentationStore(HierarchicalRepresentationStore):
                     visited=visited,
                 )
 
-        return children or None
+        return combined or None
 
     def getRepresentations(
         self,
@@ -180,10 +207,24 @@ class PostgresRepresentationStore(HierarchicalRepresentationStore):
         mol.representations = self._attach_children(mol)
 
         if isinstance(mol, RepresentationMol):
-            parent = self._find_mol(mol.props["parent_id"])
-            mol.parent = parent
+            parent_id = mol.props["parent_id"]
+            if mol.parent is None:
+                mol.parent = self._find_mol(parent_id)
 
         return mol
+
+    def iterMols(self):
+        for mol_id in self.storage.getMolIDs():
+            yield self.getMol(mol_id)
+
+    def iterChunks(self, size=None, on_props=None, chunk_type="mol"):
+        for chunk in self.storage.iterChunks(
+            size, on_props, chunk_type
+        ):
+            if chunk_type == "mol":
+                for mol in chunk:
+                    mol.representations = self._attach_children(mol)
+            yield chunk
 
     def _validate_representations(self, props, count):
         if props is None:
