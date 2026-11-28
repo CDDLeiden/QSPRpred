@@ -13,6 +13,9 @@ from qsprpred.data.storage.tabular.stored_mol import TabularMol
 from qsprpred.utils.parallel import MultiprocessingJITGenerator, ParallelGenerator
 
 
+from .id_allocator import PostgresIDAllocator
+
+
 class PostgresChemStore(ParallelizedChemStore):
     """PostgreSQL-backed ChemStore implementation.
 
@@ -223,6 +226,7 @@ class PostgresChemStore(ParallelizedChemStore):
         with self._connect() as conn:
             with conn.cursor() as cur:
                 self._ensure_test_run_registry(cur)
+                PostgresIDAllocator(self.schema).ensure_storage(cur)
 
                 if self.useRdkitCartridge:
                     cur.execute("CREATE EXTENSION IF NOT EXISTS rdkit;")
@@ -283,6 +287,12 @@ class PostgresChemStore(ParallelizedChemStore):
                         ON {self._qualified_table()}(run_id);
                         """
                     )
+                if self.useRdkitCartridge:
+                    cur.execute(f"""
+                        CREATE INDEX IF NOT EXISTS idx_{self.tableName}_mol
+                        ON {self._qualified_table()} USING GIST(mol);
+                    """)
+
             conn.commit()
 
     def _row_to_mol(self, row) -> TabularMol:
@@ -368,6 +378,66 @@ class PostgresChemStore(ParallelizedChemStore):
                 props = EXCLUDED.props;
         """
 
+    def _reserve_technical_ids(self, cursor, count: int):
+        """Reserve persistent numeric IDs for the current storage."""
+        allocator = PostgresIDAllocator(self.schema)
+
+        # Acquire the counter lock before inspecting existing IDs.
+        allocator.reserve(
+            cursor, self.tableName, self.runId, 1
+        )
+
+        query = f"""
+            SELECT COALESCE(MAX(id::numeric), 0)
+            FROM {self._qualified_table()}
+            WHERE id ~ '^[0-9]+$'
+        """
+
+        params = ()
+
+        if self.runId is not None:
+            query += " AND run_id = %s"
+            params = (self.runId,)
+
+        cursor.execute(query, params)
+        minimum_id = int(cursor.fetchone()[0])
+
+        # Reuse the locked counter without consuming an extra ID.
+        from psycopg import sql
+
+        cursor.execute(
+            sql.SQL("""
+                UPDATE {}.chemstore_id_counters
+                SET last_id = last_id - 1
+                WHERE table_name = %s AND run_scope = %s
+            """).format(sql.Identifier(self.schema)),
+            (
+                self.tableName,
+                allocator.scope(self.runId),
+            ),
+        )
+
+        return allocator.reserve(
+            cursor,
+            self.tableName,
+            self.runId,
+            count,
+            minimum_id=minimum_id,
+        )
+
+    def _insert_mols_sql(self) -> str:
+        """Insert molecules while preserving existing records."""
+        sql = self._insert_sql(True).strip().rstrip(";")
+
+        conflict_key = (
+            "id" if self.runId is None else "run_id, id"
+        )
+
+        return (
+            f"{sql} ON CONFLICT ({conflict_key}) "
+            "DO NOTHING;"
+        )
+
     def addMols(
             self,
             smiles: Iterable[str],
@@ -378,16 +448,88 @@ class PostgresChemStore(ParallelizedChemStore):
     ) -> list[TabularMol]:
         smiles = list(smiles)
         props = props or {}
+
+        for key, values in props.items():
+            if len(values) != len(smiles):
+                raise ValueError(
+                    f"Property '{key}' must have the same length as smiles."
+                )
+
+        if not smiles:
+            return []
+
         library = library or f"{self.name}_library"
+        prepared = list(enumerate(smiles))
+
+        if self.standardizer is not None:
+            df = pd.DataFrame({self.smilesProp: smiles})
+
+            standardized = self._apply_standardizer_to_data_frame(
+                df,
+                self.smilesProp,
+                self.standardizer,
+            )
+
+            prepared = [
+                (idx, smi)
+                for idx, smi, original in standardized
+                if smi is not None
+            ]
+
+        if not prepared:
+            return []
+
+        identifier_df = pd.DataFrame({
+            self.smilesProp: [smi for _, smi in prepared],
+            self.idProp: [idx for idx, _ in prepared],
+        }).set_index(self.idProp, drop=False)
+
         inserted_ids = []
-        sql = self._insert_sql(raise_on_existing)
+        technical_ids = isinstance(self.identifier, IndexIdentifier)
 
         with self._connect() as conn:
             with conn.cursor() as cur:
-                for idx, smi in enumerate(smiles):
-                    mol_id = self.identifier(smi)
+                identifier = self.identifier
+
+                if technical_ids:
+                    reserved = iter(
+                        self._reserve_technical_ids(
+                            cur, len(prepared)
+                        )
+                    )
+
+                    def identifier(smiles):
+                        return str(next(reserved)).zfill(
+                            self.identifier.zfill
+                        )
+
+                identifiers = self._apply_identifier_to_data_frame(
+                    identifier_df,
+                    self.smilesProp,
+                    self.idProp,
+                    identifier,
+                )
+
+                identifiers = identifiers[
+                    ~identifiers.duplicated(keep="first")
+                ]
+
+                sql = (
+                    self._insert_sql(True)
+                    if technical_ids
+                    else self._insert_mols_sql()
+                )
+
+                for idx, smi in prepared:
+                    if idx not in identifiers.index:
+                        continue
+
+                    original_smi = smiles[idx]
+
+                    mol_id = identifiers.loc[idx]
 
                     row_props = {key: values[idx] for key, values in props.items()}
+                    row_props.setdefault(self.originalSmilesProp, original_smi)
                     row_props[self.idProp] = mol_id
                     row_props[self.smilesProp] = smi
                     if self.runId is not None:
@@ -406,7 +548,8 @@ class PostgresChemStore(ParallelizedChemStore):
                         )
 
                     cur.execute(sql, params)
-                    inserted_ids.append(mol_id)
+                    if cur.rowcount == 1:
+                        inserted_ids.append(mol_id)
 
             conn.commit()
 
@@ -426,6 +569,25 @@ class PostgresChemStore(ParallelizedChemStore):
 
         with self._connect() as conn:
             with conn.cursor() as cur:
+
+                allocator = PostgresIDAllocator(self.schema)
+
+                numeric_ids = [
+                    int(str(mol_id))
+                    for mol_id in ids
+                    if str(mol_id).isascii()
+                    and str(mol_id).isdigit()
+                ]
+
+                if numeric_ids:
+                    allocator.reserve(
+                        cur,
+                        self.tableName,
+                        self.runId,
+                        1,
+                        minimum_id=max(numeric_ids),
+                    )
+
                 for idx, mol_id in enumerate(ids):
                     smi = smiles_values[idx]
                     row_props = {key: values[idx] for key, values in props.items()}
@@ -583,23 +745,86 @@ class PostgresChemStore(ParallelizedChemStore):
         df = pd.DataFrame(records)
         return df.set_index(self.idProp, drop=False)
 
-    def getProperty(self, name: str, ids: list[str] | None = None) -> pd.Series:
-        df = self.getDF()
+    def getProperty(
+            self,
+            name: str,
+            ids: list[str] | None = None,
+    ) -> pd.Series:
+        """Retrieve a single property directly from PostgreSQL."""
+        columns = {
+            self.idProp: "id",
+            self.smilesProp: "smiles",
+            "library": "library",
+        }
+
+        if self.runId is not None:
+            columns["run_id"] = "run_id"
+
+        params = []
+        conditions = []
+
+        if name in columns:
+            expression = f"to_jsonb({columns[name]})"
+        else:
+            expression = "(props -> %s)"
+            params.append(name)
+
+        if self.runId is not None:
+            conditions.append("run_id = %s")
+            params.append(self.runId)
 
         if ids is not None:
-            df = df[df[self.idProp].isin(ids)]
+            conditions.append("id = ANY(%s)")
+            params.append(list(ids))
 
-        if name == self.idProp:
-            return pd.Series(df[self.idProp].values, index=df[self.idProp], name=name)
+        where = (
+            "WHERE " + " AND ".join(conditions)
+            if conditions else ""
+        )
 
-        if name == self.smilesProp:
-            return pd.Series(df[self.smilesProp].values, index=df[self.idProp],
-                             name=name)
+        query = f"""
+            SELECT id, {expression}
+            FROM {self._qualified_table()}
+            {where}
+            ORDER BY id;
+        """
 
-        if name not in df.columns:
-            return pd.Series(index=pd.Index([], name=self.idProp), name=name)
+        with self._connect() as conn:
+            with conn.cursor() as cur:
+                cur.execute(query, tuple(params))
+                rows = cur.fetchall()
 
-        return pd.Series(df[name].values, index=df[self.idProp], name=name)
+        if name not in columns:
+            if not any(value is not None for _, value in rows):
+                with self._connect() as conn:
+                    with conn.cursor() as cur:
+                        conditions = ["jsonb_exists(props, %s)"]
+                        params = [name]
+
+                        if self.runId is not None:
+                            conditions.append("run_id = %s")
+                            params.append(self.runId)
+
+                        where = " AND ".join(conditions)
+
+                        cur.execute(
+                            f"SELECT EXISTS (SELECT 1 FROM "
+                            f"{self._qualified_table()} WHERE {where})",
+                            tuple(params),
+                        )
+
+                        if not cur.fetchone()[0]:
+                            rows = []
+
+        return pd.Series(
+            [value for _, value in rows],
+            index=pd.Index(
+                [mol_id for mol_id, _ in rows],
+                name=self.idProp,
+            ),
+            name=name,
+        )
+
 
     def getProperties(self) -> list[str]:
         df = self.getDF()
@@ -676,15 +901,20 @@ class PostgresChemStore(ParallelizedChemStore):
             self,
             subset: Iterable[str],
             ids: Iterable[str] | None = None,
+            name: str | None = None,
     ):
-        df = self.getDF()
+        """Create a molecule subset without loading the full table."""
+        selected_ids = (
+            list(self.getMolIDs())
+            if ids is None
+            else list(ids)
+        )
 
-        if ids is None:
-            ids = list(df[self.idProp])
-        else:
-            ids = list(ids)
+        return self._clone_with_ids(
+            selected_ids,
+            name or f"{self.tableName}_subset",
+        )
 
-        return self._clone_with_ids(ids, f"{self.tableName}_subset")
 
     def iterChunks(
             self,
@@ -765,6 +995,11 @@ class PostgresChemStore(ParallelizedChemStore):
         ids = list(ids)
         subset_name = self._safe_sql_identifier(name or f"{self.tableName}_subset")
 
+        if subset_name.lower() == self.tableName.lower():
+            raise ValueError(
+                "Subset table must differ from source table."
+            )
+
         subset_store = PostgresChemStore(
             name=f"{self.name}_subset",
             connection_string=self.connectionString,
@@ -780,13 +1015,19 @@ class PostgresChemStore(ParallelizedChemStore):
             chunk_size=self.chunkSize,
             n_jobs=self.nJobs,
         )
-        subset_store.clear()
-
-        if not ids:
-            return subset_store
-
         with self._connect() as conn:
             with conn.cursor() as cur:
+                if self.runId is None:
+                    cur.execute(
+                        f"DELETE FROM {subset_store._qualified_table()}"
+                    )
+                else:
+                    cur.execute(
+                        f"DELETE FROM {subset_store._qualified_table()} "
+                        "WHERE run_id = %s",
+                        (self.runId,),
+                    )
+
                 if self.runId is None:
                     cur.execute(
                         f"""
@@ -828,23 +1069,76 @@ class PostgresChemStore(ParallelizedChemStore):
             prop_name: str,
             values: list[float | int | str],
             exact: bool = False,
-    ):
-        df = self.getDF()
+            name: str | None = None,
+    ) -> "PostgresChemStore":
+        """Search molecule properties directly in PostgreSQL."""
+        if not values:
+            raise ValueError("No values provided for the search.")
 
-        if prop_name not in df.columns:
-            return self._clone_with_ids([], f"{self.tableName}_property_searched")
+        value_type = type(values[0])
 
-        if exact:
-            matched = df[df[prop_name].isin(values)]
+        if not all(isinstance(x, value_type) for x in values):
+            raise ValueError(
+                "Inconsistent types in the query list."
+            )
+
+        if value_type not in (str, int, float):
+            raise ValueError("Unsupported property value type.")
+
+        subset_name = name or f"{self.tableName}_property_searched"
+
+        columns = {
+            self.idProp: "id",
+            self.smilesProp: "smiles",
+            "library": "library",
+        }
+
+        if self.runId is not None:
+            columns["run_id"] = "run_id"
+
+        params = []
+
+        if prop_name in columns:
+            expression = f"to_jsonb({columns[prop_name]})"
         else:
-            mask = pd.Series(False, index=df.index)
-            for value in values:
-                mask = mask | df[prop_name].astype(str).str.contains(str(value),
-                                                                     na=False)
-            matched = df[mask]
+            expression = "(props -> %s)"
+            params.append(prop_name)
 
-        ids = list(matched[self.idProp])
-        return self._clone_with_ids(ids, f"{self.tableName}_property_searched")
+        if value_type in (int, float) or exact:
+            condition = "property_value = ANY(%s::jsonb[])"
+            params.append([json.dumps(value) for value in values])
+        else:
+            condition = """
+                jsonb_typeof(property_value) = 'string'
+                AND (property_value #>> '{}') ~ ANY(%s::text[])
+            """
+            params.append(values)
+
+        scope = ""
+
+        if self.runId is not None:
+            scope = "WHERE run_id = %s"
+            params.insert(1 if prop_name not in columns else 0,
+                          self.runId)
+
+        query = f"""
+            SELECT id
+            FROM (
+                SELECT id, {expression} AS property_value
+                FROM {self._qualified_table()}
+                {scope}
+            ) AS candidates
+            WHERE {condition}
+            ORDER BY id;
+        """
+
+        with self._connect() as conn:
+            with conn.cursor() as cur:
+                cur.execute(query, tuple(params))
+                ids = [row[0] for row in cur.fetchall()]
+
+        return self._clone_with_ids(ids, subset_name)
+
 
     def searchWithSMARTS(
             self,
@@ -878,6 +1172,13 @@ class PostgresChemStore(ParallelizedChemStore):
 
         with self._connect() as conn:
             with conn.cursor() as cur:
+
+                cur.execute(
+                    "SELECT set_config("
+                    "'rdkit.do_chiral_sss', %s, true);",
+                    ("true" if use_chirality else "false",),
+                )
+
                 for pattern in patterns:
                     cur.execute("SELECT is_valid_smarts(%s);", (pattern,))
                     is_valid = cur.fetchone()[0]
@@ -929,3 +1230,20 @@ class PostgresChemStore(ParallelizedChemStore):
             "use_rdkit_cartridge": [self.useRdkitCartridge],
             "mol_count": [self.getMolCount()],
         })
+
+    def __getstate__(self):
+        state = {
+            key: value
+            for key, value in self.__dict__.items()
+            if key not in self._notJSON
+            and key != "connectionString"
+        }
+        return state
+
+    def __setstate__(self, state):
+        import os
+
+        state = dict(state)
+        state.pop("connectionString", None)
+        self.__dict__.update(state)
+        self.connectionString = os.environ["QSPR_POSTGRES_DSN"]
