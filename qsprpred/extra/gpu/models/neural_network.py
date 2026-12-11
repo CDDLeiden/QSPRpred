@@ -508,3 +508,163 @@ class STFullyConnected(Base):
         else:
             y = self.activation(self.fc3(y))
         return y
+
+
+class HiddenSizesFullyConnected(STFullyConnected):
+    """Single task DNN classification/regression model with explicit layer widths.
+
+    `STFullyConnected` has two or three hidden layers set by `neurons_h1`,
+    `neurons_hx` and `extra_layer`. This model takes the width of every hidden layer
+    as a list instead, so it can express any fully connected topology, such as the
+    4000-2000-1000 network of Lenselink et al. (2017). Dropout is applied after
+    every hidden layer during training.
+
+    Pass it to `DNNModel` through the `alg` argument:
+
+        DNNModel(..., alg=HiddenSizesFullyConnected,
+                 parameters={"hidden_sizes": [4000, 2000, 1000]})
+
+    Attributes:
+        hidden_sizes (list[int] | None):
+            width of each hidden layer; if `None`, the topology defined by
+            `neurons_h1`, `neurons_hx` and `extra_layer` is used
+        hidden_layers (torch.nn.ModuleList): the hidden fully connected layers
+        output_layer (torch.nn.Module): the output layer
+    """
+    def __init__(
+        self,
+        n_dim,
+        n_class,
+        device,
+        gpus,
+        n_epochs=100,
+        lr=None,
+        batch_size=256,
+        patience=50,
+        tol=0,
+        is_reg=True,
+        neurons_h1=256,
+        neurons_hx=128,
+        extra_layer=False,
+        hidden_sizes=None,
+        dropout_frac=0.25,
+        random_state=None,
+    ):
+        """Initialize the HiddenSizesFullyConnected model.
+
+        Args:
+            n_dim (int):
+                the No. of columns (features) for input tensor
+            n_class (int):
+                the No. of columns (classes) for output tensor.
+            device (torch.cude):
+                device to run the model on
+            gpus (list):
+                list of gpu ids to run the model on
+            n_epochs (int):
+                max number of epochs
+            lr (float):
+                neural net learning rate
+            batch_size (int):
+                batch size
+            patience (int):
+                number of epochs to wait before early stop if no progress on
+                validation set score, if patience = -1, always train to n_epochs
+            tol (float):
+                minimum absolute improvement of loss necessary to
+                count as progress on best validation score
+            is_reg (bool, optional):
+                Regression model (True) or Classification model (False)
+            neurons_h1 (int):
+                number of neurons in first hidden layer,
+                only used if `hidden_sizes` is `None`
+            neurons_hx (int):
+                number of neurons in other hidden layers,
+                only used if `hidden_sizes` is `None`
+            extra_layer (bool):
+                add third hidden layer, only used if `hidden_sizes` is `None`
+            hidden_sizes (list[int], optional):
+                width of each hidden layer, e.g. `[4000, 2000, 1000]`
+            dropout_frac (float):
+                dropout fraction
+            random_state (int, optional):
+                random seed
+        """
+        # set before the parent's initializer, which builds the layers
+        self.hidden_sizes = list(hidden_sizes) if hidden_sizes else None
+        self.hidden_layers = None
+        self.output_layer = None
+        super().__init__(
+            n_dim,
+            n_class,
+            device,
+            gpus,
+            n_epochs=n_epochs,
+            lr=lr,
+            batch_size=batch_size,
+            patience=patience,
+            tol=tol,
+            is_reg=is_reg,
+            neurons_h1=neurons_h1,
+            neurons_hx=neurons_hx,
+            extra_layer=extra_layer,
+            dropout_frac=dropout_frac,
+            random_state=random_state,
+        )
+
+    def getHiddenSizes(self) -> list[int]:
+        """Return the width of each hidden layer of the network.
+
+        Returns:
+            list[int]: `hidden_sizes`, or the widths given by `neurons_h1`,
+                `neurons_hx` and `extra_layer` if `hidden_sizes` is not set
+        """
+        if self.hidden_sizes:
+            return list(self.hidden_sizes)
+        sizes = [self.neurons_h1, self.neurons_hx]
+        if self.extra_layer:
+            sizes.append(self.neurons_hx)
+        return sizes
+
+    def initModel(self):
+        """Define the layers of the model."""
+        dims = [self.n_dim, *self.getHiddenSizes()]
+        self.dropout = nn.Dropout(self.dropout_frac)
+        self.hidden_layers = nn.ModuleList(
+            [nn.Linear(dims[i], dims[i + 1]) for i in range(len(dims) - 1)]
+        )
+        self.output_layer = nn.Linear(dims[-1], self.n_class)
+        if self.is_reg:
+            # loss function for regression
+            self.criterion = nn.MSELoss()
+        elif self.n_class == 1:
+            # loss and activation function of output layer for binary classification
+            self.criterion = nn.BCELoss()
+            self.activation = nn.Sigmoid()
+        else:
+            # loss and activation function of output layer for multiple classification
+            self.criterion = nn.CrossEntropyLoss()
+            self.activation = nn.Softmax(dim=1)
+
+    def forward(self, X, is_train=False) -> torch.Tensor:
+        """Invoke the class directly as a function.
+
+        Args:
+            X (FloatTensor):
+                m X n FloatTensor, m is the No. of samples, n is
+                the No. of features.
+            is_train (bool, optional):
+                is it invoked during training process (True) or
+                just for prediction (False)
+        Returns:
+            y (FloatTensor): m X n FloatTensor, m is the No. of samples,
+                n is the No. of classes
+        """
+        y = X
+        for layer in self.hidden_layers:
+            y = f.relu(layer(y))
+            if is_train:
+                y = self.dropout(y)
+        if self.is_reg:
+            return self.output_layer(y)
+        return self.activation(self.output_layer(y))

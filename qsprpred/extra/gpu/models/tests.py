@@ -22,7 +22,10 @@ from ....benchmarks import BenchmarkRunner
 from ....benchmarks.tests import BenchMarkTestCase
 from ....extra.gpu.models.chemprop import ChempropModel
 from ....extra.gpu.models.dnn import DNNModel
-from ....extra.gpu.models.neural_network import STFullyConnected
+from ....extra.gpu.models.neural_network import (
+    HiddenSizesFullyConnected,
+    STFullyConnected,
+)
 from ....models import Assessor, SklearnMetrics, SklearnModel
 from ....models.monitors import BaseMonitor, FileMonitor, ListMonitor
 from ....utils.parallel import ThreadsJITGenerator
@@ -154,6 +157,12 @@ class NeuralNet(ModelDataSetsPathMixIn, ModelCheckMixIn, TestCase):
                     TargetTasks.MULTICLASS,
                     [0, 1, 10, 1100],
                 ),
+                (
+                    HiddenSizesFullyConnected,
+                    "HiddenSizesFullyConnected",
+                    TargetTasks.SINGLECLASS,
+                    [6.5],
+                ),
             )
         ] + [
             (
@@ -164,7 +173,15 @@ class NeuralNet(ModelDataSetsPathMixIn, ModelCheckMixIn, TestCase):
                 th,
                 random_state,
             ) for alg, alg_name, task, th in
-            ((STFullyConnected, "STFullyConnected", TargetTasks.REGRESSION, None), )
+            (
+                (STFullyConnected, "STFullyConnected", TargetTasks.REGRESSION, None),
+                (
+                    HiddenSizesFullyConnected,
+                    "HiddenSizesFullyConnected",
+                    TargetTasks.REGRESSION,
+                    None,
+                ),
+            )
             for random_state in ([None], [1, 42], [42, 42])
         ]
     )
@@ -226,6 +243,38 @@ class NeuralNet(ModelDataSetsPathMixIn, ModelCheckMixIn, TestCase):
             )
         else:
             self.predictorTest(predictor, dataset=dataset)
+
+
+class TestHiddenSizesFullyConnected(TestCase):
+    """Test the layer layout of HiddenSizesFullyConnected."""
+
+    @staticmethod
+    def layerShapes(net: HiddenSizesFullyConnected) -> list[tuple[int, int]]:
+        """Return the (in, out) sizes of the hidden and output layers."""
+        layers = [*net.hidden_layers, net.output_layer]
+        return [(layer.in_features, layer.out_features) for layer in layers]
+
+    def testHiddenSizes(self):
+        """Test that the hidden layers follow `hidden_sizes`."""
+        net = HiddenSizesFullyConnected(
+            10, 1, torch.device("cpu"), [], hidden_sizes=[8, 6, 4]
+        )
+        self.assertEqual(self.layerShapes(net), [(10, 8), (8, 6), (6, 4), (4, 1)])
+        self.assertEqual(net.get_params()["hidden_sizes"], [8, 6, 4])
+        self.assertEqual(net(torch.rand(3, 10)).shape, (3, 1))
+        net.set_params(hidden_sizes=[5])
+        self.assertEqual(self.layerShapes(net), [(10, 5), (5, 1)])
+
+    def testDefaultTopology(self):
+        """Test the fallback to the `STFullyConnected` topology."""
+        net = HiddenSizesFullyConnected(
+            10, 3, torch.device("cpu"), [], is_reg=False, extra_layer=True
+        )
+        self.assertIsNone(net.get_params()["hidden_sizes"])
+        self.assertEqual(
+            self.layerShapes(net), [(10, 256), (256, 128), (128, 128), (128, 3)]
+        )
+        self.assertEqual(net(torch.rand(2, 10)).shape, (2, 3))
 
 
 class ChemPropTest(ModelDataSetsPathMixIn, ModelCheckMixIn, TestCase):
