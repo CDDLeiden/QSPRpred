@@ -1,6 +1,7 @@
 import numpy as np
 from parameterized import parameterized
 from rdkit.Chem import Descriptors
+from sklearn.ensemble import RandomForestClassifier
 
 from .fingerprints import MorganFP
 from .sets import (
@@ -13,6 +14,7 @@ from .sets import (
 )
 from ..processing.feature_filters import LowVarianceFilter, HighCorrelationFilter
 from ..processing.pipeline import DatasetPipeline
+from ... import TargetTasks
 from ...data import RandomSplit
 from ...models import SklearnModel
 from ...utils.testing.base import QSPRTestCase
@@ -121,12 +123,23 @@ class TestDescriptorSets(DataSetsPathMixIn, QSPRTestCase):
 
     def testPredictorDescriptor(self):
         """Test the PredictorDesc descriptor set."""
-        # give path to saved model parameters
-        meta_path = (
-            f"{self.inputBasePath}/test_predictor/"
-            f"RFC_SINGLECLASS/RFC_SINGLECLASS_meta.json"
+        # train a small classifier to use as the descriptor's predictor
+        train_set = self.createLargeTestDataSet(
+            f"{self.__class__.__name__}_predictor",
+            target_props=[{
+                "name": "CL",
+                "task": TargetTasks.SINGLECLASS,
+                "th": [6.5],
+            }],
         )
-        model = SklearnModel.fromFile(meta_path)
+        model = SklearnModel(
+            base_dir=f"{self.generatedPath}/models",
+            alg=RandomForestClassifier,
+            name="RFC_SINGLECLASS",
+            parameters={"n_estimators": 10},
+            random_state=42,
+        )
+        model.fitDataset(train_set, pipeline=self.getDefaultPrep())
         desc_calc = PredictorDesc(model)
         self.dataset.addDescriptors([desc_calc])
         self.assertEqual(self.dataset.getDescriptors().shape, (len(self.dataset), 1))
