@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>qsprpred.data.descriptors.tests &mdash; QSPRpred 4.0.0a4.dev11+g21e769c4b documentation</title>
+  <title>qsprpred.data.descriptors.tests &mdash; QSPRpred 4.0.0a4.dev15+g98b04dad8 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=19f00094" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=95c83b7e" />
@@ -16,7 +16,7 @@
   
         <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
         <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-        <script src="../../../../_static/documentation_options.js?v=93e96b13"></script>
+        <script src="../../../../_static/documentation_options.js?v=dc0d78b4"></script>
         <script src="../../../../_static/doctools.js?v=9a2dae69"></script>
         <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
         <script>
@@ -53,7 +53,7 @@
             QSPRpred
           </a>
               <div class="version">
-                v4.0.0a4.dev11+g21e769c4b
+                v4.0.0a4.dev15+g98b04dad8
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
@@ -98,12 +98,14 @@
              
   <h1>Source code for qsprpred.data.descriptors.tests</h1><div class="highlight"><pre>
 <span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">parameterized</span><span class="w"> </span><span class="kn">import</span> <span class="n">parameterized</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">rdkit.Chem</span><span class="w"> </span><span class="kn">import</span> <span class="n">Descriptors</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.ensemble</span><span class="w"> </span><span class="kn">import</span> <span class="n">RandomForestClassifier</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">.fingerprints</span><span class="w"> </span><span class="kn">import</span> <span class="n">MorganFP</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.sets</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">DataFrameDescriptorSet</span><span class="p">,</span>
     <span class="n">DrugExPhyschem</span><span class="p">,</span>
     <span class="n">PredictorDesc</span><span class="p">,</span>
     <span class="n">RDKitDescs</span><span class="p">,</span>
@@ -279,6 +281,23 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">dataset</span><span class="o">.</span><span class="n">getDescriptors</span><span class="p">()</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">dataset</span><span class="p">),</span> <span class="mi">128</span><span class="p">))</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">assertTrue</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">dataset</span><span class="o">.</span><span class="n">getDescriptors</span><span class="p">()</span><span class="o">.</span><span class="n">any</span><span class="p">()</span><span class="o">.</span><span class="n">any</span><span class="p">())</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">assertTrue</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">dataset</span><span class="o">.</span><span class="n">getDescriptors</span><span class="p">()</span><span class="o">.</span><span class="n">any</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="TestDescriptorSets.testDataFrameRepeatedKeys">
+<a class="viewcode-back" href="../../../../api/qsprpred.data.descriptors.html#qsprpred.data.descriptors.tests.TestDescriptorSets.testDataFrameRepeatedKeys">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">testDataFrameRepeatedKeys</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Test that molecules sharing a joining key get the same descriptors."""</span>
+        <span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"TARGET"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"T1"</span><span class="p">,</span> <span class="s2">"T2"</span><span class="p">],</span> <span class="s2">"d1"</span><span class="p">:</span> <span class="p">[</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">],</span> <span class="s2">"d2"</span><span class="p">:</span> <span class="p">[</span><span class="mf">3.0</span><span class="p">,</span> <span class="mf">4.0</span><span class="p">]})</span>
+        <span class="n">desc_set</span> <span class="o">=</span> <span class="n">DataFrameDescriptorSet</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="n">joining_cols</span><span class="o">=</span><span class="p">[</span><span class="s2">"TARGET"</span><span class="p">])</span>
+        <span class="n">targets</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"T1"</span><span class="p">,</span> <span class="s2">"T2"</span><span class="p">,</span> <span class="s2">"T1"</span><span class="p">,</span> <span class="s2">"T1"</span><span class="p">,</span> <span class="s2">"T2"</span><span class="p">]</span>
+        <span class="n">values</span> <span class="o">=</span> <span class="n">desc_set</span><span class="o">.</span><span class="n">getDescriptors</span><span class="p">([],</span> <span class="p">{</span><span class="s2">"TARGET"</span><span class="p">:</span> <span class="n">targets</span><span class="p">})</span>
+        <span class="n">expected</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">3.0</span><span class="p">]</span> <span class="k">if</span> <span class="n">t</span> <span class="o">==</span> <span class="s2">"T1"</span> <span class="k">else</span> <span class="p">[</span><span class="mf">2.0</span><span class="p">,</span> <span class="mf">4.0</span><span class="p">]</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">targets</span><span class="p">])</span>
+        <span class="n">np</span><span class="o">.</span><span class="n">testing</span><span class="o">.</span><span class="n">assert_array_equal</span><span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="n">expected</span><span class="p">)</span>
+        <span class="c1"># keys in the descriptor frame itself must still be unique</span>
+        <span class="n">df_dup</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"TARGET"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"T1"</span><span class="p">,</span> <span class="s2">"T1"</span><span class="p">],</span> <span class="s2">"d1"</span><span class="p">:</span> <span class="p">[</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">]})</span>
+        <span class="n">desc_set</span> <span class="o">=</span> <span class="n">DataFrameDescriptorSet</span><span class="p">(</span><span class="n">df_dup</span><span class="p">,</span> <span class="n">joining_cols</span><span class="o">=</span><span class="p">[</span><span class="s2">"TARGET"</span><span class="p">])</span>
+        <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">assertRaises</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">errors</span><span class="o">.</span><span class="n">MergeError</span><span class="p">):</span>
+            <span class="n">desc_set</span><span class="o">.</span><span class="n">getDescriptors</span><span class="p">([],</span> <span class="p">{</span><span class="s2">"TARGET"</span><span class="p">:</span> <span class="n">targets</span><span class="p">})</span></div>
 
 
 <div class="viewcode-block" id="TestDescriptorSets.testTanimotoDistances">

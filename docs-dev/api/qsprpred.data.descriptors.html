@@ -4,7 +4,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>qsprpred.data.descriptors package &mdash; QSPRpred 4.0.0a4.dev11+g21e769c4b documentation</title>
+  <title>qsprpred.data.descriptors package &mdash; QSPRpred 4.0.0a4.dev15+g98b04dad8 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=19f00094" />
       <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
@@ -17,7 +17,7 @@
   
         <script src="../_static/jquery.js?v=5d32c60e"></script>
         <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-        <script src="../_static/documentation_options.js?v=93e96b13"></script>
+        <script src="../_static/documentation_options.js?v=dc0d78b4"></script>
         <script src="../_static/doctools.js?v=9a2dae69"></script>
         <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
         <script>
@@ -56,7 +56,7 @@
             QSPRpred
           </a>
               <div class="version">
-                v4.0.0a4.dev11+g21e769c4b
+                v4.0.0a4.dev15+g98b04dad8
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
@@ -2839,7 +2839,8 @@ To add a new descriptor or fingerprint calculator:
 <li><p><strong>df</strong> – dataframe of descriptors</p></li>
 <li><p><strong>joining_cols</strong> – list of columns to use as joining index,
 properties of the same name must exist in the data set
-this descriptor is added to</p></li>
+this descriptor is added to; several molecules in that data set
+may share a key, but the keys in <code class="xref any docutils literal notranslate"><span class="pre">df</span></code> must be unique</p></li>
 <li><p><strong>suffix</strong> – suffix to add to the descriptor name</p></li>
 <li><p><strong>source_is_multi_index</strong> – assume that a multi-index is already present in the supplied dataframe.
 If <a class="reference external" href="https://docs.python.org/3.14/builtins/constants.html#True" title="(in Python v3.14)"><code class="xref any docutils literal notranslate"><span class="pre">True</span></code></a>, the <code class="xref any docutils literal notranslate"><span class="pre">joining_cols</span></code> argument must
@@ -6612,6 +6613,12 @@ block, allowing further test code to be executed.</p>
 <dt class="sig sig-object py" id="qsprpred.data.descriptors.tests.TestDescriptorSets.tearDownClass">
 <em class="property"><span class="pre">classmethod</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">tearDownClass</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#qsprpred.data.descriptors.tests.TestDescriptorSets.tearDownClass" title="Link to this definition"></a></dt>
 <dd><p>Hook method for deconstructing the class fixture after running all tests in the class.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qsprpred.data.descriptors.tests.TestDescriptorSets.testDataFrameRepeatedKeys">
+<span class="sig-name descname"><span class="pre">testDataFrameRepeatedKeys</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/qsprpred/data/descriptors/tests.html#TestDescriptorSets.testDataFrameRepeatedKeys"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qsprpred.data.descriptors.tests.TestDescriptorSets.testDataFrameRepeatedKeys" title="Link to this definition"></a></dt>
+<dd><p>Test that molecules sharing a joining key get the same descriptors.</p>
 </dd></dl>
 
 <dl class="py method">
