@@ -1,7 +1,4 @@
-"""
-Test module for testing extra models.
-
-"""
+"""Test module for testing extra models."""
 
 from typing import Type
 
@@ -11,14 +8,20 @@ from sklearn.impute import SimpleImputer
 from xgboost import XGBClassifier, XGBRegressor
 
 from qsprpred.extra.data.descriptors.sets import ProDec
-from qsprpred.tasks import TargetProperty, TargetTasks
-from .random import ScipyDistributionAlgorithm, RandomModel, RatioDistributionAlgorithm, \
-    MedianDistributionAlgorithm
-from ..data.utils.testing.path_mixins import DataSetsMixInExtras
-from ..models.pcm import SklearnPCMModel
+from qsprpred.tasks import TargetSpec, TargetTasks
+from qsprpred.data.processing.imputers import TargetImputer
+
 from ...utils.testing.base import QSPRTestCase
 from ...utils.testing.check_mixins import ModelCheckMixIn
 from ...utils.testing.path_mixins import ModelDataSetsPathMixIn
+from ..data.utils.testing.path_mixins import DataSetsMixInExtras
+from ..models.pcm import SklearnPCMModel
+from .random import (
+    MedianDistributionAlgorithm,
+    RandomModel,
+    RatioDistributionAlgorithm,
+    ScipyDistributionAlgorithm,
+)
 
 
 class ModelDataSetsMixInExtras(ModelDataSetsPathMixIn, DataSetsMixInExtras):
@@ -27,7 +30,6 @@ class ModelDataSetsMixInExtras(ModelDataSetsPathMixIn, DataSetsMixInExtras):
 
 class TestPCM(ModelDataSetsMixInExtras, ModelCheckMixIn, QSPRTestCase):
     """Test class for testing PCM models."""
-
     def setUp(self):
         super().setUp()
         self.setUpPaths()
@@ -63,25 +65,27 @@ class TestPCM(ModelDataSetsMixInExtras, ModelCheckMixIn, QSPRTestCase):
         [
             (
                 alg_name,
-                [{"name": "pchembl_value_Median", "task": TargetTasks.REGRESSION}],
+                [{
+                    "name": "pchembl_value_Median",
+                    "task": TargetTasks.REGRESSION
+                }],
                 alg_name,
                 alg,
                 random_state,
-            )
-            for alg, alg_name in ((XGBRegressor, "XGBR"),)
+            ) for alg, alg_name in ((XGBRegressor, "XGBR"), )
             for random_state in ([None], [1, 42], [42, 42])
-        ]
-        + [
+        ] + [
             (
                 alg_name,
-                [{"name": "pchembl_value_Median", "task": TargetTasks.REGRESSION}],
+                [{
+                    "name": "pchembl_value_Median",
+                    "task": TargetTasks.REGRESSION
+                }],
                 alg_name,
                 alg,
                 [None],
-            )
-            for alg, alg_name in ((PLSRegression, "PLSR"),)
-        ]
-        + [
+            ) for alg, alg_name in ((PLSRegression, "PLSR"), )
+        ] + [
             (
                 alg_name,
                 [
@@ -94,15 +98,14 @@ class TestPCM(ModelDataSetsMixInExtras, ModelCheckMixIn, QSPRTestCase):
                 alg_name,
                 alg,
                 random_state,
-            )
-            for alg, alg_name in ((XGBClassifier, "XGBC"),)
+            ) for alg, alg_name in ((XGBClassifier, "XGBC"), )
             for random_state in ([None], [21, 42], [42, 42])
         ]
     )
     def testFittingPCM(
         self,
         _,
-        props: list[TargetProperty | dict],
+        props: list[TargetSpec | dict],
         model_name: str,
         model_class: Type,
         random_state: list[int | None],
@@ -122,14 +125,13 @@ class TestPCM(ModelDataSetsMixInExtras, ModelCheckMixIn, QSPRTestCase):
             parameters = None
 
         # initialize dataset
-        prep = self.getDefaultPrep()
-        prep["feature_calculators"] = prep["feature_calculators"] + [
+        pipeline = self.getDefaultPrep()
+        pipeline.feature_calculators = pipeline.feature_calculators + [
             ProDec(["Sneath"], self.getMSAProvider(self.generatedDataPath))
         ]
         dataset = self.createPCMDataSet(
             name=f"{model_name}_{props[0]['task']}_pcm",
             target_props=props,
-            preparation_settings=prep,
             random_state=random_state[0],
         )
         # initialize model for training from class
@@ -139,7 +141,7 @@ class TestPCM(ModelDataSetsMixInExtras, ModelCheckMixIn, QSPRTestCase):
             parameters=parameters,
             random_state=random_state[0],
         )
-        self.fitTest(model, dataset)
+        self.fitTest(model, dataset, pipeline)
         predictor = SklearnPCMModel(
             name=f"{model_name}_{props[0]['task']}", base_dir=model.baseDir
         )
@@ -147,9 +149,12 @@ class TestPCM(ModelDataSetsMixInExtras, ModelCheckMixIn, QSPRTestCase):
         # make predictions with the trained model and check if the results are (not)
         # equal if the random state is the (not) same and at the same time
         # check if the output is the same before and after saving and loading
-        for protein_id in sorted(set(dataset.getProperty(dataset.proteinCol))):
+        for protein_id in sorted(set(dataset.getProperty(dataset.proteinIDProp))):
             subset = dataset.searchOnProperty(
-                dataset.proteinCol, [protein_id], exact=True
+                dataset.proteinIDProp,
+                [protein_id],
+                exact=True,
+                path=self.generatedDataPath,
             )
             if random_state[0] is not None:
                 comparison_model = self.getModel(
@@ -158,11 +163,11 @@ class TestPCM(ModelDataSetsMixInExtras, ModelCheckMixIn, QSPRTestCase):
                     parameters=parameters,
                     random_state=random_state[1],
                 )
-                self.fitTest(comparison_model, dataset)
+                self.fitTest(comparison_model, dataset, pipeline)
                 self.predictorTest(
-                    predictor, # model loaded from file
+                    predictor,  # model loaded from file
                     subset,
-                    comparison_model=comparison_model, # model not loaded from file
+                    comparison_model=comparison_model,  # model not loaded from file
                     protein_id=protein_id,
                     expect_equal_result=random_state[0] == random_state[1],
                 )
@@ -182,7 +187,8 @@ class RandomBaseModelTestCase(ModelDataSetsMixInExtras, ModelCheckMixIn, QSPRTes
     def getModel(
         self,
         name: str,
-        alg: ScipyDistributionAlgorithm | RatioDistributionAlgorithm = ScipyDistributionAlgorithm,
+        alg: (ScipyDistributionAlgorithm |
+              RatioDistributionAlgorithm) = ScipyDistributionAlgorithm,
         parameters: dict | None = None,
         random_state: int | None = None,
     ):
@@ -208,7 +214,6 @@ class RandomBaseModelTestCase(ModelDataSetsMixInExtras, ModelCheckMixIn, QSPRTes
 
 class TestRandomModelRegression(RandomBaseModelTestCase):
     """Test the RandomModel class for regression models."""
-
     @parameterized.expand(
         [
             ("RandomModel", TargetTasks.REGRESSION, random_state)
@@ -218,20 +223,22 @@ class TestRandomModelRegression(RandomBaseModelTestCase):
     def testRegressionBasicFit(self, model_name, task, random_state):
         # initialize dataset
         dataset = self.createLargeTestDataSet(
-            target_props=[{"name": "CL", "task": task}],
-            preparation_settings=self.getDefaultPrep(),
+            target_props=[{
+                "name": "CL",
+                "task": task
+            }],
         )
         # initialize model for training from class
         model = self.getModel(
             name=f"{model_name}_{task}",
             random_state=random_state[0],
         )
-        self.fitTest(model, dataset)
+        self.fitTest(model, dataset, self.getDefaultPrep())
         # load model from file
         predictor = RandomModel(
             name=f"{model_name}_{task}",
             base_dir=model.baseDir,
-            alg=MedianDistributionAlgorithm
+            alg=MedianDistributionAlgorithm,
         )
         self.predictorTest(predictor, dataset)
 
@@ -242,19 +249,16 @@ class TestRandomModelRegression(RandomBaseModelTestCase):
                 name=f"{model_name}_{task}",
                 random_state=random_state[1],
             )
-            self.fitTest(comparison_model, dataset)
+            self.fitTest(comparison_model, dataset, self.getDefaultPrep())
             self.predictorTest(
-                predictor, # model loaded from file
+                predictor,  # model loaded from file
                 dataset,
-                comparison_model, # model not loaded from file
+                comparison_model,  # model not loaded from file
                 expect_equal_result=random_state[0] == random_state[1],
             )
 
     @parameterized.expand(
-        [
-            ("RandomModel", random_state)
-            for random_state in ([None], [1, 42], [42, 42])
-        ]
+        [("RandomModel", random_state) for random_state in ([None], [1, 42], [42, 42])]
     )
     def testRegressionMultiTaskFit(self, model_name, random_state: list[int | None]):
         """Test model training for multitask regression models."""
@@ -264,15 +268,12 @@ class TestRandomModelRegression(RandomBaseModelTestCase):
                 {
                     "name": "fu",
                     "task": TargetTasks.REGRESSION,
-                    "imputer": SimpleImputer(strategy="mean"),
                 },
                 {
                     "name": "CL",
                     "task": TargetTasks.REGRESSION,
-                    "imputer": SimpleImputer(strategy="mean"),
                 },
-            ],
-            preparation_settings=self.getDefaultPrep(),
+            ]
         )
         # test classifier
         # initialize model for training from class
@@ -280,14 +281,15 @@ class TestRandomModelRegression(RandomBaseModelTestCase):
             name=f"{model_name}_multitask_regression",
             random_state=random_state[0],
         )
-        self.fitTest(model, dataset)
+        pipeline = self.getDefaultPrep(TargetImputer(SimpleImputer(strategy="mean")))
+        self.fitTest(model, dataset, pipeline)
         predictor = RandomModel(
             name=f"{model_name}_multitask_regression",
             base_dir=model.baseDir,
-            alg=MedianDistributionAlgorithm
+            alg=MedianDistributionAlgorithm,
         )
         self.predictorTest(predictor, dataset)
-        
+
         # test if the results are (not) equal if the random state is the (not) same
         # and check if the output is the same before and after saving and loading
         if random_state[0] is not None:
@@ -295,7 +297,7 @@ class TestRandomModelRegression(RandomBaseModelTestCase):
                 name=f"{model_name}_multitask_regression",
                 random_state=random_state[1],
             )
-            self.fitTest(comparison_model, dataset)
+            self.fitTest(comparison_model, dataset, pipeline)
             self.predictorTest(
                 predictor,
                 dataset,
@@ -309,14 +311,11 @@ class TestRandomModelClassification(RandomBaseModelTestCase):
     @parameterized.expand(
         [
             (f"{alg_name}_{task}", task, th, alg_name, alg, random_state)
-            for alg, alg_name in (
-                (RatioDistributionAlgorithm, "RandomModel"),
-            )
+            for alg, alg_name in ((RatioDistributionAlgorithm, "RandomModel"), )
             for task, th in (
                 (TargetTasks.SINGLECLASS, [6.5]),
                 (TargetTasks.MULTICLASS, [0, 2, 10, 1100]),
-            )
-            for random_state in ([None], [42, 42])
+            ) for random_state in ([None], [42, 42])
         ]
     )
     def testClassificationBasicFit(
@@ -327,8 +326,11 @@ class TestRandomModelClassification(RandomBaseModelTestCase):
 
         # initialize dataset
         dataset = self.createLargeTestDataSet(
-            target_props=[{"name": "CL", "task": task, "th": th}],
-            preparation_settings=self.getDefaultPrep(),
+            target_props=[{
+                "name": "CL",
+                "task": task,
+                "th": th
+            }],
         )
         # test classifier
         # initialize model for training from class
@@ -338,15 +340,15 @@ class TestRandomModelClassification(RandomBaseModelTestCase):
             parameters=parameters,
             random_state=random_state[0],
         )
-        self.fitTest(model, dataset)
+        self.fitTest(model, dataset, self.getDefaultPrep())
         predictor = RandomModel(
             name=f"{model_name}_{task}",
             base_dir=model.baseDir,
-            alg=RatioDistributionAlgorithm
+            alg=RatioDistributionAlgorithm,
         )
 
         self.predictorTest(predictor, dataset)
-        
+
         # test if the results are (not) equal if the random state is the (not) same
         # and check if the output is the same before and after saving and loading
         if random_state[0] is not None:
@@ -356,22 +358,21 @@ class TestRandomModelClassification(RandomBaseModelTestCase):
                 parameters=parameters,
                 random_state=random_state[1],
             )
-            self.fitTest(comparison_model, dataset)
+            self.fitTest(comparison_model, dataset, self.getDefaultPrep())
             self.predictorTest(
-                predictor, # model loaded from file
+                predictor,  # model loaded from file
                 dataset,
-                comparison_model, # model not loaded from file
+                comparison_model,  # model not loaded from file
                 expect_equal_result=random_state[0] == random_state[1],
             )
 
 
 class TestRandomModelClassificationMultiTask(RandomBaseModelTestCase):
     """Test the SklearnModel class for multi-task classification models."""
-
     @parameterized.expand(
         [
             (alg_name, alg_name, alg, random_state)
-            for alg, alg_name in ((RatioDistributionAlgorithm, "RandomModel"),)
+            for alg, alg_name in ((RatioDistributionAlgorithm, "RandomModel"), )
             for random_state in ([None], [42, 42])
         ]
     )
@@ -386,16 +387,13 @@ class TestRandomModelClassificationMultiTask(RandomBaseModelTestCase):
                     "name": "fu",
                     "task": TargetTasks.SINGLECLASS,
                     "th": [0.3],
-                    "imputer": SimpleImputer(strategy="mean"),
                 },
                 {
                     "name": "CL",
                     "task": TargetTasks.SINGLECLASS,
                     "th": [6.5],
-                    "imputer": SimpleImputer(strategy="mean"),
                 },
             ],
-            preparation_settings=self.getDefaultPrep(),
         )
         # test classifier
         # initialize model for training from class
@@ -405,15 +403,16 @@ class TestRandomModelClassificationMultiTask(RandomBaseModelTestCase):
             parameters=parameters,
             random_state=random_state[0],
         )
-        self.fitTest(model, dataset)
+        pipeline = self.getDefaultPrep(TargetImputer(SimpleImputer(strategy="mean")))
+        self.fitTest(model, dataset, pipeline)
         predictor = RandomModel(
             name=f"{model_name}_multitask_classification",
             base_dir=model.baseDir,
-            alg=RatioDistributionAlgorithm
+            alg=RatioDistributionAlgorithm,
         )
 
         self.predictorTest(predictor, dataset)
-        
+
         # test if the results are (not) equal if the random state is the (not) same
         # and check if the output is the same before and after saving and loading
         if random_state[0] is not None:
@@ -423,10 +422,10 @@ class TestRandomModelClassificationMultiTask(RandomBaseModelTestCase):
                 parameters=parameters,
                 random_state=random_state[1],
             )
-            self.fitTest(comparison_model, dataset)
+            self.fitTest(comparison_model, dataset, pipeline)
             self.predictorTest(
-                predictor, # model loaded from file
+                predictor,  # model loaded from file
                 dataset,
-                comparison_model, # model not loaded from file
+                comparison_model,  # model not loaded from file
                 expect_equal_result=random_state[0] == random_state[1],
             )

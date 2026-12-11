@@ -1,20 +1,22 @@
 import json
 import os
 from copy import deepcopy
+from typing import ClassVar
 
 import numpy as np
 import pandas as pd
 
-from .settings.benchmark import DataPrepSettings
-from ..data import QSPRDataset
 from ..data.descriptors.sets import DescriptorSet
+from ..data.processing.pipeline import DatasetPipeline
+from ..data.sampling.splits import DataSplit
 from ..data.sources.data_source import DataSource
+from ..data.tables.qspr import QSPRTable
 from ..logs import logger
 from ..models.assessment.methods import ModelAssessor
 from ..models.hyperparam_optimization import HyperparameterOptimization
 from ..models.model import QSPRModel
 from ..models.monitors import NullMonitor
-from ..tasks import TargetProperty
+from ..tasks import TargetSpec
 from ..utils.serialization import JSONSerializable
 
 
@@ -33,8 +35,8 @@ class Replica(JSONSerializable):
             Descriptor sets to use.
         targetProps (list[TargetProperty]):
             Target properties to use.
-        prepSettings (DataPrepSettings):
-            Data preparation settings to use.
+        pipeline (DatasetPipeline):
+            Feature processing pipeline to use for the replica.
         model (QSPRModel):
             Current model. Use `initModel` to prepare it.
         optimizer (HyperparameterOptimization):
@@ -43,14 +45,17 @@ class Replica(JSONSerializable):
             Model assessors to use.
         randomSeed (int):
             Random seed to use for all random operations withing the replica.
-        ds (QSPRDataset):
+        ds (QSPRDataSet):
             Initialized data set. Only available after `initData` has been called.
         results (pd.DataFrame):
             Results from the replica. Only available after
             `runAssessment` has been called.
+        model (QSPRModel):
+            Model to use for the replica. This is a deep copy of the model
+            provided in the constructor.
     """
 
-    _notJSON = JSONSerializable._notJSON + ["ds", "results", "model"]
+    _notJSON: ClassVar = [*JSONSerializable._notJSON, "ds", "results", "model"]
 
     def __init__(
             self,
@@ -58,21 +63,52 @@ class Replica(JSONSerializable):
             name: str,
             data_source: DataSource,
             descriptors: list[DescriptorSet],
-            target_props: list[TargetProperty],
-            prep_settings: DataPrepSettings,
+            target_props: list[TargetSpec],
+            pipeline: DatasetPipeline,
             model: QSPRModel,
             optimizer: HyperparameterOptimization,
             assessors: list[ModelAssessor],
+            subsets: dict[str, tuple[DataSplit, str, int]],
             random_seed: int,
     ):
+        """Initializes the replica.
+
+        Args:
+            idx (int):
+                Index of the replica. This is not an identifier, but rather a number
+                that indicates the order of the replica in the benchmarking run.
+            name (str):
+                Name of the replica.
+            data_source (DataSource):
+                Data source to use.
+            descriptors (list[DescriptorSet]):
+                Descriptor sets to use.
+            target_props (list[TargetProperty]):
+                Target properties to use.
+            pipeline (DatasetPipeline):
+                Feature processing pipeline to use for the replica.
+            model (QSPRModel):
+                Model to use for the replica.
+            optimizer (HyperparameterOptimization):
+                Hyperparameter optimizer to use.
+            assessors (list[ModelAssessor]):
+                Model assessors to use.
+            subsets (dict[str, tuple[DataSplit, str, int]]):
+                Dictionary mapping assessor names to tuples of data split, set 
+                (Train/Test), and fold index. Used to apply assessors to subsets of 
+                the data.
+            random_seed (int):
+                Random seed to use for all random operations withing the replica.
+        """
         self.idx = idx
         self.name = name
         self.dataSource = data_source
         self.descriptors = descriptors
         self.targetProps = target_props
-        self.prepSettings = prep_settings
+        self.pipeline = pipeline
         self.optimizer = optimizer
         self.assessors = assessors
+        self.subsets = subsets
         self.randomSeed = random_seed
         self.ds = None
         self.results = None
@@ -138,7 +174,7 @@ class Replica(JSONSerializable):
         """
         return f"{self.name}_{self.randomSeed}"
 
-    def initData(self, reload=False):
+    def initData(self, reload: bool = False):
         """Initializes the data set for this replica.
 
         Args:
@@ -146,12 +182,10 @@ class Replica(JSONSerializable):
                 Whether to overwrite all existing data and
                 reinitialize from scratch. Defaults to `False`.
         """
-        self.ds = self.dataSource.getDataSet(
-            deepcopy(self.targetProps),
-            overwrite=reload,
-            random_state=self.randomSeed,
-        )
-        self.ds.dropInvalids()
+        self.ds = self.dataSource.getDataSet(deepcopy(self.targetProps), )
+        if not reload:
+            self.ds.clear()
+        self.ds.randomState = self.randomSeed
 
     def addDescriptors(self, reload: bool = False):
         """Adds descriptors to the current data set. Make sure to call
@@ -175,8 +209,8 @@ class Replica(JSONSerializable):
         # attempt to load the data set with descriptors
         if os.path.exists(self.ds.metaFile) and not reload:
             logger.info(f"Reloading existing {self.ds.name} from cache...")
-            self.ds = QSPRDataset.fromFile(self.ds.metaFile)
-            self.ds.setRandomState(self.randomSeed)
+            self.ds = QSPRTable.fromFile(self.ds.metaFile)
+            self.ds.randomState = self.randomSeed
             self.ds.setTargetProperties(deepcopy(self.targetProps))
         else:
             logger.info(f"Data set {self.ds.name} not yet found. It will be created.")
@@ -184,21 +218,8 @@ class Replica(JSONSerializable):
             logger.info(f"Calculating descriptors for {self.ds.name}.")
             self.ds.addDescriptors(deepcopy(self.descriptors), recalculate=True)
             self.ds.setTargetProperties(deepcopy(self.targetProps))
-            self.ds.setRandomState(self.randomSeed)
+            self.ds.randomState = self.randomSeed
             self.ds.save()
-
-    def prepData(self):
-        """Prepares the data set for this replica.
-
-        Raises:
-            ValueError:
-                If the data set has not been initialized.
-        """
-        if self.ds is None:
-            raise ValueError("Data set not initialized. Call initData first.")
-        self.ds.prepareDataset(
-            **deepcopy(self.prepSettings.__dict__),
-        )
 
     def initModel(self):
         """Initializes the model for this replica. This includes
@@ -212,10 +233,10 @@ class Replica(JSONSerializable):
         if self.ds is None:
             raise ValueError("Data set not initialized. Call initData first.")
         self.model.name = f"{self.id}_{self.ds.name}"
-        self.model.initFromDataset(self.ds)
+        self.model.initFromData(self.ds, self.pipeline)
         self.model.initRandomState(self.randomSeed)
         if self.optimizer is not None:
-            self.optimizer.optimize(self.model, self.ds)
+            self.optimizer.optimize(self.model, self.ds, self.pipeline)
         self.model.save()
 
     def runAssessment(self):
@@ -236,9 +257,28 @@ class Replica(JSONSerializable):
             raise ValueError("Model not initialized. Call initModel first.")
         self.results = None
         for assessor in self.assessors:
-            scores = assessor(self.model, self.ds, save=True)
+            if assessor.name in self.subsets:
+                # apply assessor to subset of data only if specified
+                subset = self.subsets[assessor.name]
+                fold = [fold for fold in self.ds.split(subset[0])][subset[2]]
+                indices = fold[0] if subset[1] == "Train" else fold[1]
+                logger.debug(
+                    f"Applying assessor {assessor.name} to subset of data for replica {self.id}"
+                )
+                scores = assessor(self.model, self.ds[indices], self.pipeline)
+                logger.debug(
+                    f"Successfully applied assessor {assessor.name} to subset of data for replica {self.id}"
+                )
+            else:
+                logger.debug(
+                    f"Applying assessor {assessor.name} on all data for replica {self.id}"
+                )
+                scores = assessor(self.model, self.ds, self.pipeline)
             if isinstance(scores, float):
                 scores = np.array([scores])
+            logger.debug(
+                f"Assessor {assessor.name} scored model {self.model.name} in replica {self.id}"
+            )
             scores_df = pd.DataFrame()
             for i, fold_score in enumerate(scores):
                 if isinstance(fold_score, float):
@@ -248,14 +288,15 @@ class Replica(JSONSerializable):
                         tp = self.targetProps[0]
                     score_df = pd.DataFrame(
                         {
-                            "Assessor": [assessor.__class__.__name__],
-                            "ScoreFunc": [
-                                (
-                                    assessor.scoreFunc.name
-                                    if hasattr(assessor.scoreFunc, "name")
-                                    else assessor.scoreFunc.__name__
-                                )
-                            ],
+                            "Assessor": [assessor.name],
+                            "ScoreFunc":
+                                [
+                                    (
+                                        assessor.scoreFunc.name
+                                        if hasattr(assessor.scoreFunc, "name") else
+                                        assessor.scoreFunc.__name__
+                                    )
+                                ],
                             "Score": [fold_score],
                             "TargetProperty": [tp.name],
                             "TargetTask": [tp.task.name],
@@ -266,14 +307,15 @@ class Replica(JSONSerializable):
                     for tp_score, tp in zip(fold_score, self.targetProps):
                         score_df = pd.DataFrame(
                             {
-                                "Assessor": [assessor.__class__.__name__],
-                                "ScoreFunc": [
-                                    (
-                                        assessor.scoreFunc.name
-                                        if hasattr(assessor.scoreFunc, "name")
-                                        else assessor.scoreFunc.__name__
-                                    )
-                                ],
+                                "Assessor": [assessor.name],
+                                "ScoreFunc":
+                                    [
+                                        (
+                                            assessor.scoreFunc.name
+                                            if hasattr(assessor.scoreFunc, "name") else
+                                            assessor.scoreFunc.__name__
+                                        )
+                                    ],
                                 "Score": [tp_score],
                                 "TargetProperty": [tp.name],
                                 "TargetTask": [tp.task.name],

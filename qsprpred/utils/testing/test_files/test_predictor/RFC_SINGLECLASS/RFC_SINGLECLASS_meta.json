@@ -5,7 +5,7 @@
         "baseDir": ".",
         "targetProperties": [
             {
-                "py/object": "qsprpred.tasks.TargetProperty",
+                "py/object": "qsprpred.tasks.TargetSpec",
                 "py/state": {
                     "name": "CL",
                     "task": {
@@ -23,9 +23,7 @@
                     "_th": [
                         6.5
                     ],
-                    "_nClasses": 2,
-                    "transformer": null,
-                    "imputer": null
+                    "_nClasses": 2
                 }
             }
         ],
@@ -34,7 +32,7 @@
             {
                 "py/object": "qsprpred.data.descriptors.fingerprints.MorganFP",
                 "py/state": {
-                    "idProp": "QSPRID",
+                    "idProp": "ID",
                     "_usedBits": [
                         0,
                         1,
@@ -4141,13 +4139,20 @@
                 }
             }
         ],
-        "featureStandardizer": null,
+        "pipeline": null,
         "earlyStopping": null,
         "parameters": {
+            "n_estimators": 100,
+            "max_depth": 10,
             "random_state": 42
         },
         "alg": "sklearn.ensemble._forest.RandomForestClassifier",
         "randomState": 42,
+        "chemStandardizer": {
+            "py/object": "qsprpred.data.chem.standardizers.chembl.ChemblStandardizer",
+            "isomericSmiles": true,
+            "sanitize": true
+        },
         "estimator": "./RFC_SINGLECLASS/RFC_SINGLECLASS.json"
     }
 }

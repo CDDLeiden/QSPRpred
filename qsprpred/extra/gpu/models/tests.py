@@ -9,18 +9,24 @@ from parameterized import parameterized
 from sklearn import metrics
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.impute import SimpleImputer
-from sklearn.model_selection import ShuffleSplit
 
 from qsprpred.data.descriptors.sets import SmilesDesc
 from qsprpred.data.sampling.splits import RandomSplit
+from qsprpred.data.processing.pipeline import DatasetPipeline
+from qsprpred.data.processing.step import DummyStep, Shuffle
+from qsprpred.data.processing.imputers import TargetImputer
 from qsprpred.extra.gpu.utils.parallel import TorchJITGenerator
 from qsprpred.tasks import ModelTasks, TargetTasks
+
 from ....benchmarks import BenchmarkRunner
 from ....benchmarks.tests import BenchMarkTestCase
 from ....extra.gpu.models.chemprop import ChempropModel
 from ....extra.gpu.models.dnn import DNNModel
-from ....extra.gpu.models.neural_network import STFullyConnected
-from ....models import CrossValAssessor, SklearnModel, SklearnMetrics
+from ....extra.gpu.models.neural_network import (
+    HiddenSizesFullyConnected,
+    STFullyConnected,
+)
+from ....models import Assessor, SklearnMetrics, SklearnModel
 from ....models.monitors import BaseMonitor, FileMonitor, ListMonitor
 from ....utils.parallel import ThreadsJITGenerator
 from ....utils.testing.check_mixins import ModelCheckMixIn, MonitorsCheckMixIn
@@ -32,11 +38,10 @@ GPUS = list(range(torch.cuda.device_count()))
 @skipIf(
     len(GPUS) == 0,
     "No GPU is available. "
-    "Skipping benchmarking tests that require a GPU to run swiftly. "
+    "Skipping benchmarking tests that require a GPU to run swiftly. ",
 )
 class BenchMarkTest(BenchMarkTestCase):
     """Test GPU models with benchmarks."""
-
     def testBasicTorchExecution(self):
         """Run single task tests for classification."""
         self.settings.models = [
@@ -81,7 +86,9 @@ class BenchMarkTest(BenchMarkTestCase):
             )
         ]
         self.settings.descriptors = [[SmilesDesc()]]
-        self.settings.prep_settings[0].feature_standardizer = None
+        self.settings.pipelines[0].steps["feature_standardizer"] = DummyStep()
+        self.settings.pipelines[0].steps["low_var_filter"] = DummyStep()
+        self.settings.pipelines[0].steps["high_corr_filter"] = DummyStep()
         self.checkSettings()
         self.benchmark = BenchmarkRunner(
             self.settings,
@@ -100,7 +107,6 @@ class BenchMarkTest(BenchMarkTestCase):
 
 class NeuralNet(ModelDataSetsPathMixIn, ModelCheckMixIn, TestCase):
     """This class holds the tests for the DNNModel class."""
-
     def setUp(self):
         """Set up the test case."""
         super().setUp()
@@ -114,11 +120,11 @@ class NeuralNet(ModelDataSetsPathMixIn, ModelCheckMixIn, TestCase):
         return f"{os.path.dirname(__file__)}/test_files/search_space_test.json"
 
     def getModel(
-            self,
-            name: str,
-            alg: Type | None = None,
-            parameters: dict | None = None,
-            random_state: int | None = None,
+        self,
+        name: str,
+        alg: Type | None = None,
+        parameters: dict | None = None,
+        random_state: int | None = None,
     ):
         """Initialize model with data set.
 
@@ -146,38 +152,47 @@ class NeuralNet(ModelDataSetsPathMixIn, ModelCheckMixIn, TestCase):
             for alg, alg_name, task, th in (
                 (STFullyConnected, "STFullyConnected", TargetTasks.SINGLECLASS, [6.5]),
                 (
-                        STFullyConnected,
-                        "STFullyConnected",
-                        TargetTasks.MULTICLASS,
-                        [0, 1, 10, 1100],
+                    STFullyConnected,
+                    "STFullyConnected",
+                    TargetTasks.MULTICLASS,
+                    [0, 1, 10, 1100],
                 ),
-        )
-        ]
-        + [
-            (
-                    f"{alg_name}_{task}_{'_'.join(map(str, random_state))}",
-                    task,
-                    alg_name,
-                    alg,
-                    th,
-                    random_state,
+                (
+                    HiddenSizesFullyConnected,
+                    "HiddenSizesFullyConnected",
+                    TargetTasks.SINGLECLASS,
+                    [6.5],
+                ),
             )
-            for alg, alg_name, task, th in (
-                    (
-                            STFullyConnected, "STFullyConnected",
-                            TargetTasks.REGRESSION, None),
+        ] + [
+            (
+                f"{alg_name}_{task}_{'_'.join(map(str, random_state))}",
+                task,
+                alg_name,
+                alg,
+                th,
+                random_state,
+            ) for alg, alg_name, task, th in
+            (
+                (STFullyConnected, "STFullyConnected", TargetTasks.REGRESSION, None),
+                (
+                    HiddenSizesFullyConnected,
+                    "HiddenSizesFullyConnected",
+                    TargetTasks.REGRESSION,
+                    None,
+                ),
             )
             for random_state in ([None], [1, 42], [42, 42])
         ]
     )
     def testSingleTaskModel(
-            self,
-            _,
-            task: TargetTasks,
-            alg_name: str,
-            alg: Type,
-            th: float,
-            random_state: list[int] | None,
+        self,
+        _,
+        task: TargetTasks,
+        alg_name: str,
+        alg: Type,
+        th: float,
+        random_state: list[int] | None,
     ):
         """Test the DNNModel model in one configuration.
 
@@ -191,8 +206,11 @@ class NeuralNet(ModelDataSetsPathMixIn, ModelCheckMixIn, TestCase):
         # initialize dataset
         dataset = self.createLargeTestDataSet(
             name=f"{alg_name}_{task}",
-            target_props=[{"name": "CL", "task": task, "th": th}],
-            preparation_settings=self.getDefaultPrep(),
+            target_props=[{
+                "name": "CL",
+                "task": task,
+                "th": th
+            }],
         )
 
         # initialize model for training from class
@@ -202,9 +220,9 @@ class NeuralNet(ModelDataSetsPathMixIn, ModelCheckMixIn, TestCase):
             alg=alg,
             random_state=random_state[0],
         )
-        self.fitTest(model, dataset)
+        self.fitTest(model, dataset, self.getDefaultPrep())
         predictor = DNNModel(
-            name=alg_name, base_dir=model.baseDir, random_state=random_state[0]
+            name=alg_name, base_dir=model.baseDir
         )
 
         # test if the results are (not) equal if the random state is the (not) same
@@ -216,7 +234,7 @@ class NeuralNet(ModelDataSetsPathMixIn, ModelCheckMixIn, TestCase):
                 alg=alg,
                 random_state=random_state[1],
             )
-            self.fitTest(comparison_model, dataset)
+            self.fitTest(comparison_model, dataset, self.getDefaultPrep())
             self.predictorTest(
                 predictor,  # model loaded from file
                 dataset=dataset,
@@ -227,9 +245,40 @@ class NeuralNet(ModelDataSetsPathMixIn, ModelCheckMixIn, TestCase):
             self.predictorTest(predictor, dataset=dataset)
 
 
+class TestHiddenSizesFullyConnected(TestCase):
+    """Test the layer layout of HiddenSizesFullyConnected."""
+
+    @staticmethod
+    def layerShapes(net: HiddenSizesFullyConnected) -> list[tuple[int, int]]:
+        """Return the (in, out) sizes of the hidden and output layers."""
+        layers = [*net.hidden_layers, net.output_layer]
+        return [(layer.in_features, layer.out_features) for layer in layers]
+
+    def testHiddenSizes(self):
+        """Test that the hidden layers follow `hidden_sizes`."""
+        net = HiddenSizesFullyConnected(
+            10, 1, torch.device("cpu"), [], hidden_sizes=[8, 6, 4]
+        )
+        self.assertEqual(self.layerShapes(net), [(10, 8), (8, 6), (6, 4), (4, 1)])
+        self.assertEqual(net.get_params()["hidden_sizes"], [8, 6, 4])
+        self.assertEqual(net(torch.rand(3, 10)).shape, (3, 1))
+        net.set_params(hidden_sizes=[5])
+        self.assertEqual(self.layerShapes(net), [(10, 5), (5, 1)])
+
+    def testDefaultTopology(self):
+        """Test the fallback to the `STFullyConnected` topology."""
+        net = HiddenSizesFullyConnected(
+            10, 3, torch.device("cpu"), [], is_reg=False, extra_layer=True
+        )
+        self.assertIsNone(net.get_params()["hidden_sizes"])
+        self.assertEqual(
+            self.layerShapes(net), [(10, 256), (256, 128), (128, 128), (128, 3)]
+        )
+        self.assertEqual(net(torch.rand(2, 10)).shape, (2, 3))
+
+
 class ChemPropTest(ModelDataSetsPathMixIn, ModelCheckMixIn, TestCase):
     """This class holds the tests for the DNNModel class."""
-
     def setUp(self):
         super().setUp()
         self.setUpPaths()
@@ -242,10 +291,10 @@ class ChemPropTest(ModelDataSetsPathMixIn, ModelCheckMixIn, TestCase):
         return f"{os.path.dirname(__file__)}/test_files/search_space_test.json"
 
     def getModel(
-            self,
-            name: str,
-            parameters: dict | None = None,
-            random_state: int | None = None,
+        self,
+        name: str,
+        parameters: dict | None = None,
+        random_state: int | None = None,
     ):
         """Initialize model with data set.
 
@@ -273,27 +322,26 @@ class ChemPropTest(ModelDataSetsPathMixIn, ModelCheckMixIn, TestCase):
             for alg_name, task, th in (
                 ("MoleculeModel", TargetTasks.SINGLECLASS, [6.5]),
                 ("MoleculeModel", TargetTasks.MULTICLASS, [0, 1, 10, 1100]),
-        )
-        ]
-        + [
-            (
-                    f"{alg_name}_{task}_{'_'.join(map(str, random_state))}",
-                    task,
-                    alg_name,
-                    th,
-                    random_state,
             )
-            for alg_name, task, th in (("MoleculeModel", TargetTasks.REGRESSION, None),)
+        ] + [
+            (
+                f"{alg_name}_{task}_{'_'.join(map(str, random_state))}",
+                task,
+                alg_name,
+                th,
+                random_state,
+            ) for alg_name, task, th in
+            (("MoleculeModel", TargetTasks.REGRESSION, None), )
             for random_state in ([None], [1, 42], [42, 42])
         ]
     )
     def testSingleTaskModel(
-            self,
-            _,
-            task: TargetTasks,
-            alg_name: str,
-            th: float,
-            random_state: list[int | None],
+        self,
+        _,
+        task: TargetTasks,
+        alg_name: str,
+        th: float,
+        random_state: list[int | None],
     ):
         """Test the DNNModel model in one configuration.
 
@@ -306,20 +354,21 @@ class ChemPropTest(ModelDataSetsPathMixIn, ModelCheckMixIn, TestCase):
         # initialize dataset
         dataset = self.createLargeTestDataSet(
             name=f"{alg_name}_{task}",
-            target_props=[{"name": "CL", "task": task, "th": th}],
-            preparation_settings=None,
+            target_props=[{
+                "name": "CL",
+                "task": task,
+                "th": th
+            }],
         )
-        dataset.prepareDataset(
-            feature_calculators=[SmilesDesc()],
-            split=RandomSplit(test_fraction=0.1, dataset=dataset),
-        )
+        dataset.addDescriptors([SmilesDesc()])
+        pipeline = DatasetPipeline()
         # initialize model for training from class
         alg_name = f"{alg_name}_{task}_th={th}"
         model = self.getModel(
             name=f"{alg_name}",
             random_state=random_state[0],
         )
-        self.fitTest(model, dataset)
+        self.fitTest(model, dataset, pipeline)
         predictor = ChempropModel(name=alg_name, base_dir=model.baseDir)
         self.predictorTest(predictor, dataset=dataset)
 
@@ -331,7 +380,7 @@ class ChemPropTest(ModelDataSetsPathMixIn, ModelCheckMixIn, TestCase):
                 name=alg_name,
                 random_state=random_state[1],
             )
-            self.fitTest(comparison_model, dataset)
+            self.fitTest(comparison_model, dataset, pipeline)
             self.predictorTest(
                 predictor,  # model loaded from file
                 dataset=dataset,
@@ -343,22 +392,21 @@ class ChemPropTest(ModelDataSetsPathMixIn, ModelCheckMixIn, TestCase):
 
     @parameterized.expand(
         [
-            (f"{alg_name}_{task}", task, alg_name, [None])
-            for alg_name, task in (("MoleculeModel", ModelTasks.MULTITASK_REGRESSION),)
-        ]
-        + [
+            (f"{alg_name}_{task}", task, alg_name, [None]) for alg_name, task in
+            (("MoleculeModel", ModelTasks.MULTITASK_REGRESSION), )
+        ] + [
             (
-                    f"{alg_name}_{task}_{'_'.join(map(str, random_state))}",
-                    task,
-                    alg_name,
-                    random_state,
-            )
-            for alg_name, task in (("MoleculeModel", ModelTasks.MULTITASK_SINGLECLASS),)
+                f"{alg_name}_{task}_{'_'.join(map(str, random_state))}",
+                task,
+                alg_name,
+                random_state,
+            ) for alg_name, task in
+            (("MoleculeModel", ModelTasks.MULTITASK_SINGLECLASS), )
             for random_state in ([None], [1, 42], [42, 42])
         ]
     )
     def testMultiTaskmodel(
-            self, _, task: TargetTasks, alg_name: str, random_state: list[int | None]
+        self, _, task: TargetTasks, alg_name: str, random_state: list[int | None]
     ):
         """Test the DNNModel model in one configuration.
 
@@ -368,41 +416,46 @@ class ChemPropTest(ModelDataSetsPathMixIn, ModelCheckMixIn, TestCase):
         """
         if task == ModelTasks.MULTITASK_REGRESSION:
             target_props = [
-                {"name": "fu", "task": TargetTasks.SINGLECLASS, "th": [0.3]},
-                {"name": "CL", "task": TargetTasks.SINGLECLASS, "th": [6.5]},
+                {"name": "fu", "task": TargetTasks.REGRESSION},
+                {"name": "CL", "task": TargetTasks.REGRESSION},
             ]
         else:
             target_props = [
                 {
                     "name": "fu",
                     "task": TargetTasks.SINGLECLASS,
-                    "th": [0.3],
-                    "imputer": SimpleImputer(strategy="mean"),
+                    "th": [0.3]
                 },
                 {
                     "name": "CL",
                     "task": TargetTasks.SINGLECLASS,
-                    "th": [6.5],
-                    "imputer": SimpleImputer(strategy="mean"),
+                    "th": [6.5]
                 },
             ]
         # initialize dataset
         dataset = self.createLargeTestDataSet(
             name=f"{alg_name}_{task}",
             target_props=target_props,
-            preparation_settings=None,
+            drop_empty_target_props=False,
         )
-        dataset.prepareDataset(
-            feature_calculators=[SmilesDesc()],
-            split=RandomSplit(test_fraction=0.1, dataset=dataset),
-        )
+        pipeline = DatasetPipeline(feature_calculators=[SmilesDesc()])
+        if task == ModelTasks.MULTITASK_SINGLECLASS:
+            pipeline.addStep(
+                name="imputer", 
+                step=TargetImputer(SimpleImputer(strategy="most_frequent"))
+            )
+        elif task == ModelTasks.MULTITASK_REGRESSION:
+            pipeline.addStep(
+                name="imputer", 
+                step=TargetImputer(SimpleImputer(strategy="mean"))
+            )
         # initialize model for training from class
         alg_name = f"{alg_name}_{task}"
         model = self.getModel(
             name=alg_name,
             random_state=random_state[0],
         )
-        self.fitTest(model, dataset)
+        self.fitTest(model, dataset, pipeline)
         predictor = ChempropModel(name=alg_name, base_dir=model.baseDir)
         self.predictorTest(predictor, dataset=dataset)
 
@@ -414,7 +467,7 @@ class ChemPropTest(ModelDataSetsPathMixIn, ModelCheckMixIn, TestCase):
                 name=alg_name,
                 random_state=random_state[1],
             )
-            self.fitTest(comparison_model, dataset)
+            self.fitTest(comparison_model, dataset, pipeline)
             self.predictorTest(
                 predictor,  # model loaded from file
                 dataset=dataset,
@@ -426,15 +479,28 @@ class ChemPropTest(ModelDataSetsPathMixIn, ModelCheckMixIn, TestCase):
 
     def testConsistency(self):
         """Test if QSPRpred Chemprop and Chemprop models are consistent."""
+        
+        # Add safe globals to torch (v2.6.0) serialization to avoid errors when loading chemprop model
+        from argparse import Namespace
+        from numpy.core.multiarray import _reconstruct
+        from numpy import ndarray, dtype
+        from numpy.dtypes import Float64DType
+        
+        torch.serialization.add_safe_globals([Namespace, _reconstruct, ndarray, dtype, Float64DType])
+        
         # initialize dataset
         dataset = self.createLargeTestDataSet(
             name="consistency_data",
-            target_props=[{"name": "CL", "task": TargetTasks.REGRESSION}],
-            preparation_settings=None,
+            target_props=[{
+                "name": "CL",
+                "task": TargetTasks.REGRESSION
+            }]
         )
-        dataset.prepareDataset(
-            feature_calculators=[SmilesDesc()],
-            split=RandomSplit(test_fraction=0.1, seed=dataset.randomState),
+        pipeline = DatasetPipeline(
+            [SmilesDesc()],
+            steps={
+                "shuffle": Shuffle(seed=dataset.randomState),
+            }
         )
         # initialize model for training from class
         model = self.getModel(name="consistency_data")
@@ -444,18 +510,14 @@ class ChemPropTest(ModelDataSetsPathMixIn, ModelCheckMixIn, TestCase):
             metrics.root_mean_squared_error, greater_is_better=False
         )
 
+        train_indices, _ = next(dataset.split(RandomSplit(test_fraction=0.1, seed=dataset.randomState)))
         # Run 1 fold of bootstrap cross validation (default cross validation in chemprop is bootstrap)
-        assessor = CrossValAssessor(
+        assessor = Assessor(
+            name="single_fold_bootstrap",
             scoring=SklearnMetrics(rmse),
-            split=ShuffleSplit(
-                n_splits=1, test_size=0.1, random_state=dataset.randomState
-            ),
-        )
-        qsprpred_score = assessor(
-            model,
-            dataset,
             split=RandomSplit(test_fraction=0.1, seed=dataset.randomState),
         )
+        qsprpred_score = assessor(model, dataset[train_indices], pipeline)
         qsprpred_score = -qsprpred_score[0]  # qsprpred_score is negative rmse
 
         # save the cross-validation train, test and validation split to
@@ -519,7 +581,6 @@ class ChemPropTest(ModelDataSetsPathMixIn, ModelCheckMixIn, TestCase):
 
 class TestNNMonitoring(MonitorsCheckMixIn, TestCase):
     """This class holds the tests for the monitoring classes."""
-
     def setUp(self):
         super().setUp()
         self.setUpPaths()
@@ -542,7 +603,8 @@ class TestNNMonitoring(MonitorsCheckMixIn, TestCase):
         )
         self.runMonitorTest(
             model,
-            self.createLargeTestDataSet(preparation_settings=self.getDefaultPrep()),
+            self.createLargeTestDataSet(),
+            self.getDefaultPrep(),
             BaseMonitor,
             self.baseMonitorTest,
             True,
@@ -559,7 +621,8 @@ class TestNNMonitoring(MonitorsCheckMixIn, TestCase):
         )
         self.runMonitorTest(
             model,
-            self.createLargeTestDataSet(preparation_settings=self.getDefaultPrep()),
+            self.createLargeTestDataSet(),
+            self.getDefaultPrep(),
             BaseMonitor,
             self.baseMonitorTest,
             True,
@@ -577,7 +640,8 @@ class TestNNMonitoring(MonitorsCheckMixIn, TestCase):
         )
         self.runMonitorTest(
             model,
-            self.createLargeTestDataSet(preparation_settings=self.getDefaultPrep()),
+            self.createLargeTestDataSet(),
+            self.getDefaultPrep(),
             ListMonitor,
             self.listMonitorTest,
             True,

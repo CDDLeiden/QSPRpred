@@ -32,9 +32,9 @@ classifiers = [
     "Development Status :: 4 - Beta",
     "Operating System :: OS Independent",
     "Programming Language :: Python",
-    "Programming Language :: Python :: 3.10",
-    "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
     "Programming Language :: Python :: 3 :: Only",
     "Topic :: Scientific/Engineering :: Bio-Informatics",
     "Topic :: Scientific/Engineering :: Chemistry",
@@ -47,6 +47,7 @@ dependencies = [
     "pandas >= 1.2.2",
     "matplotlib >= 2.0",
     "chembl_structure_pipeline >= 1.2.0",
+    "papyrus_structure_pipeline",
     "rdkit",
     "optuna",
     "gitpython",
@@ -57,6 +58,7 @@ dependencies = [
     "jsonpickle",
     "papyrus_scripts",
     "gbmtsplits",
+    "pulp < 3.4",
     "mlchemad",
     "mols2grid"
 ]
@@ -79,13 +81,18 @@ chemprop = [
     "rdkit < 2023.9.6",
     "chemprop >= 1.6.0, < 2.0.0",
 ]
+randomnets = [
+    "torch >= 1.7.0",
+    "pytorch-lightning",
+    "tensorboard",
+]
 full = [
     "qsprpred[deep]",
     "qsprpred[extra]",
     "qsprpred[chemprop]",
+    "qsprpred[randomnets]",
 ]
 dev = [
-    "qsprpred[full]",
     "pre-commit",
     "isort",
     "yapf",

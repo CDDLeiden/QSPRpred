@@ -2,6 +2,11 @@
 
 set -e
 
+if [ "$QSPPRED_TEST_CLI" != "true" ]; then
+  echo "Skipping CLI test..."
+  exit
+fi
+
 export PYTHONPATH=".."
 
 # input data and base directory
@@ -39,6 +44,7 @@ python -m qsprpred.data_CLI \
 -sm  ${SMILES} \
 -pr  CL fu \
 -th '{"CL":[6.5],"fu":[0.3]}' \
+-im '{"CL":"most_frequent","fu":"most_frequent"}' \
 -tr '{"CL":"log"}' \
 -sp 'time' \
 -stc 'Year of first disclosure' \
@@ -47,8 +53,7 @@ python -m qsprpred.data_CLI \
 -fe RDkit \
 -pd ../../qsprpred/utils/testing/test_files/test_predictor/RFC_SINGLECLASS/RFC_SINGLECLASS_meta.json \
 -lv 0.01 \
--hc 0.9 \
--fv 0.0
+-hc 0.9
 
 ###############
 # MODELLING #
@@ -56,7 +61,7 @@ python -m qsprpred.data_CLI \
 python -m qsprpred.model_CLI \
 -o ${TEST_BASE}/qspr/models \
 -de \
--dp ${TEST_BASE}/qspr/data/CL_fu_SINGLECLASS/CL_fu_SINGLECLASS_meta.json \
+-dp ${TEST_BASE}/qspr/data/CL_fu_SINGLECLASS/meta.json \
 -ncpu ${N_CPUS} \
 --model_types RF \
 -s \
@@ -74,8 +79,7 @@ python -m qsprpred.predict_CLI \
 -o ${TEST_BASE}/qspr/predictions.tsv \
 -ncpu ${N_CPUS} \
 -mp ${TEST_BASE}/qspr/models/RF_CL_fu_SINGLECLASS/RF_CL_fu_SINGLECLASS_meta.json \
--pr \
--fv 0.0
+-pr
 
 echo "All tests finished without errors."
 

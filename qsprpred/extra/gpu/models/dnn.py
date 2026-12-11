@@ -12,12 +12,13 @@ import torch
 from sklearn.model_selection import ShuffleSplit
 
 from qsprpred.tasks import ModelTasks
-from .base_torch import QSPRModelPyTorchGPU, DEFAULT_TORCH_GPUS
+
 from ....data.sampling.splits import DataSplit
-from ....data.tables.qspr import QSPRDataset
-from ....extra.gpu.models.neural_network import STFullyConnected, Base
+from ....data.tables.qspr import QSPRTable
+from ....extra.gpu.models.neural_network import Base, STFullyConnected
 from ....models.early_stopping import EarlyStoppingMode, early_stopping
 from ....models.monitors import BaseMonitor, FitMonitor
+from .base_torch import DEFAULT_TORCH_GPUS, QSPRModelPyTorchGPU
 
 
 class DNNModel(QSPRModelPyTorchGPU):
@@ -36,9 +37,6 @@ class DNNModel(QSPRModelPyTorchGPU):
         featureCalculators (MoleculeDescriptorsCalculator):
             feature calculator instance taken from the data set
             or deserialized from file if the model is loaded without data
-        featureStandardizer (SKLearnStandardizer):
-            feature standardizer instance taken from the data set
-            or deserialized from file if the model is loaded without data
         baseDir (str):
             base directory of the model, the model files
             are stored in a subdirectory `{baseDir}/{outDir}/`
@@ -54,7 +52,6 @@ class DNNModel(QSPRModelPyTorchGPU):
             number of epochs to wait before early stop
             if no progress on validation set score
     """
-
     def getGPUs(self):
         return self.gpus
 
@@ -76,16 +73,16 @@ class DNNModel(QSPRModelPyTorchGPU):
             self.estimator.device = self.device
 
     def __init__(
-            self,
-            base_dir: str,
-            alg: Type = STFullyConnected,
-            name: str | None = None,
-            parameters: dict | None = None,
-            random_state: int | None = None,
-            autoload: bool = True,
-            gpus: list[int] = DEFAULT_TORCH_GPUS,
-            patience: int = 50,
-            tol: float = 0,
+        self,
+        base_dir: str,
+        alg: Type = STFullyConnected,
+        name: str | None = None,
+        parameters: dict | None = None,
+        random_state: int | None = None,
+        autoload: bool = True,
+        gpus: list[int] = DEFAULT_TORCH_GPUS,
+        patience: int = 50,
+        tol: float = 0,
     ):
         """Initialize a DNNModel model.
 
@@ -128,30 +125,22 @@ class DNNModel(QSPRModelPyTorchGPU):
         )
         self.setGPUs(gpus)
 
-    def initRandomState(self, random_state):
-        """Set random state if applicable.
-        Defaults to random state of dataset if no random state is provided by the constructor.
-
-        Args:
-            random_state (int): Random state to use for shuffling and other random operations.
-        """
-        super().initRandomState(random_state)
-        if random_state is not None:
-            torch.manual_seed(random_state)
-
     @property
     def supportsEarlyStopping(self) -> bool:
         """Whether the model supports early stopping or not."""
         return True
 
-    def initFromDataset(self, data: QSPRDataset | None):
-        super().initFromDataset(data)
+    def initFromData(self, data: QSPRTable | None, pipeline: Any = None):
+        """Initialize the model from dataset and pipeline."""
+        super().initFromData(data, pipeline)
         if self.targetProperties[0].task.isRegression():
             self.nClass = 1
         elif data is not None:
             self.nClass = self.targetProperties[0].nClasses
-        if data is not None:
-            self.nDim = data.getFeatures()[0].shape[1]
+        if pipeline is not None and pipeline.featureNames is not None:
+            self.nDim = len(pipeline.featureNames)
+        else:
+            self.nDim = len(data.getDescriptorNames())
 
     def loadEstimator(self, params: dict | None = None) -> object:
         """Load model from file or initialize new model.
@@ -173,6 +162,7 @@ class DNNModel(QSPRModelPyTorchGPU):
             is_reg=self.task == ModelTasks.REGRESSION,
             patience=self.patience,
             tol=self.tol,
+            random_state=self.randomState,
         )
         # set parameters if available and return
         new_parameters = self.getParameters(params)
@@ -181,7 +171,7 @@ class DNNModel(QSPRModelPyTorchGPU):
         return estimator
 
     def loadEstimatorFromFile(
-            self, params: dict | None = None, fallback_load: bool = True
+        self, params: dict | None = None, fallback_load: bool = True
     ) -> object:
         """Load estimator from file.
 
@@ -225,16 +215,16 @@ class DNNModel(QSPRModelPyTorchGPU):
 
     @early_stopping
     def fit(
-            self,
-            X: pd.DataFrame | np.ndarray,
-            y: pd.DataFrame | np.ndarray,
-            estimator: Any | None = None,
-            mode: EarlyStoppingMode = EarlyStoppingMode.NOT_RECORDING,
-            split: DataSplit | None = None,
-            monitor: FitMonitor | None = None,
-            **kwargs,
+        self,
+        X: pd.DataFrame | np.ndarray,
+        y: pd.DataFrame | np.ndarray,
+        estimator: Any | None = None,
+        mode: EarlyStoppingMode = EarlyStoppingMode.NOT_RECORDING,
+        split: DataSplit | None = None,
+        monitor: FitMonitor | None = None,
+        **kwargs,
     ):
-        """Fit the model to the given data matrix or `QSPRDataset`.
+        """Fit the model to the given data matrix or `QSPRTable`.
 
         Args:
             X (pd.DataFrame, np.ndarray): data matrix to fit
@@ -263,6 +253,12 @@ class DNNModel(QSPRModelPyTorchGPU):
             n_splits=1, test_size=0.1, random_state=self.randomState
         )
         X, y = self.convertToNumpy(X, y)
+        
+        # Make sure the estimator has the correct dimensions
+        # FIXME: This is a hack to make sure the estimator has the correct dimensions
+        estimator.set_params(n_dim = X.shape[1])
+        self.nDim = X.shape[1]
+
         # fit with early stopping
         if self.earlyStopping:
             # split cross validation fold train set into train
@@ -289,7 +285,9 @@ class DNNModel(QSPRModelPyTorchGPU):
         return estimator_fit
 
     def predict(
-            self, X: pd.DataFrame | np.ndarray | QSPRDataset, estimator: Any = None
+        self,
+        X: pd.DataFrame | np.ndarray | QSPRTable,
+        estimator: Any = None
     ) -> np.ndarray:
         """See `QSPRModel.predict`."""
         estimator = self.estimator if estimator is None else estimator
@@ -303,7 +301,9 @@ class DNNModel(QSPRModelPyTorchGPU):
             return scores[0]
 
     def predictProba(
-            self, X: pd.DataFrame | np.ndarray | QSPRDataset, estimator: Any = None
+        self,
+        X: pd.DataFrame | np.ndarray | QSPRTable,
+        estimator: Any = None
     ) -> np.ndarray:
         """See `QSPRModel.predictProba`."""
         estimator = self.estimator if estimator is None else estimator

@@ -3,7 +3,7 @@ import time
 from abc import ABC, abstractmethod
 from concurrent import futures
 from concurrent.futures import Future
-from typing import Iterable, Callable, Literal, Generator, Any
+from typing import Any, Callable, Generator, Iterable, Literal
 
 from pebble import ProcessFuture
 
@@ -31,16 +31,26 @@ def batched_generator(iterable: Iterable, batch_size: int) -> Generator:
         yield batch
 
 
+class Parallelizable(ABC):
+    """An abstract class to facilitate parallel processing of an arbitrary function."""
+
+    @property
+    @abstractmethod
+    def nJobs(self) -> int:
+        """Get the number of jobs to run in parallel."""
+
+    @nJobs.setter
+    @abstractmethod
+    def nJobs(self, n_jobs: int):
+        """Set the number of jobs to run in parallel."""
+
+
 class ParallelGenerator(ABC):
     """An abstract class to facilitate parallel processing of an arbitrary generator."""
 
     @abstractmethod
     def make(
-            self,
-            generator: Generator,
-            process_func: Callable,
-            *args,
-            **kwargs
+            self, generator: Generator, process_func: Callable, *args, **kwargs
     ) -> Generator:
         """
         This method is used to wrap an input generator or an iterable
@@ -62,10 +72,10 @@ class ParallelGenerator(ABC):
 
     def __call__(
             self,
-            generator: Generator,
+            generator: Generator[Any, None, None],
             process_func: Callable,
             *args,
-            **kwargs
+            **kwargs,
     ) -> Generator:
         """
         This method is used to wrap the `make` method and call it with the
@@ -97,7 +107,7 @@ class JITParallelGenerator(ParallelGenerator, ABC):
             n_workers: int | None = None,
             worker_type: Literal["cpu", "gpu"] = "cpu",
             use_gpus: list[int] | None = None,
-            jobs_per_gpu: int = 1
+            jobs_per_gpu: int = 1,
     ):
         """Configures the multiprocessing pool generator.
 
@@ -114,8 +124,10 @@ class JITParallelGenerator(ParallelGenerator, ABC):
         """
         self.workerType = worker_type
         if self.workerType not in ["cpu", "gpu"]:
-            raise ValueError(f"The 'worker_type' must be one of 'cpu' "
-                             f"or 'gpu', got {self.workerType} instead.")
+            raise ValueError(
+                f"The 'worker_type' must be one of 'cpu' "
+                f"or 'gpu', got {self.workerType} instead."
+            )
         if self.workerType == "gpu" and n_workers is not None:
             logger.warning(
                 "The 'n_workers' argument is ignored when 'worker_type' is 'gpu'."
@@ -206,8 +218,7 @@ class JITParallelGenerator(ParallelGenerator, ABC):
         """
 
     @abstractmethod
-    def createJob(self, pool: Any, process_func: Callable, *args,
-                  **kwargs) -> Any:
+    def createJob(self, pool: Any, process_func: Callable, *args, **kwargs) -> Any:
         """Submit a job to the pool that applies the function to a generator item.
 
         Args:
@@ -226,11 +237,7 @@ class JITParallelGenerator(ParallelGenerator, ABC):
         """
 
     def make(
-            self,
-            generator: Generator,
-            process_func: Callable,
-            *args,
-            **kwargs
+            self, generator: Generator, process_func: Callable, *args, **kwargs
     ) -> Generator:
         """A parallel "JIT (Just In Time)" generator that
         yields the results of a function
@@ -271,19 +278,32 @@ class JITParallelGenerator(ParallelGenerator, ABC):
                     # take a slice of the generator
                     input_args = [next(generator), *list(args)]
                     # add our next slice to the pool
-                    gpu = None
-                    if self.workerType == "gpu":
-                        # get the next free GPU
-                        gpu = gpu_pool.pop(0)
-                    job = self.createJob(
-                        pool,
-                        process_func,
-                        *input_args,
-                        **dict(**kwargs, gpu=gpu) if gpu is not None else kwargs
-                    )
-                    queue.append(job)
-                    if self.workerType == "gpu":
-                        gpus_to_jobs[job] = gpu
+                    if self.nWorkers > 1:
+                        gpu = None
+                        if self.workerType == "gpu":
+                            # get the next free GPU
+                            gpu = gpu_pool.pop(0)
+                        job = self.createJob(
+                            pool,
+                            process_func,
+                            *input_args,
+                            **dict(**kwargs, gpu=gpu) if gpu is not None else kwargs,
+                        )
+                        queue.append(job)
+                        logger.debug(
+                            f"Submitted job {job} for input: {input_args}"
+                        )
+                        if gpu is not None:
+                            logger.debug(f"Assigned GPU {gpu} to job {job}.")
+                        if self.workerType == "gpu":
+                            gpus_to_jobs[job] = gpu
+                    else:
+                        # if only one worker, just run the job outside the pool entirely
+                        logger.debug(
+                            f"Running job for input: {input_args} without parallelization."
+                        )
+                        result = process_func(*input_args, **kwargs)
+                        yield result
                 except StopIteration:
                     # no more data, clear out the slice generator
                     done = True
@@ -295,8 +315,11 @@ class JITParallelGenerator(ParallelGenerator, ABC):
                     try:
                         # check process status
                         self.checkProcess(process)
+                        logger.debug(
+                            f"Process {process} check OK, checking for result...")
                         # check if result available
                         is_ready = self.checkResultAvailable(process)
+                        logger.debug(f"Process {process} ready?: {is_ready}")
                         if is_ready:
                             result = self.getResult(process)
                             logger.debug(
@@ -305,14 +328,20 @@ class JITParallelGenerator(ParallelGenerator, ABC):
                             yield result
                             if self.workerType == "gpu":
                                 gpu_pool.append(gpus_to_jobs[process])
-                                logger.debug(
-                                    f"GPU {gpus_to_jobs[process]} is free.")
+                                logger.debug(f"GPU {gpus_to_jobs[process]} is free.")
                                 logger.debug(f"Free GPUs now: {gpu_pool}")
                                 logger.debug(
-                                    f"Deleting job {process} from gpus_to_jobs.")
+                                    f"Deleting job {process} from gpus_to_jobs."
+                                )
                                 del gpus_to_jobs[process]
+                            logger.debug(
+                                f"Finished processing {process}, moving to the next one."
+                            )
                             break  # make sure to pop the next item from the generator
                         else:
+                            logger.debug(
+                                f"Result for process {process} not available yet, putting it back in the queue."
+                            )
                             # result not available yet, put process back in the queue
                             queue.append(process)
                     except Exception as exp:
@@ -334,10 +363,11 @@ class ThreadsJITGenerator(JITParallelGenerator):
 
     def getPool(self) -> Any:
         from concurrent.futures import ThreadPoolExecutor
+
         return ThreadPoolExecutor(max_workers=self.nWorkers)
 
     def checkResultAvailable(self, process: Future):
-        time.sleep(0.1)
+        time.sleep(0.01)
         return process.done()
 
     def getResult(self, process: Any):
@@ -349,13 +379,8 @@ class ThreadsJITGenerator(JITParallelGenerator):
     def handleException(self, process: Any, exception: Exception) -> Any:
         return exception
 
-    def createJob(self, pool: Any, process_func: Callable, *args,
-                  **kwargs) -> Any:
-        return pool.submit(
-            process_func,
-            *args,
-            **kwargs
-        )
+    def createJob(self, pool: Any, process_func: Callable, *args, **kwargs) -> Any:
+        return pool.submit(process_func, *args, **kwargs)
 
 
 class MultiprocessingJITGenerator(JITParallelGenerator):
@@ -367,21 +392,25 @@ class MultiprocessingJITGenerator(JITParallelGenerator):
     """
 
     def getPool(self):
-        return multiprocessing.Pool(
-            processes=self.nWorkers
-        )
+        try:
+            ctx = multiprocessing.get_context("fork")
+        except ValueError:
+            ctx = multiprocessing.get_context("spawn")
+        return ctx.Pool(processes=self.nWorkers)
 
     def checkResultAvailable(self, process):
         try:
-            process.wait(0.1)
+            process.wait(0.01)
             # check if process is done
             if not process.ready():
                 # not finished, return nothing
+                logger.debug(f"Process {process} not ready yet.")
                 return False
             else:
                 return True
         except (futures.TimeoutError, TimeoutError):
             # not done yet, return nothing
+            logger.debug(f"Process {process} timed out.")
             return False
 
     def getResult(self, process):
@@ -394,11 +423,7 @@ class MultiprocessingJITGenerator(JITParallelGenerator):
         return exception
 
     def createJob(self, pool, process_func, *args, **kwargs):
-        return pool.apply_async(
-            process_func,
-            args,
-            kwargs
-        )
+        return pool.apply_async(process_func, args=args, kwds=kwargs)
 
 
 class PebbleJITGenerator(JITParallelGenerator):
@@ -413,7 +438,7 @@ class PebbleJITGenerator(JITParallelGenerator):
             worker_type: Literal["cpu", "gpu"] = "cpu",
             use_gpus: list[int] | None = None,
             jobs_per_gpu: int = 1,
-            timeout: int | None = None
+            timeout: int | None = None,
     ):
         """Configures the multiprocessing pool generator.
 
@@ -435,20 +460,28 @@ class PebbleJITGenerator(JITParallelGenerator):
             n_workers=n_workers,
             worker_type=worker_type,
             use_gpus=use_gpus,
-            jobs_per_gpu=jobs_per_gpu
+            jobs_per_gpu=jobs_per_gpu,
         )
         self.timeout = timeout
 
     def getPool(self) -> Any:
         try:
             from pebble import ProcessPool
-            return ProcessPool(max_workers=self.nWorkers)
+
+            try:
+                ctx = multiprocessing.get_context("fork")
+            except ValueError:
+                ctx = multiprocessing.get_context("spawn")
+
+            return ProcessPool(
+                max_workers=self.nWorkers,
+                context=ctx,
+            )
         except ImportError:
-            raise ImportError(
-                "Failed to import pool type 'pebble'. Install it first.")
+            raise ImportError("Failed to import pool type 'pebble'. Install it first.")
 
     def checkResultAvailable(self, process: ProcessFuture):
-        time.sleep(0.1)
+        time.sleep(0.01)
         return process.done()
 
     def getResult(self, process: Any):
@@ -458,7 +491,7 @@ class PebbleJITGenerator(JITParallelGenerator):
         # check if job timed out
         if process.done() and type(process._exception) in [
             TimeoutError,
-            futures.TimeoutError
+            futures.TimeoutError,
         ]:
             raise process._exception
 
@@ -467,8 +500,5 @@ class PebbleJITGenerator(JITParallelGenerator):
 
     def createJob(self, pool: Any, process_func: Callable, *args, **kwargs) -> Any:
         return pool.schedule(
-            process_func,
-            args=args,
-            kwargs=kwargs,
-            timeout=self.timeout
+            process_func, args=args, kwargs=kwargs, timeout=self.timeout
         )

@@ -59,6 +59,9 @@ The following options are available:
   packages other than RDKit
 - deep : include deep learning models (torch and chemprop)
 - chemprop: include the ChemProp integration (only ChemProp versions < 2.0.0 supported at the moment)
+- randomnets: include the dependencies of the RandomNets integration. The `randomnets`
+  package itself is not on PyPI, so install it from GitHub as well:
+  `pip install git+https://github.com/EBjerrum/RandomNets.git`
 - full : include all optional dependecies (requires cupy, `pip install cupy-cudaX`,
   replace X with your [cuda version](https://docs.cupy.dev/en/stable/install.html))
 

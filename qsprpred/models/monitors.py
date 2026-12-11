@@ -9,22 +9,23 @@ import pandas as pd
 from rdkit import Chem
 from rdkit.Chem import Draw
 
-from .model import QSPRModel
-from ..data.tables.qspr import QSPRDataset
+from ..data.tables.interfaces.qspr_data_set import QSPRDataSet
 from ..utils.serialization import JSONSerializable
+from .model import QSPRModel
+from ..data.processing.pipeline import DatasetPipeline
+from ..data.sampling.splits import DataSplit
 
 
 class FitMonitor(JSONSerializable, ABC):
     """Base class for monitoring the fitting of a model."""
-
     @abstractmethod
     def onFitStart(
-            self,
-            model: QSPRModel,
-            X_train: np.ndarray,
-            y_train: np.ndarray,
-            X_val: np.ndarray | None = None,
-            y_val: np.ndarray | None = None,
+        self,
+        model: QSPRModel,
+        X_train: np.ndarray,
+        y_train: np.ndarray,
+        X_val: np.ndarray | None = None,
+        y_val: np.ndarray | None = None,
     ):
         """Called before the training has started.
 
@@ -83,17 +84,26 @@ class FitMonitor(JSONSerializable, ABC):
 
 class AssessorMonitor(FitMonitor):
     """Base class for monitoring the assessment of a model."""
-
     @abstractmethod
     def onAssessmentStart(
-            self, model: QSPRModel, data: QSPRDataset, assesment_type: str
+        self,
+        model: QSPRModel,
+        data: QSPRDataSet,
+        pipeline: DatasetPipeline,
+        assessment_name: str,
+        parameters: dict,
+        split: DataSplit,
+
     ):
         """Called before the assessment has started.
 
         Args:
             model (QSPRModel): model to assess
-            data (QSPRDataset): data set used in assessment
-            assesment_type (str): type of assessment
+            data (QSPRDataSet): data set used in assessment
+            pipeline (DatasetPipeline): pipeline used in assessment
+            assessment_name (str): type of assessment
+            parameters (dict): parameters used in the assessment
+            split (DataSplit): split used in the assessment
         """
 
     @abstractmethod
@@ -106,12 +116,12 @@ class AssessorMonitor(FitMonitor):
 
     @abstractmethod
     def onFoldStart(
-            self,
-            fold: int,
-            X_train: np.ndarray,
-            y_train: np.ndarray,
-            X_test: np.ndarray,
-            y_test: np.ndarray,
+        self,
+        fold: int,
+        X_train: np.ndarray,
+        y_train: np.ndarray,
+        X_test: np.ndarray,
+        y_test: np.ndarray,
     ):
         """Called before each fold of the assessment.
 
@@ -125,7 +135,10 @@ class AssessorMonitor(FitMonitor):
 
     @abstractmethod
     def onFoldEnd(
-            self, model_fit: Any | tuple[Any, int], fold_predictions: pd.DataFrame
+        self,
+        model_fit: Any | tuple[Any, int],
+        fold_predictions: pd.DataFrame,
+        scores: list[float] | float,
     ):
         """Called after each fold of the assessment.
 
@@ -133,22 +146,22 @@ class AssessorMonitor(FitMonitor):
             model_fit (Any|tuple[Any, int]): fitted estimator of the current fold, or
                                              tuple containing the fitted estimator and
                                              the number of epochs it was trained for
+            fold_predictions (pd.DataFrame): predictions of the current fold
+            scores (list[float] | float): scores of the current fold
         """
 
 
 class HyperparameterOptimizationMonitor(AssessorMonitor):
     """Base class for monitoring the hyperparameter optimization of a model."""
-
     @abstractmethod
     def onOptimizationStart(
-            self, model: QSPRModel, data: QSPRDataset, config: dict,
-            optimization_type: str
+        self, model: QSPRModel, data: QSPRDataSet, config: dict, optimization_type: str
     ):
         """Called before the hyperparameter optimization has started.
 
         Args:
             model (QSPRModel): model to optimize
-            data (QSPRDataset): data set used in optimization
+            data (QSPRDataSet): data set used in optimization
             config (dict): configuration of the hyperparameter optimization
             optimization_type (str): type of hyperparameter optimization
         """
@@ -183,14 +196,13 @@ class HyperparameterOptimizationMonitor(AssessorMonitor):
 
 class NullMonitor(HyperparameterOptimizationMonitor):
     """Monitor that does nothing."""
-
     def onFitStart(
-            self,
-            model: QSPRModel,
-            X_train: np.ndarray,
-            y_train: np.ndarray,
-            X_val: np.ndarray | None = None,
-            y_val: np.ndarray | None = None,
+        self,
+        model: QSPRModel,
+        X_train: np.ndarray,
+        y_train: np.ndarray,
+        X_val: np.ndarray | None = None,
+        y_val: np.ndarray | None = None,
     ):
         """Called before the training has started.
 
@@ -242,14 +254,24 @@ class NullMonitor(HyperparameterOptimizationMonitor):
         """
 
     def onAssessmentStart(
-            self, model: QSPRModel, data: QSPRDataset, assesment_type: str
+        self,
+        model: QSPRModel,
+        data: QSPRDataSet,
+        pipeline: DatasetPipeline,
+        assessment_name: str,
+        parameters: dict,
+        split: DataSplit,
+
     ):
         """Called before the assessment has started.
 
         Args:
             model (QSPRModel): model to assess
-            data (QSPRDataset): data set used in assessment
-            assesment_type (str): type of assessment
+            data (QSPRDataSet): data set used in assessment
+            pipeline (DatasetPipeline): pipeline used in assessment
+            assessment_name (str): type of assessment
+            parameters (dict): parameters used in the assessment
+            split (DataSplit): split used in the assessment
         """
 
     def onAssessmentEnd(self, predictions: pd.DataFrame):
@@ -260,12 +282,12 @@ class NullMonitor(HyperparameterOptimizationMonitor):
         """
 
     def onFoldStart(
-            self,
-            fold: int,
-            X_train: np.ndarray,
-            y_train: np.ndarray,
-            X_test: np.ndarray,
-            y_test: np.ndarray,
+        self,
+        fold: int,
+        X_train: np.ndarray,
+        y_train: np.ndarray,
+        X_test: np.ndarray,
+        y_test: np.ndarray,
     ):
         """Called before each fold of the assessment.
 
@@ -278,7 +300,10 @@ class NullMonitor(HyperparameterOptimizationMonitor):
         """
 
     def onFoldEnd(
-            self, model_fit: Any | tuple[Any, int], fold_predictions: pd.DataFrame
+        self,
+        model_fit: Any | tuple[Any, int],
+        fold_predictions: pd.DataFrame,
+        scores: list[float] | float,
     ):
         """Called after each fold of the assessment.
 
@@ -286,17 +311,18 @@ class NullMonitor(HyperparameterOptimizationMonitor):
             model_fit (Any|tuple[Any, int]): fitted estimator of the current fold, or
                                              tuple containing the fitted estimator and
                                              the number of epochs it was trained for
+            fold_predictions (pd.DataFrame): predictions of the current fold
+            scores (list[float] | float): scores of the current fold
         """
 
     def onOptimizationStart(
-            self, model: QSPRModel, data: QSPRDataset, config: dict,
-            optimization_type: str
+        self, model: QSPRModel, data: QSPRDataSet, config: dict, optimization_type: str
     ):
         """Called before the hyperparameter optimization has started.
 
         Args:
             model (QSPRModel): model to optimize
-            data (QSPRDataset): data set used in optimization
+            data (QSPRDataSet): data set used in optimization
             config (dict): configuration of the hyperparameter optimization
             optimization_type (str): type of hyperparameter optimization
         """
@@ -332,7 +358,6 @@ class ListMonitor(HyperparameterOptimizationMonitor):
     Attributes:
         monitors (list[HyperparameterOptimizationMonitor]): list of monitors
     """
-
     def __init__(self, monitors: list[HyperparameterOptimizationMonitor]):
         """Initialize the monitor.
 
@@ -342,12 +367,12 @@ class ListMonitor(HyperparameterOptimizationMonitor):
         self.monitors = monitors
 
     def onFitStart(
-            self,
-            model: QSPRModel,
-            X_train: np.ndarray,
-            y_train: np.ndarray,
-            X_val: np.ndarray | None = None,
-            y_val: np.ndarray | None = None,
+        self,
+        model: QSPRModel,
+        X_train: np.ndarray,
+        y_train: np.ndarray,
+        X_val: np.ndarray | None = None,
+        y_val: np.ndarray | None = None,
     ):
         """Called before the training has started.
 
@@ -411,17 +436,28 @@ class ListMonitor(HyperparameterOptimizationMonitor):
             monitor.onBatchEnd(batch, loss)
 
     def onAssessmentStart(
-            self, model: QSPRModel, data: QSPRDataset, assesment_type: str
+        self,
+        model: QSPRModel,
+        data: QSPRDataSet,
+        pipeline: DatasetPipeline,
+        assessment_name: str,
+        parameters: dict,
+        split: DataSplit
     ):
         """Called before the assessment has started.
 
         Args:
             model (QSPRModel): model to assess
-            data (QSPRDataset): data set used in assessment
-            assesment_type (str): type of assessment
+            data (QSPRDataSet): data set used in assessment
+            pipeline (DatasetPipeline): pipeline used in assessment
+            assessment_name (str): type of assessment
+            parameters (dict): parameters used in the assessment
+            split (DataSplit): split used in the assessment
         """
         for monitor in self.monitors:
-            monitor.onAssessmentStart(model, data, assesment_type)
+            monitor.onAssessmentStart(
+                model, data, pipeline, assessment_name, parameters, split
+            )
 
     def onAssessmentEnd(self, predictions: pd.DataFrame):
         """Called after the assessment has finished.
@@ -433,12 +469,12 @@ class ListMonitor(HyperparameterOptimizationMonitor):
             monitor.onAssessmentEnd(predictions)
 
     def onFoldStart(
-            self,
-            fold: int,
-            X_train: np.ndarray,
-            y_train: np.ndarray,
-            X_test: np.ndarray,
-            y_test: np.ndarray,
+        self,
+        fold: int,
+        X_train: np.ndarray,
+        y_train: np.ndarray,
+        X_test: np.ndarray,
+        y_test: np.ndarray,
     ):
         """Called before each fold of the assessment.
 
@@ -453,7 +489,10 @@ class ListMonitor(HyperparameterOptimizationMonitor):
             monitor.onFoldStart(fold, X_train, y_train, X_test, y_test)
 
     def onFoldEnd(
-            self, model_fit: Any | tuple[Any, int], fold_predictions: pd.DataFrame
+        self,
+        model_fit: Any | tuple[Any, int],
+        fold_predictions: pd.DataFrame,
+        scores: list[float] | float,
     ):
         """Called after each fold of the assessment.
 
@@ -461,19 +500,20 @@ class ListMonitor(HyperparameterOptimizationMonitor):
             model_fit (Any|tuple[Any, int]): fitted estimator of the current fold, or
                                              tuple containing the fitted estimator and
                                              the number of epochs it was trained for
+            fold_predictions (pd.DataFrame): predictions of the current fold
+            scores (list[float] | float): scores of the current fold
         """
         for monitor in self.monitors:
-            monitor.onFoldEnd(model_fit, fold_predictions)
+            monitor.onFoldEnd(model_fit, fold_predictions, scores)
 
     def onOptimizationStart(
-            self, model: QSPRModel, data: QSPRDataset, config: dict,
-            optimization_type: str
+        self, model: QSPRModel, data: QSPRDataSet, config: dict, optimization_type: str
     ):
         """Called before the hyperparameter optimization has started.
 
         Args:
             model (QSPRModel): model to optimize
-            data (QSPRDataset): data set used in optimization
+            data (QSPRDataSet): data set used in optimization
             config (dict): configuration of the hyperparameter optimization
             optimization_type (str): type of hyperparameter optimization
         """
@@ -532,11 +572,14 @@ class BaseMonitor(HyperparameterOptimizationMonitor):
                 predictions, estimators, fits)
         scores (pd.DataFrame): scores for each hyperparameter search iteration
         model (QSPRModel): model to optimize
-        data (QSPRDataset): dataset used in optimization
+        data (QSPRDataSet): dataset used in optimization
 
-        assessmentType (str): type of current assessment
+        assessmentName (str): type of current assessment
         assessmentModel (QSPRModel): model to assess in current assessment
-        assessmentDataset (QSPRDataset): data set used in current assessment
+        assessmentDataset (QSPRDataSet): data set used in current assessment
+        assessmentPipeline (DatasetPipeline): pipeline used in current assessment
+        assessmentParameters (dict): parameters used in current assessment
+        assessmentSplit (DataSplit): split used in current assessment
         foldData (dict): dictionary of input data, keyed by the fold index, of the
             current assessment
         predictions (pd.DataFrame): predictions for the dataset of the current assessment
@@ -564,7 +607,6 @@ class BaseMonitor(HyperparameterOptimizationMonitor):
         bestEpoch (int): index of the best epoch of the current fit of the current
             assessment
     """
-
     def __init__(self):
         self.data = None
         self.model = None
@@ -575,15 +617,19 @@ class BaseMonitor(HyperparameterOptimizationMonitor):
         self.bestParameters = None
         self.parameters = {}
         self.assessments = {}
-        self.scores = pd.DataFrame(
-            columns=["aggregated_score", "fold_scores"]
-        ).rename_axis("Iteration")
+        self.scores = pd.DataFrame(columns=["aggregated_score", "fold_scores"]
+                                  ).rename_axis("Iteration")
         self.iteration = None
 
         # assessment data
         self.assessmentModel = None
         self.assessmentDataset = None
+        self.assessmentPipeline = None
+        self.assessmentName = None
+        self.assessmentParameters = None
+        self.assessmentSplit = None
         self.foldData = {}
+        self.foldScores = {}
         self.predictions = None
         self.estimators = {}
         self.currentFold = None
@@ -615,14 +661,13 @@ class BaseMonitor(HyperparameterOptimizationMonitor):
         super().__setstate__(state)
 
     def onOptimizationStart(
-            self, model: QSPRModel, data: QSPRDataset, config: dict,
-            optimization_type: str
+        self, model: QSPRModel, data: QSPRDataSet, config: dict, optimization_type: str
     ):
         """Called before the hyperparameter optimization has started.
 
         Args:
             model (QSPRModel): model to optimize
-            data (QSPRDataset): data set used in optimization
+            data (QSPRDataSet): data set used in optimization
             config (dict): configuration of the hyperparameter optimization
             optimization_type (str): type of hyperparameter optimization
         """
@@ -664,18 +709,30 @@ class BaseMonitor(HyperparameterOptimizationMonitor):
         self.iteration += 1
 
     def onAssessmentStart(
-            self, model: QSPRModel, data: QSPRDataset, assesment_type: str
+        self,
+        model: QSPRModel,
+        data: QSPRDataSet,
+        pipeline: DatasetPipeline,
+        assessment_name: str,
+        parameters: dict,
+        split: DataSplit,
     ):
         """Called before the assessment has started.
 
         Args:
             model (QSPRModel): model to assess
-            data (QSPRDataset): data set used in assessment
-            assesment_type (str): type of assessment
+            data (QSPRDataSet): data set used in assessment
+            pipeline (DatasetPipeline): pipeline used in assessment
+            assessment_name (str): type of assessment
+            parameters (dict): parameters used in the assessment
+            split (DataSplit): split used in the assessment
         """
         self.assessmentModel = model
         self.assessmentDataset = data
-        self.assessmentType = assesment_type
+        self.assessmentPipeline = pipeline
+        self.assessmentName = assessment_name
+        self.assessmentParameters = parameters
+        self.assessmentSplit = split
 
     def onAssessmentEnd(self, predictions: pd.DataFrame):
         """Called after the assessment has finished.
@@ -686,12 +743,12 @@ class BaseMonitor(HyperparameterOptimizationMonitor):
         self.predictions = predictions
 
     def onFoldStart(
-            self,
-            fold: int,
-            X_train: np.ndarray,
-            y_train: np.ndarray,
-            X_test: np.ndarray,
-            y_test: np.ndarray,
+        self,
+        fold: int,
+        X_train: np.ndarray,
+        y_train: np.ndarray,
+        X_test: np.ndarray,
+        y_test: np.ndarray,
     ):
         """Called before each fold of the assessment.
 
@@ -711,7 +768,10 @@ class BaseMonitor(HyperparameterOptimizationMonitor):
         }
 
     def onFoldEnd(
-            self, model_fit: Any | tuple[Any, int], fold_predictions: pd.DataFrame
+        self,
+        model_fit: Any | tuple[Any, int],
+        fold_predictions: pd.DataFrame,
+        scores: list[float] | float,
     ):
         """Called after each fold of the assessment.
 
@@ -720,8 +780,12 @@ class BaseMonitor(HyperparameterOptimizationMonitor):
                                              tuple containing the fitted estimator and
                                              the number of epochs it was trained for
             fold_predictions (pd.DataFrame): predictions of the current fold
+            scores (list[float] | float): scores of the current fold
         """
+        # not saving fold_predictions, as they are already stored in self.predictions
+        # after the last fold
         self.estimators[self.currentFold] = model_fit
+        self.foldScores[self.currentFold] = scores
         self.fits[self.currentFold] = self._getFit()
         self._clearFit()
 
@@ -729,16 +793,37 @@ class BaseMonitor(HyperparameterOptimizationMonitor):
         """Clear the assessment data."""
         self.assessmentModel = None
         self.asssessmentDataset = None
+        self.assessmentPipeline = None
+        self.assessmentName = None
+        self.assessmentParameters = None
+        self.assessmentSplit = None
         self.foldData = {}
         self.predictions = None
         self.estimators = {}
+        self.foldScores = {}
+        self.currentFold = None
         self.fits = {}
 
-    def _get_assessment(self) -> tuple[QSPRModel, QSPRDataset, pd.DataFrame, dict]:
+    def _get_assessment(self) -> tuple[
+        QSPRModel,
+        QSPRDataSet,
+        DatasetPipeline,
+        str,
+        dict,
+        DataSplit,
+        pd.DataFrame,
+        dict,
+        dict,
+        dict
+        ]:
         """Return the assessment data."""
         return {
             "assessmentModel": self.assessmentModel,
             "assessmentDataset": self.assessmentDataset,
+            "assessmentPipeline": self.assessmentPipeline,
+            "assessmentName": self.assessmentName,
+            "assessmentParameters": self.assessmentParameters,
+            "assessmentSplit": self.assessmentSplit,
             "foldData": self.foldData,
             "predictions": self.predictions,
             "estimators": self.estimators,
@@ -746,18 +831,18 @@ class BaseMonitor(HyperparameterOptimizationMonitor):
         }
 
     def onFitStart(
-            self,
-            model: QSPRModel,
-            X_train: np.ndarray,
-            y_train: np.ndarray,
-            X_val: np.ndarray | None = None,
-            y_val: np.ndarray | None = None,
+        self,
+        model: QSPRModel,
+        X_train: np.ndarray,
+        y_train: np.ndarray,
+        X_val: np.ndarray | None = None,
+        y_val: np.ndarray | None = None,
     ):
         """Called before the training has started.
 
         Args:
             model (QSPRModel): model to be fitted
-            data (QSPRDataset): data set used in training
+            data (QSPRDataSet): data set used in training
             X_train (np.ndarray): training data
             y_train (np.ndarray): training targets
             X_val (np.ndarray | None): validation data, used for early stopping
@@ -839,10 +924,10 @@ class BaseMonitor(HyperparameterOptimizationMonitor):
 
 class FileMonitor(BaseMonitor):
     def __init__(
-            self,
-            save_optimization: bool = True,
-            save_assessments: bool = True,
-            save_fits: bool = True,
+        self,
+        save_optimization: bool = True,
+        save_assessments: bool = True,
+        save_fits: bool = True,
     ):
         """Monitor hyperparameter optimization, assessment and fitting to files.
 
@@ -859,14 +944,13 @@ class FileMonitor(BaseMonitor):
         self.outDir = None
 
     def onOptimizationStart(
-            self, model: QSPRModel, data: QSPRDataset, config: dict,
-            optimization_type: str
+        self, model: QSPRModel, data: QSPRDataSet, config: dict, optimization_type: str
     ):
         """Called before the hyperparameter optimization has started.
 
         Args:
             model (QSPRModel): model to optimize
-            data (QSPRDataset): data set used in optimization
+            data (QSPRDataSet): data set used in optimization
             config (dict): configuration of the hyperparameter optimization
             optimization_type (str): type of hyperparameter optimization
         """
@@ -908,22 +992,33 @@ class FileMonitor(BaseMonitor):
             )
 
     def onAssessmentStart(
-            self, model: QSPRModel, data: QSPRDataset, assesment_type: str
+        self,
+        model: QSPRModel,
+        data: QSPRDataSet,
+        pipeline: DatasetPipeline,
+        assessment_name: str,
+        parameters: dict,
+        split: DataSplit,
     ):
         """Called before the assessment has started.
 
         Args:
             model (QSPRModel): model to assess
-            data (QSPRDataset): data set used in assessment
-            assesment_type (str): type of assessment
+            data (QSPRDataSet): data set used in assessment
+            pipeline (DatasetPipeline): pipeline used in assessment
+            assessment_name (str): type of assessment
+            parameters (dict): parameters used in the assessment
+            split (DataSplit): split used in the assessment
         """
-        super().onAssessmentStart(model, data, assesment_type)
+        super().onAssessmentStart(
+            model, data, pipeline, assessment_name, parameters, split
+        )
         self.outDir = self.outDir or model.outDir
         if self.saveAssessments:
             if self.iteration is not None:
-                self.assessmentPath = f"{self.optimizationItPath}/{self.assessmentType}"
+                self.assessmentPath = f"{self.optimizationItPath}/{self.assessmentName}"
             else:
-                self.assessmentPath = f"{self.outDir}/{self.assessmentType}"
+                self.assessmentPath = f"{self.outDir}/{self.assessmentName}"
             os.makedirs(self.assessmentPath, exist_ok=True)
 
     def onAssessmentEnd(self, predictions: pd.DataFrame):
@@ -934,17 +1029,36 @@ class FileMonitor(BaseMonitor):
         """
         super().onAssessmentEnd(predictions)
         if self.saveAssessments:
+            # save metadata to json
+            metadata = {
+                "assessmentModel": self.assessmentModel.name,
+                "assessmentDataset": self.assessmentDataset.name,
+                "assessmentPipeline": self.assessmentPipeline.__str__(),
+                "assessmentParameters": self.assessmentParameters,
+                "assessmentSplit": self.assessmentSplit.__class__.__name__,
+                "targetProperties": self.assessmentDataset.getTargetPropertiesNames(),
+                "foldScores": self.foldScores,
+            }
+            if self.optimizationType is not None:
+                metadata["optimizationType"] = self.optimizationType
+                metadata["hyperParamOpt_iteration"] = self.iteration
+
+            # save metadata to json
+            with open(f"{self.assessmentPath}/{self.assessmentName}_settings.json", "w") as f:
+                json.dump(metadata, f, indent=4)
+
             predictions.to_csv(
-                f"{self.assessmentPath}/{self.assessmentType}_predictions.tsv", sep="\t"
+                f"{self.assessmentPath}/{self.assessmentName}_predictions.tsv",
+                sep="\t"
             )
 
     def onFitStart(
-            self,
-            model: QSPRModel,
-            X_train: np.ndarray,
-            y_train: np.ndarray,
-            X_val: np.ndarray | None = None,
-            y_val: np.ndarray | None = None,
+        self,
+        model: QSPRModel,
+        X_train: np.ndarray,
+        y_train: np.ndarray,
+        X_val: np.ndarray | None = None,
+        y_val: np.ndarray | None = None,
     ):
         """Called before the training has started.
 
@@ -963,7 +1077,7 @@ class FileMonitor(BaseMonitor):
                 self.fitPath = f"{self.optimizationItPath}"
             if self.currentFold is not None:
                 self.fitPath = (
-                    f"{self.fitPath}/{self.assessmentType}/fold_{self.currentFold}"
+                    f"{self.fitPath}/{self.assessmentName}/fold_{self.currentFold}"
                 )
             os.makedirs(self.fitPath, exist_ok=True)
 
@@ -982,7 +1096,6 @@ class FileMonitor(BaseMonitor):
 
 class WandBMonitor(BaseMonitor):
     """Monitor hyperparameter optimization to weights and biases."""
-
     def __init__(self, project_name: str, **kwargs):
         """Monitor assessment to weights and biases.
 
@@ -999,16 +1112,17 @@ class WandBMonitor(BaseMonitor):
 
         wandb.login()
 
+        self.run = None
         self.projectName = project_name
         self.kwargs = kwargs
 
     def onFoldStart(
-            self,
-            fold: int,
-            X_train: np.ndarray,
-            y_train: np.ndarray,
-            X_test: np.ndarray,
-            y_test: np.ndarray,
+        self,
+        fold: int,
+        X_train: np.ndarray,
+        y_train: np.ndarray,
+        X_test: np.ndarray,
+        y_test: np.ndarray,
     ):
         """Called before each fold of the assessment.
 
@@ -1023,10 +1137,15 @@ class WandBMonitor(BaseMonitor):
         config = {
             "fold": fold,
             "model": self.assessmentModel.name,
-            "assessmentType": self.assessmentType,
+            "assessmentName": self.assessmentName,
+            "assessmentDataset": self.assessmentDataset.name,
+            "assessmentPipeline": self.assessmentPipeline.__str__(),
+            "assessmentParameters": self.assessmentParameters,
+            "assessmentSplit": self.assessmentSplit.__class__.__name__,
+            "targetProperties": self.assessmentDataset.getTargetPropertiesNames(),
         }
         # add hyperparameter optimization parameters if available
-        if hasattr(self, "optimizationType"):
+        if self.optimizationType is not None:
             config["optimizationType"] = self.optimizationType
             config.update(self.parameters[self.iteration])
             config["hyperParamOpt_iteration"] = self.iteration
@@ -1035,44 +1154,49 @@ class WandBMonitor(BaseMonitor):
 
         group = (
             f"{self.model.name}_{self.optimizationType}_{self.iteration}"
-            if hasattr(self, "optimizationType")
+            if self.optimizationType is not None
             else f"{self.assessmentModel.name}"
         )
-        name = f"{group}_{self.assessmentType}_{fold}"
+        name = f"{group}_{self.assessmentName}_{fold}"
 
-        self.wandb.init(
+        self.run = self.wandb.init(
             project=self.projectName,
             config=config,
             name=name,
             group=group,
-            dir=f"{self.assessmentModel.outDir}",
+            dir=self.assessmentModel.outDir,
             **self.kwargs,
         )
 
     def onFoldEnd(
-            self, model_fit: Any | tuple[Any, int], fold_predictions: pd.DataFrame
+        self,
+        model_fit: Any | tuple[Any, int],
+        fold_predictions: pd.DataFrame,
+        scores: list[float] | float,
     ):
         """Called after each fold of the assessment.
 
         Args:
-            model_fit (Any |tuple[Any, int]):
-                fitted estimator of the current fold
+            model_fit (Any|tuple[Any, int]): fitted estimator of the current fold, or
+                                             tuple containing the fitted estimator and
+                                             the number of epochs it was trained for
+            fold_predictions (pd.DataFrame): predictions of the current fold
+            scores (list[float] | float): scores of the current fold
         """
-        super().onFoldEnd(model_fit, fold_predictions)
+        super().onFoldEnd(model_fit, fold_predictions, scores)
 
         fold_predictions_copy = deepcopy(fold_predictions)
 
         # add smiles to fold predictions by merging on index
         dataset_smiles = self.assessmentDataset.getDF()[
-            self.assessmentDataset.smilesCol
-        ]
+            self.assessmentDataset.smilesProp]
         fold_predictions_copy = fold_predictions_copy.merge(
             dataset_smiles, left_index=True, right_index=True
         )
 
         fold_predictions_copy["molecule"] = None
         for index, row in fold_predictions_copy.iterrows():
-            mol = Chem.MolFromSmiles(row[self.assessmentDataset.smilesCol])
+            mol = Chem.MolFromSmiles(row[self.assessmentDataset.smilesProp])
             if mol is not None:
                 fold_predictions_copy.at[index, "molecule"] = self.wandb.Image(
                     Draw.MolToImage(mol, size=(200, 200))
@@ -1080,16 +1204,24 @@ class WandBMonitor(BaseMonitor):
 
         wandbTable = self.wandb.Table(data=fold_predictions_copy)
 
-        self.wandb.log({"Test Results": wandbTable})
-        self.wandb.finish()
+        self.run.log({"Fold predictions": wandbTable})
+        if isinstance(scores, list):
+            tasks = self.assessmentDataset.getTargetPropertiesNames()
+            scores = {tasks[i]: scores[i] for i in range(len(tasks))}
+        else:
+            scores = {"fold score": scores}
+        self.run.log(scores)
+
+        self.run.finish()
+        self.run = None
 
     def onFitStart(
-            self,
-            model: QSPRModel,
-            X_train: np.ndarray,
-            y_train: np.ndarray,
-            X_val: np.ndarray | None = None,
-            y_val: np.ndarray | None = None,
+        self,
+        model: QSPRModel,
+        X_train: np.ndarray,
+        y_train: np.ndarray,
+        X_val: np.ndarray | None = None,
+        y_val: np.ndarray | None = None,
     ):
         """Called before the training has started.
 
@@ -1098,13 +1230,14 @@ class WandBMonitor(BaseMonitor):
         """
         super().onFitStart(model, X_train, y_train, X_val, y_val)
         # initialize wandb run if not already initialized
-        if not self.wandb.run:
-            self.wandb.init(
+        if not self.run:
+            print("Initializing wandb run for fit:", self.fitModel.outDir)
+            self.run = self.wandb.init(
                 project=self.projectName,
                 config={"model": self.fitModel.name},
                 name=f"{self.fitModel.name}_fit",
                 group=self.fitModel.name,
-                dir=f"{self.fitModel.outDir}",
+                dir=self.fitModel.outDir,
                 **self.kwargs,
             )
 
@@ -1116,10 +1249,11 @@ class WandBMonitor(BaseMonitor):
             best_epoch (int | None): index of the best epoch
         """
         super().onFitEnd(estimator, best_epoch)
-        self.wandb.log({"best_epoch": best_epoch})
-        # finish wandb run if not already finished
-        if not hasattr(self, "assessmentType"):
-            self.wandb.finish()
+        self.run.log({"best_epoch": best_epoch})
+        # finish wandb run here if not fit from Assessor
+        if not hasattr(self, "assessmentName"):
+            self.run.finish()
+            self.run = None
 
     def onEpochEnd(self, epoch: int, train_loss: float, val_loss: float | None = None):
         """Called after each epoch of the training.
@@ -1130,7 +1264,7 @@ class WandBMonitor(BaseMonitor):
             val_loss (float | None): validation loss of the current epoch
         """
         super().onEpochEnd(epoch, train_loss, val_loss)
-        self.wandb.log({"epoch": epoch, "train_loss": train_loss, "val_loss": val_loss})
+        self.run.log({"epoch": epoch, "train_loss": train_loss, "val_loss": val_loss})
 
     def onBatchEnd(self, batch: int, loss: float):
         """Called after each batch of the training.
@@ -1140,4 +1274,4 @@ class WandBMonitor(BaseMonitor):
             loss (float): loss of the current batch
         """
         super().onBatchEnd(batch, loss)
-        self.wandb.log({"batch": batch, "loss": loss})
+        self.run.log({"batch": batch, "loss": loss})

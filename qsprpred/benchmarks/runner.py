@@ -5,8 +5,9 @@ import queue
 import random
 import sys
 import traceback
-from threading import Lock as TLock, Thread
-from typing import Generator, Any
+from threading import Lock as TLock
+from threading import Thread
+from typing import Any, Generator
 
 import pandas as pd
 
@@ -14,18 +15,31 @@ from qsprpred.extra.gpu.utils.parallel import TorchJITGenerator
 from .replica import Replica
 from .settings.benchmark import BenchmarkSettings
 from ..logs import logger
-from ..utils.parallel import ParallelGenerator, MultiprocessingJITGenerator, \
-    ThreadsJITGenerator, PebbleJITGenerator
+from ..utils.parallel import (
+    MultiprocessingJITGenerator,
+    ParallelGenerator,
+    PebbleJITGenerator,
+    ThreadsJITGenerator,
+)
 
 
 class ExcThread(Thread):
     """Thread that can catch exceptions from the target function."""
 
     def __init__(self, *args, **kwargs):
+        """Initialize the thread.
+
+        Args:
+            args:
+                Arguments to pass to the `Thread` constructor.
+            kwargs:
+                Keyword arguments to pass to the `Thread` constructor.
+        """
         super().__init__(*args, **kwargs)
         self.bucket = queue.Queue()
 
     def run(self):
+        """Run the thread and catch exceptions."""
         try:
             super().run()
         except Exception:
@@ -52,13 +66,16 @@ class BenchmarkRunner:
     Attributes:
         settings (BenchmarkSettings):
             Benchmark settings.
-        nProc (int):
-            Number of processes to use.
+        parallelGeneratorCPU (ParallelGenerator):
+            Parallel generator for CPU replicas.
         resultsFile (str):
             Path to the results file.
         dataDir (str):
             Path to the directory to store data.
-
+        lock_data_t (Any):
+            Lock for data set operations.
+        lock_report_t (Any):
+            Lock for final report file operations.
     """
 
     # default locks for threads
@@ -115,10 +132,9 @@ class BenchmarkRunner:
         """
         logger.debug("Initializing BenchmarkRunner...")
         self.settings = settings
-        self.parallelGeneratorCPU = (parallel_generator_cpu or
-                                     MultiprocessingJITGenerator(
-                                         os.cpu_count()
-                                     ))
+        self.parallelGeneratorCPU = (
+                parallel_generator_cpu or PebbleJITGenerator(os.cpu_count())
+        )
         self.parallelGeneratorGPU = parallel_generator_gpu
         self.dataDir = data_dir
         self.resultsFile = results_file if results_file else f"{data_dir}/results.tsv"
@@ -139,12 +155,10 @@ class BenchmarkRunner:
         benchmark_settings = self.settings
         benchmark_settings.checkConsistency()
         ret = (
-                benchmark_settings.n_replicas
-                * len(benchmark_settings.data_sources)
-                * len(benchmark_settings.descriptors)
-                * len(benchmark_settings.target_props)
-                * len(benchmark_settings.prep_settings)
-                * len(benchmark_settings.models)
+                benchmark_settings.n_replicas * len(benchmark_settings.data_sources) *
+                len(benchmark_settings.descriptors) * len(
+            benchmark_settings.target_props) *
+                len(benchmark_settings.pipelines) * len(benchmark_settings.models)
         )
         if len(benchmark_settings.optimizers) > 0:
             ret *= len(benchmark_settings.optimizers)
@@ -172,10 +186,15 @@ class BenchmarkRunner:
         """
         if isinstance(generator, TorchJITGenerator):
             import torch.multiprocessing
+
             manager = torch.multiprocessing.Manager()
         elif isinstance(generator, (MultiprocessingJITGenerator, PebbleJITGenerator)):
             import multiprocessing
-            manager = multiprocessing.Manager()
+
+            try:
+                manager = multiprocessing.get_context("fork").Manager()
+            except ValueError:
+                manager = multiprocessing.get_context("spawn").Manager()
         elif isinstance(generator, ThreadsJITGenerator):
             return self.lock_data_t, self.lock_report_t
         else:
@@ -190,7 +209,7 @@ class BenchmarkRunner:
             self,
             generator: ParallelGenerator,
             replicas: Generator[Replica, None, None],
-            raise_errors=False,
+            raise_errors: bool = False,
     ):
         """Processes replicas in parallel using the given `ParallelGenerator`.
         Each generated replica is run by the `runReplica` method, which
@@ -210,13 +229,15 @@ class BenchmarkRunner:
         """
         lock_data, lock_report = self.createLocks(generator)
         for result in generator(
-                replicas,
-                self.runReplica,
-                self.resultsFile,
-                lock_data,
-                lock_report
+                replicas, self.runReplica, self.resultsFile, lock_data, lock_report
         ):
             if isinstance(result, self.ReplicaException):
+                # show traceback and continue
+                traceback.print_exception(
+                    type(result.exception),
+                    result.exception,
+                    result.exception.__traceback__,
+                )
                 if raise_errors:
                     raise result.exception
                 else:
@@ -228,7 +249,7 @@ class BenchmarkRunner:
             else:
                 logger.debug(f"Return success from replica: {result}")
 
-    def run(self, raise_errors=False) -> pd.DataFrame:
+    def run(self, raise_errors: bool = False) -> pd.DataFrame:
         """Runs the benchmarking experiments.
 
         Args:
@@ -323,8 +344,7 @@ class BenchmarkRunner:
         indices = [x + 1 for x in range(benchmark_settings.n_replicas)]
         optimizers = (
             benchmark_settings.optimizers
-            if len(benchmark_settings.optimizers) > 0
-            else [None]
+            if len(benchmark_settings.optimizers) > 0 else [None]
         )
         product = itertools.product(
             indices,
@@ -332,7 +352,7 @@ class BenchmarkRunner:
             benchmark_settings.data_sources,
             benchmark_settings.descriptors,
             benchmark_settings.target_props,
-            benchmark_settings.prep_settings,
+            benchmark_settings.pipelines,
             benchmark_settings.models,
             optimizers,
         )
@@ -342,6 +362,7 @@ class BenchmarkRunner:
                 *settings,
                 random_seed=seeds[idx],
                 assessors=benchmark_settings.assessors,
+                subsets=benchmark_settings.subsets,
             )
 
     def makeReplica(self, *args, **kwargs) -> Replica:
@@ -355,14 +376,14 @@ class BenchmarkRunner:
         return Replica(*args, **kwargs)
 
     @classmethod
-    def getLoggerForReplica(cls, replica: Replica, level: int = logging.DEBUG):
+    def getLoggerForReplica(cls, replica: Replica, level: int = logging.INFO):
         """Returns a logger for the given replica.
 
         Args:
             replica (Replica):
                 Replica to get the logger for.
             level (int, optional):
-                Log level. Defaults to logging.DEBUG.
+                Log level. Defaults to logging.INFO.
         """
         replica_logger = logging.getLogger(replica.id)
         if len(replica_logger.handlers) > 0:
@@ -482,25 +503,17 @@ class BenchmarkRunner:
                 if cls.checkReplicaInResultsFile(replica, results_file):
                     logger.warning(f"Skipping {replica.id}. Already in results file.")
                     return replica.id
-                logger.debug("Initializing data...")
+                logger.debug(f"Initializing data ({replica.id})...")
                 cls.initData(replica)
-                logger.debug("Done.")
-            logger.debug("Preparing data set...")
-            replica.prepData()
-            logger.debug("Done.")
-            logger.debug("Initializing model...")
+            logger.debug(f"Initializing model ({replica.id})...")
             replica.initModel()
-            logger.debug("Done.")
-            logger.debug("Running assessments...")
+            logger.debug(f"Running assessments ({replica.id})...")
             replica.runAssessment()
-            logger.debug("Done.")
-            logger.debug("Creating report...")
+            logger.debug(f"Creating report ({replica.id})...")
             df_report = cls.replicaToReport(replica)
-            logger.debug("Done.")
             with lock_report:
-                logger.debug(f"Adding report to: {results_file}")
+                logger.debug(f"Adding report to ({replica.id}): {results_file}")
                 cls.appendReportToResults(df_report, results_file)
-                logger.debug("Done.")
             logger.debug(f"Finished replica: {replica.id}")
             return replica.id
         except Exception as e:

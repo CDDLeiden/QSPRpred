@@ -6,6 +6,12 @@
          "neurons_h1" : ["int", 50, 200],
          "neurons_hx" : ["int", 50, 200],
          "extra_layer": ["categorical", [true, false]]}, "bayes"],
+["HiddenSizesFullyConnected", {"batch_size" : [32, 256],
+         "hidden_sizes" : [[50, 25], [100, 50, 25]]}, "grid"],
+["HiddenSizesFullyConnected", {"batch_size" : ["int", 32, 256],
+         "lr": ["uniform", 1e-8, 1e-2]}, "bayes"],
 ["MoleculeModel", {"hidden_size": [50, 200]}, "grid"],
-["MoleculeModel", {"hidden_size": ["int", 50, 200]}, "bayes"]
+["MoleculeModel", {"hidden_size": ["int", 50, 200]}, "bayes"],
+["Randomnets", {"dim": [16, 32]}, "grid"],
+["Randomnets", {"dim": ["int", 16, 32]}, "bayes"]
 ]

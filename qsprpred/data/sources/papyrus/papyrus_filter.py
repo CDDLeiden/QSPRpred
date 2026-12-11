@@ -14,11 +14,27 @@ from papyrus_scripts.reader import read_papyrus
 from qsprpred.logs import logger
 
 
+def to_pandas(data) -> pd.DataFrame:
+    """Convert a data frame returned by `papyrus_scripts` to pandas.
+
+    Newer versions of `papyrus_scripts` return polars data frames.
+
+    Args:
+        data (pd.DataFrame | polars.DataFrame): data frame to convert
+
+    Returns:
+        pd.DataFrame: the data as a pandas data frame
+    """
+    if isinstance(data, pd.DataFrame):
+        return data
+    return data.to_pandas()
+
+
 def papyrus_filter(
     version: str,
     acc_key: list[str],
     quality: str,
-    outdir: str,
+    out_dir: str,
     activity_types: list[str] | str = "all",
     prefix: str | None = None,
     drop_duplicates: bool = True,
@@ -35,7 +51,7 @@ def papyrus_filter(
         version (str): Papyrus database version
         acc_key (list): list of UniProt accession keys
         quality (str): str with minimum quality of dataset to keep
-        outdir (str): path to the location of Papyrus data
+        out_dir (str): path to the location of Papyrus data
         activity_types (list, str): list of activity types to keep
         prefix (str): prefix for the output file
         drop_duplicates (bool): boolean to drop duplicates from the final dataset
@@ -50,9 +66,9 @@ def papyrus_filter(
         outfile (str): path to the output file
     """
     prefix = prefix or f"{'_'.join(acc_key)}_{quality}"
-    outfile = os.path.join(outdir, f"{prefix}.tsv")
+    outfile = os.path.join(out_dir, f"{prefix}.tsv")
 
-    papyrus_dir = outdir if not papyrus_dir else papyrus_dir
+    papyrus_dir = out_dir if not papyrus_dir else papyrus_dir
 
     if use_existing and os.path.exists(outfile):
         logger.info(f"Using existing data from {outfile}...")
@@ -72,7 +88,7 @@ def papyrus_filter(
     logger.info("Initialized filters.")
 
     # filter data per chunk
-    filtered_data = consume_chunks(generator=filter3)
+    filtered_data = to_pandas(consume_chunks(generator=filter3))
     logger.info(f"Number of compounds:{filtered_data.shape[0]}")
 
     # filter out duplicate InChiKeys
