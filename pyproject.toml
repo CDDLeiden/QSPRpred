@@ -58,6 +58,7 @@ dependencies = [
     "jsonpickle",
     "papyrus_scripts",
     "gbmtsplits",
+    "pulp < 3.4",
     "mlchemad",
     "mols2grid"
 ]
