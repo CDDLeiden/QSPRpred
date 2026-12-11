@@ -12,7 +12,7 @@ from qsprpred.logs import logger
 
 from ...tables.mol import MoleculeTable
 from ..data_source import DataSource
-from .papyrus_filter import papyrus_filter
+from .papyrus_filter import papyrus_filter, to_pandas
 
 
 class Papyrus(DataSource):
@@ -177,9 +177,9 @@ class Papyrus(DataSource):
         if os.path.exists(path) and use_existing:
             return pd.read_table(path)
         else:
-            protein_data = papyrus_scripts.read_protein_set(
+            protein_data = to_pandas(papyrus_scripts.read_protein_set(
                 source_path=self.dataDir, version=self.version
-            )
+            ))
             protein_data["accession"] = protein_data["target_id"].apply(
                 lambda x: x.split("_")[0]
             )
