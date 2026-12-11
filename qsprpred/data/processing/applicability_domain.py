@@ -160,12 +160,16 @@ class MLChemAD(ApplicabilityDomain):
 
     def __getstate__(self):
         o_dict = super().__getstate__()
-        o_dict["applicabilityDomain"] = ml2json.to_dict(self.applicabilityDomain)
+        # ml2json can only serialize fitted MLChemAD domains: for unfitted ones it
+        # calls `get_params`, which they lack, so those are kept as plain objects
+        if self.fitted:
+            o_dict["applicabilityDomain"] = ml2json.to_dict(self.applicabilityDomain)
         return o_dict
 
     def __setstate__(self, state):
         super().__setstate__(state)
-        self.applicabilityDomain = ml2json.from_dict(state["applicabilityDomain"])
+        if isinstance(state["applicabilityDomain"], dict):
+            self.applicabilityDomain = ml2json.from_dict(state["applicabilityDomain"])
 
     def fit(self, X: pd.DataFrame) -> None:
         """Fit the applicability domain model.

@@ -1,3 +1,4 @@
+import copy
 import itertools
 
 import numpy as np
@@ -128,6 +129,19 @@ class TestApplicabilityDomain(DataSetsPathMixIn, QSPRTestCase):
 
         ad.toFile(f"{self.generatedPath}/test_ad.json")
         ad_fromfile = MLChemAD.fromFile(f"{self.generatedPath}/test_ad.json")
+        self.assertIsInstance(ad_fromfile.contains(self.dataset.getDescriptors()),
+                              pd.Series)
+
+    def testUnfittedApplicabilityDomain(self):
+        """Test copying and serialization of an unfitted applicability domain."""
+        ad = MLChemAD(KNNAD(dist="jaccard", scaling=None, alpha=0.95))
+        ad_copy = copy.deepcopy(ad)
+        self.assertFalse(ad_copy.fitted)
+
+        ad.toFile(f"{self.generatedPath}/test_ad_unfitted.json")
+        ad_fromfile = MLChemAD.fromFile(f"{self.generatedPath}/test_ad_unfitted.json")
+        self.assertFalse(ad_fromfile.fitted)
+        ad_fromfile.fit(self.dataset.getDescriptors())
         self.assertIsInstance(ad_fromfile.contains(self.dataset.getDescriptors()),
                               pd.Series)
 
