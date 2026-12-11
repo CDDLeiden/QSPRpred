@@ -1,6 +1,24 @@
 # Change Log
 
-From v3.2.1 to v4.0.0
+From v3.2.1 to v3.3.0
+
+## Breaking Changes
+
+Code written for v3.2.1 needs to be updated for this release. In short:
+
+- Classes and methods were renamed: `QSPRDataset` is now `QSPRTable`, `TargetProperty`
+  is now `TargetSpec`, `MLChemADWrapper` is now `MLChemAD`, and `CrossValAssessor` and
+  `TestSetAssessor` are replaced by `Assessor`. See [Changes](#changes) for all renamed
+  classes, methods and arguments.
+- `MoleculeTable` and `QSPRTable` are now backed by a `ChemStore` storage object; create
+  them from a `pandas.DataFrame` with the `fromDF` factory method.
+- Data preparation moved from `QSPRTable.prepareDataset` and related methods to the new
+  `DatasetPipeline`, and `QSPRTable.split` no longer stores the split in the data set.
+  See [Removed Features](#removed-features) for the methods that were removed.
+- Scikit-learn models saved with an earlier version of QSPRpred cannot be loaded with
+  `ml2json` 1.0 or later, which new installations usually get, because `ml2json` 1.0 changed its
+  file format. Load such models in an environment with `ml2json` < 1.0, or retrain
+  and save them again.
 
 ## Fixes
 
