@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>qsprpred.extra.data.storage.protein.interfaces.storedprotein &mdash; QSPRpred 4.0.0a3 documentation</title>
+  <title>qsprpred.extra.data.storage.protein.interfaces.storedprotein &mdash; QSPRpred 3.3.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../../../../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../../../../../../../_static/css/theme.css?v=19f00094" />
       <link rel="stylesheet" type="text/css" href="../../../../../../../_static/sphinx-design.min.css?v=95c83b7e" />
@@ -16,7 +16,7 @@
   
         <script src="../../../../../../../_static/jquery.js?v=5d32c60e"></script>
         <script src="../../../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-        <script src="../../../../../../../_static/documentation_options.js?v=665135b5"></script>
+        <script src="../../../../../../../_static/documentation_options.js?v=3eb8911e"></script>
         <script src="../../../../../../../_static/doctools.js?v=9a2dae69"></script>
         <script src="../../../../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
         <script>
@@ -53,7 +53,7 @@
             QSPRpred
           </a>
               <div class="version">
-                v4.0.0a3
+                v3.3.0
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../../../../../../search.html" method="get">
@@ -106,48 +106,48 @@
 <div class="viewcode-block" id="StoredProtein">
 <a class="viewcode-back" href="../../../../../../../api/qsprpred.extra.data.storage.protein.interfaces.html#qsprpred.extra.data.storage.protein.interfaces.storedprotein.StoredProtein">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">StoredProtein</span><span class="p">(</span><span class="n">ABC</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;A protein object.</span>
+<span class="w">    </span><span class="sd">"""A protein object.</span>
 
 <span class="sd">    Attributes:</span>
 <span class="sd">        id (str): id of the protein</span>
 <span class="sd">        sequence (str): sequence of the protein</span>
 <span class="sd">        props (dict[str, Any]): properties of the protein</span>
 <span class="sd">        representations (Iterable[StoredProtein]): representations of the protein</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="nd">@property</span>
     <span class="nd">@abstractmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">id</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Get the id of the protein.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Get the id of the protein."""</span>
 
     <span class="nd">@property</span>
     <span class="nd">@abstractmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">sequence</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Get the sequence of the protein.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Get the sequence of the protein."""</span>
 
     <span class="nd">@property</span>
     <span class="nd">@abstractmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">props</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Get the properties of the protein.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Get the properties of the protein."""</span>
 
 <div class="viewcode-block" id="StoredProtein.as_pdb">
 <a class="viewcode-back" href="../../../../../../../api/qsprpred.extra.data.storage.protein.interfaces.html#qsprpred.extra.data.storage.protein.interfaces.storedprotein.StoredProtein.as_pdb">[docs]</a>
     <span class="nd">@abstractmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">as_pdb</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return the protein as a PDB file.&quot;&quot;&quot;</span></div>
+<span class="w">        </span><span class="sd">"""Return the protein as a PDB file."""</span></div>
 
 
 <div class="viewcode-block" id="StoredProtein.as_fasta">
 <a class="viewcode-back" href="../../../../../../../api/qsprpred.extra.data.storage.protein.interfaces.html#qsprpred.extra.data.storage.protein.interfaces.storedprotein.StoredProtein.as_fasta">[docs]</a>
     <span class="nd">@abstractmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">as_fasta</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return the protein as a FASTA file.&quot;&quot;&quot;</span></div>
+<span class="w">        </span><span class="sd">"""Return the protein as a FASTA file."""</span></div>
 
 
 <div class="viewcode-block" id="StoredProtein.as_rd_mol">
 <a class="viewcode-back" href="../../../../../../../api/qsprpred.extra.data.storage.protein.interfaces.html#qsprpred.extra.data.storage.protein.interfaces.storedprotein.StoredProtein.as_rd_mol">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">as_rd_mol</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Chem</span><span class="o">.</span><span class="n">Mol</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return the protein as an RDKit molecule.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Return the protein as an RDKit molecule."""</span>
         <span class="n">pdb</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">as_pdb</span><span class="p">()</span>
         <span class="k">if</span> <span class="n">pdb</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">return</span> <span class="n">Chem</span><span class="o">.</span><span class="n">MolFromPDBBlock</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">as_pdb</span><span class="p">())</span></div>
@@ -155,13 +155,13 @@
 
     <span class="nd">@property</span>
     <span class="nd">@abstractmethod</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">representations</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Iterable</span><span class="p">[</span><span class="s2">&quot;StoredProtein&quot;</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Get all representations of the protein.&quot;&quot;&quot;</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">representations</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Iterable</span><span class="p">[</span><span class="s2">"StoredProtein"</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Get all representations of the protein."""</span>
 
     <span class="nd">@property</span>
     <span class="nd">@abstractmethod</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">parent</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">&quot;StoredProtein&quot;</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Get the parent protein.&quot;&quot;&quot;</span></div>
+    <span class="k">def</span><span class="w"> </span><span class="nf">parent</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">"StoredProtein"</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Get the parent protein."""</span></div>
 
 </pre></div>
 

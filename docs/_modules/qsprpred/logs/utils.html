@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>qsprpred.logs.utils &mdash; QSPRpred 4.0.0a3 documentation</title>
+  <title>qsprpred.logs.utils &mdash; QSPRpred 3.3.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=19f00094" />
       <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
@@ -16,7 +16,7 @@
   
         <script src="../../../_static/jquery.js?v=5d32c60e"></script>
         <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-        <script src="../../../_static/documentation_options.js?v=665135b5"></script>
+        <script src="../../../_static/documentation_options.js?v=3eb8911e"></script>
         <script src="../../../_static/doctools.js?v=9a2dae69"></script>
         <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
         <script>
@@ -53,7 +53,7 @@
             QSPRpred
           </a>
               <div class="version">
-                v4.0.0a3
+                v3.3.0
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
@@ -110,13 +110,13 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">.</span><span class="w"> </span><span class="kn">import</span> <span class="n">config</span><span class="p">,</span> <span class="n">setLogger</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">LogFileConfig</span>
 
-<span class="n">BACKUP_DIR_FOLDER_PREFIX</span> <span class="o">=</span> <span class="s2">&quot;backup&quot;</span>
+<span class="n">BACKUP_DIR_FOLDER_PREFIX</span> <span class="o">=</span> <span class="s2">"backup"</span>
 
 
 <div class="viewcode-block" id="export_conda_environment">
 <a class="viewcode-back" href="../../../api/qsprpred.logs.html#qsprpred.logs.utils.export_conda_environment">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">export_conda_environment</span><span class="p">(</span><span class="n">filepath</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Export the conda environment to a yaml file.</span>
+<span class="w">    </span><span class="sd">"""Export the conda environment to a yaml file.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        filepath (str): path to the yaml file</span>
@@ -124,15 +124,15 @@
 <span class="sd">    Raises:</span>
 <span class="sd">        subprocess.CalledProcessError: if the command fails</span>
 <span class="sd">        Exception: if an unexpected error occurs</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">try</span><span class="p">:</span>
-        <span class="n">cmd</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;conda env export &gt; </span><span class="si">{</span><span class="n">filepath</span><span class="si">}</span><span class="s2">&quot;</span>
+        <span class="n">cmd</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"conda env export &gt; </span><span class="si">{</span><span class="n">filepath</span><span class="si">}</span><span class="s2">"</span>
         <span class="n">subprocess</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">cmd</span><span class="p">,</span> <span class="n">shell</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">check</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Environment exported to </span><span class="si">{</span><span class="n">filepath</span><span class="si">}</span><span class="s2"> successfully!&quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Environment exported to </span><span class="si">{</span><span class="n">filepath</span><span class="si">}</span><span class="s2"> successfully!"</span><span class="p">)</span>
     <span class="k">except</span> <span class="n">subprocess</span><span class="o">.</span><span class="n">CalledProcessError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Error exporting the environment: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Error exporting the environment: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
     <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;An unexpected error occurred: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span></div>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"An unexpected error occurred: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span></div>
 
 
 
@@ -146,7 +146,7 @@
     <span class="n">init_data</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">dict</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">disable_existing_loggers</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
 <span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Enable file logging.</span>
+<span class="w">    </span><span class="sd">"""Enable file logging.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        log_folder (str): path to the folder where the log file should be stored</span>
@@ -155,7 +155,7 @@
 <span class="sd">        log_name (str, optional): name of the logger. Defaults to None.</span>
 <span class="sd">        init_data (dict, optional): initial data to be logged. Defaults to None.</span>
 <span class="sd">        disable_existing_loggers (bool): whether to disable existing loggers.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="c1"># create log folder if it does not exist</span>
     <span class="n">path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">log_folder</span><span class="p">,</span> <span class="n">filename</span><span class="p">)</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">log_folder</span><span class="p">):</span>
@@ -179,17 +179,17 @@
 
 <div class="viewcode-block" id="generate_backup_runID">
 <a class="viewcode-back" href="../../../api/qsprpred.logs.html#qsprpred.logs.utils.generate_backup_runID">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">generate_backup_runID</span><span class="p">(</span><span class="n">path</span><span class="o">=</span><span class="s2">&quot;.&quot;</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">generate_backup_runID</span><span class="p">(</span><span class="n">path</span><span class="o">=</span><span class="s2">"."</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Generates runID for generation backups of files to be overwritten.</span>
 
 <span class="sd">    If no previous backfiles (starting with #) exists, runid is set to 0, else</span>
 <span class="sd">    to previous runid+1</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
-    <span class="n">regex</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">BACKUP_DIR_FOLDER_PREFIX</span><span class="si">}</span><span class="s2">_[0-9]+&quot;</span>
+    <span class="n">regex</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">BACKUP_DIR_FOLDER_PREFIX</span><span class="si">}</span><span class="s2">_[0-9]+"</span>
     <span class="n">previous</span> <span class="o">=</span> <span class="p">[</span>
-        <span class="nb">int</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="s2">&quot;[0-9]+&quot;</span><span class="p">,</span> <span class="n">_file</span><span class="p">)[</span><span class="mi">0</span><span class="p">])</span>
+        <span class="nb">int</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="s2">"[0-9]+"</span><span class="p">,</span> <span class="n">_file</span><span class="p">)[</span><span class="mi">0</span><span class="p">])</span>
         <span class="k">for</span> <span class="n">_file</span> <span class="ow">in</span> <span class="n">os</span><span class="o">.</span><span class="n">listdir</span><span class="p">(</span><span class="n">path</span><span class="p">)</span> <span class="k">if</span> <span class="n">re</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="n">regex</span><span class="p">,</span> <span class="n">_file</span><span class="p">)</span>
     <span class="p">]</span>
 
@@ -197,11 +197,11 @@
     <span class="k">if</span> <span class="n">previous</span><span class="p">:</span>
         <span class="n">runid</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">previous</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span>
 
-    <span class="c1"># backup_files = sorted([ _file for _file in os.listdir(path) if _file.startswith(&#39;#&#39;)])</span>
+    <span class="c1"># backup_files = sorted([ _file for _file in os.listdir(path) if _file.startswith('#')])</span>
     <span class="c1"># if len(backup_files) == 0 :</span>
     <span class="c1">#     runid = 0</span>
     <span class="c1"># else :</span>
-    <span class="c1">#     previous_id = max([int(_file.split(&#39;.&#39;)[-1][:-1]) for _file in backup_files])</span>
+    <span class="c1">#     previous_id = max([int(_file.split('.')[-1][:-1]) for _file in backup_files])</span>
     <span class="c1">#     runid = previous_id + 1</span>
 
     <span class="k">return</span> <span class="n">runid</span></div>
@@ -211,7 +211,7 @@
 <div class="viewcode-block" id="generate_backup_dir">
 <a class="viewcode-back" href="../../../api/qsprpred.logs.html#qsprpred.logs.utils.generate_backup_dir">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">generate_backup_dir</span><span class="p">(</span><span class="n">root</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">backup_id</span><span class="p">:</span> <span class="nb">int</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Generates backup directory for files to be overwritten.</span>
+<span class="w">    </span><span class="sd">"""Generates backup directory for files to be overwritten.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        root (str): the root directory</span>
@@ -219,9 +219,9 @@
 
 <span class="sd">    Returns:</span>
 <span class="sd">        new_dir: the path to the new backup directory</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">new_dir</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span>
-        <span class="n">root</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">BACKUP_DIR_FOLDER_PREFIX</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="nb">str</span><span class="p">(</span><span class="n">backup_id</span><span class="p">)</span><span class="o">.</span><span class="n">zfill</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span>
+        <span class="n">root</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">BACKUP_DIR_FOLDER_PREFIX</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="nb">str</span><span class="p">(</span><span class="n">backup_id</span><span class="p">)</span><span class="o">.</span><span class="n">zfill</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span>
     <span class="p">)</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">new_dir</span><span class="p">):</span>
         <span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="n">new_dir</span><span class="p">)</span>
@@ -235,29 +235,29 @@
     <span class="n">_dir</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
     <span class="n">backup_id</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
     <span class="n">output_prefixes</span><span class="p">,</span>
-    <span class="n">output_extensions</span><span class="o">=</span><span class="s2">&quot;dummy&quot;</span><span class="p">,</span>
+    <span class="n">output_extensions</span><span class="o">=</span><span class="s2">"dummy"</span><span class="p">,</span>
     <span class="n">cp_suffix</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
 <span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Backs up files in a specified directory to a backup directory.</span>
+<span class="w">    </span><span class="sd">"""Backs up files in a specified directory to a backup directory.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        _dir (str): The directory path where the files to be backed up are located.</span>
 <span class="sd">        backup_id (int): The ID of the backup.</span>
 <span class="sd">        output_prefixes (str): The prefix of the output files to be backed up.</span>
 <span class="sd">        output_extensions (str, optional): The extension of the output files to be</span>
-<span class="sd">            backed up. Defaults to &quot;dummy&quot;.</span>
+<span class="sd">            backed up. Defaults to "dummy".</span>
 <span class="sd">        cp_suffix (list of str, optional): The suffix of the files to be copied instead</span>
 <span class="sd">            of moved. Defaults to None.</span>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        str: A message indicating which files were backed up and where they</span>
 <span class="sd">            were moved/copied.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">message</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
+<span class="sd">    """</span>
+    <span class="n">message</span> <span class="o">=</span> <span class="s2">""</span>
     <span class="n">existing_files</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">listdir</span><span class="p">(</span><span class="n">_dir</span><span class="p">)</span>
     <span class="c1"># if only files with cp_suffix are already existing, only return empty message</span>
     <span class="k">if</span> <span class="n">cp_suffix</span> <span class="ow">and</span> <span class="nb">all</span><span class="p">(</span>
-        <span class="nb">any</span><span class="p">(</span><span class="n">_file</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;.&quot;</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="n">suff</span><span class="p">)</span> <span class="k">for</span> <span class="n">suff</span> <span class="ow">in</span> <span class="n">cp_suffix</span><span class="p">)</span>
+        <span class="nb">any</span><span class="p">(</span><span class="n">_file</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"."</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="n">suff</span><span class="p">)</span> <span class="k">for</span> <span class="n">suff</span> <span class="ow">in</span> <span class="n">cp_suffix</span><span class="p">)</span>
         <span class="k">for</span> <span class="n">_file</span> <span class="ow">in</span> <span class="n">existing_files</span>
     <span class="p">):</span>
         <span class="k">return</span> <span class="n">message</span>
@@ -265,28 +265,28 @@
         <span class="k">if</span> <span class="n">_file</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="n">output_prefixes</span><span class="p">)</span> <span class="ow">or</span> <span class="n">_file</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="n">output_extensions</span><span class="p">):</span>
             <span class="c1"># create backup directory</span>
             <span class="n">backup_dir</span> <span class="o">=</span> <span class="n">generate_backup_dir</span><span class="p">(</span><span class="n">_dir</span><span class="p">,</span> <span class="n">backup_id</span><span class="p">)</span>
-            <span class="n">backup_log</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">backup_dir</span><span class="p">,</span> <span class="s2">&quot;backuplog.log&quot;</span><span class="p">),</span> <span class="s2">&quot;w&quot;</span><span class="p">)</span>
+            <span class="n">backup_log</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">backup_dir</span><span class="p">,</span> <span class="s2">"backuplog.log"</span><span class="p">),</span> <span class="s2">"w"</span><span class="p">)</span>
             <span class="c1"># copy file if it has a suffix in cp_suffix</span>
             <span class="k">if</span> <span class="n">cp_suffix</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="nb">any</span><span class="p">(</span>
-                <span class="n">_file</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;.&quot;</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="n">suff</span><span class="p">)</span> <span class="k">for</span> <span class="n">suff</span> <span class="ow">in</span> <span class="n">cp_suffix</span>
+                <span class="n">_file</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"."</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="n">suff</span><span class="p">)</span> <span class="k">for</span> <span class="n">suff</span> <span class="ow">in</span> <span class="n">cp_suffix</span>
             <span class="p">):</span>
                 <span class="n">shutil</span><span class="o">.</span><span class="n">copyfile</span><span class="p">(</span>
                     <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">_dir</span><span class="p">,</span> <span class="n">_file</span><span class="p">),</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">backup_dir</span><span class="p">,</span> <span class="n">_file</span><span class="p">)</span>
                 <span class="p">)</span>
                 <span class="n">message</span> <span class="o">+=</span> <span class="p">(</span>
-                    <span class="sa">f</span><span class="s2">&quot;Already existing &#39;</span><span class="si">{</span><span class="n">_file</span><span class="si">}</span><span class="s2">&#39; &quot;</span>
-                    <span class="sa">f</span><span class="s2">&quot;was copied to </span><span class="si">{</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="n">backup_dir</span><span class="p">)</span><span class="si">}</span><span class="se">\n</span><span class="s2">&quot;</span>
+                    <span class="sa">f</span><span class="s2">"Already existing '</span><span class="si">{</span><span class="n">_file</span><span class="si">}</span><span class="s2">' "</span>
+                    <span class="sa">f</span><span class="s2">"was copied to </span><span class="si">{</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="n">backup_dir</span><span class="p">)</span><span class="si">}</span><span class="se">\n</span><span class="s2">"</span>
                 <span class="p">)</span>
             <span class="c1"># move file otherwise</span>
             <span class="k">else</span><span class="p">:</span>
                 <span class="n">os</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">_dir</span><span class="p">,</span> <span class="n">_file</span><span class="p">),</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">backup_dir</span><span class="p">,</span> <span class="n">_file</span><span class="p">))</span>
                 <span class="n">backup_log</span><span class="o">.</span><span class="n">write</span><span class="p">(</span>
-                    <span class="sa">f</span><span class="s2">&quot;[</span><span class="si">{</span><span class="n">datetime</span><span class="o">.</span><span class="n">datetime</span><span class="o">.</span><span class="n">now</span><span class="p">()</span><span class="si">}</span><span class="s2">] : </span><span class="si">{</span><span class="n">_file</span><span class="si">}</span><span class="s2"> &quot;</span>
-                    <span class="sa">f</span><span class="s2">&quot;was moved from </span><span class="si">{</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="n">_dir</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span>
+                    <span class="sa">f</span><span class="s2">"[</span><span class="si">{</span><span class="n">datetime</span><span class="o">.</span><span class="n">datetime</span><span class="o">.</span><span class="n">now</span><span class="p">()</span><span class="si">}</span><span class="s2">] : </span><span class="si">{</span><span class="n">_file</span><span class="si">}</span><span class="s2"> "</span>
+                    <span class="sa">f</span><span class="s2">"was moved from </span><span class="si">{</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="n">_dir</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span>
                 <span class="p">)</span>
                 <span class="n">message</span> <span class="o">+=</span> <span class="p">(</span>
-                    <span class="sa">f</span><span class="s2">&quot;Already existing &#39;</span><span class="si">{</span><span class="n">_file</span><span class="si">}</span><span class="s2">&#39; &quot;</span>
-                    <span class="sa">f</span><span class="s2">&quot;was moved to </span><span class="si">{</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="n">backup_dir</span><span class="p">)</span><span class="si">}</span><span class="se">\n</span><span class="s2">&quot;</span>
+                    <span class="sa">f</span><span class="s2">"Already existing '</span><span class="si">{</span><span class="n">_file</span><span class="si">}</span><span class="s2">' "</span>
+                    <span class="sa">f</span><span class="s2">"was moved to </span><span class="si">{</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="n">backup_dir</span><span class="p">)</span><span class="si">}</span><span class="se">\n</span><span class="s2">"</span>
                 <span class="p">)</span>
     <span class="k">return</span> <span class="n">message</span></div>
 
@@ -301,12 +301,12 @@
             <span class="n">output_dir</span><span class="p">,</span>
             <span class="n">backup_id</span><span class="p">,</span>
             <span class="n">output_prefixes</span><span class="p">,</span>
-            <span class="n">output_extensions</span><span class="o">=</span><span class="p">(</span><span class="s2">&quot;json&quot;</span><span class="p">,</span> <span class="s2">&quot;log&quot;</span><span class="p">),</span>
+            <span class="n">output_extensions</span><span class="o">=</span><span class="p">(</span><span class="s2">"json"</span><span class="p">,</span> <span class="s2">"log"</span><span class="p">),</span>
             <span class="n">cp_suffix</span><span class="o">=</span><span class="n">cp_suffix</span><span class="p">,</span>
         <span class="p">)</span>
         <span class="k">return</span> <span class="n">message</span>
     <span class="k">else</span><span class="p">:</span>
-        <span class="k">return</span> <span class="s2">&quot;&quot;</span></div>
+        <span class="k">return</span> <span class="s2">""</span></div>
 
 </pre></div>
 

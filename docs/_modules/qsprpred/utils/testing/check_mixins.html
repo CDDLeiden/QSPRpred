@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>qsprpred.utils.testing.check_mixins &mdash; QSPRpred 4.0.0a3 documentation</title>
+  <title>qsprpred.utils.testing.check_mixins &mdash; QSPRpred 3.3.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=19f00094" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=95c83b7e" />
@@ -16,7 +16,7 @@
   
         <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
         <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-        <script src="../../../../_static/documentation_options.js?v=665135b5"></script>
+        <script src="../../../../_static/documentation_options.js?v=3eb8911e"></script>
         <script src="../../../../_static/doctools.js?v=9a2dae69"></script>
         <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
         <script>
@@ -53,7 +53,7 @@
             QSPRpred
           </a>
               <div class="version">
-                v4.0.0a3
+                v3.3.0
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
@@ -133,13 +133,13 @@
 <div class="viewcode-block" id="StepCheckMixIn">
 <a class="viewcode-back" href="../../../../api/qsprpred.utils.testing.html#qsprpred.utils.testing.check_mixins.StepCheckMixIn">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">StepCheckMixIn</span><span class="p">(</span><span class="n">DataSetsPathMixIn</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Mixin class for common pipeline step checks.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Mixin class for common pipeline step checks."""</span>
 
 <div class="viewcode-block" id="StepCheckMixIn.checkFitTransform">
 <a class="viewcode-back" href="../../../../api/qsprpred.utils.testing.html#qsprpred.utils.testing.check_mixins.StepCheckMixIn.checkFitTransform">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">checkFitTransform</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">step</span><span class="p">:</span> <span class="n">Step</span><span class="p">,</span> <span class="n">dataset</span><span class="p">:</span> <span class="n">QSPRTable</span><span class="p">,</span> <span class="n">fromfile</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> \
             <span class="n">Tuple</span><span class="p">[</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Check basic step fit and transform functionality.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Check basic step fit and transform functionality."""</span>
         <span class="n">X</span> <span class="o">=</span> <span class="n">dataset</span><span class="o">.</span><span class="n">getDescriptors</span><span class="p">()</span>
         <span class="n">y</span> <span class="o">=</span> <span class="n">dataset</span><span class="o">.</span><span class="n">getTargets</span><span class="p">()</span>
 
@@ -161,20 +161,20 @@
 <a class="viewcode-back" href="../../../../api/qsprpred.utils.testing.html#qsprpred.utils.testing.check_mixins.StepCheckMixIn.checkStep">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">checkStep</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">step</span><span class="p">:</span> <span class="n">Step</span><span class="p">,</span> <span class="n">dataset</span><span class="p">:</span> <span class="n">QSPRTable</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span>
         <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Check basic step functionality and serialization.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Check basic step functionality and serialization."""</span>
         <span class="c1"># check if the step can be fitted and transformed</span>
         <span class="n">X_out</span><span class="p">,</span> <span class="n">y_out</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">checkFitTransform</span><span class="p">(</span><span class="n">step</span><span class="p">,</span> <span class="n">dataset</span><span class="p">)</span>
 
         <span class="c1"># check if the step can be serialized and deserialized</span>
-        <span class="n">step</span><span class="o">.</span><span class="n">toFile</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">generatedPath</span><span class="si">}</span><span class="s2">/test_step.json&quot;</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">assertTrue</span><span class="p">(</span><span class="n">exists</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">generatedPath</span><span class="si">}</span><span class="s2">/test_step.json&quot;</span><span class="p">))</span>
-        <span class="n">step_loaded</span> <span class="o">=</span> <span class="n">step</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="n">fromFile</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">generatedPath</span><span class="si">}</span><span class="s2">/test_step.json&quot;</span><span class="p">)</span>
+        <span class="n">step</span><span class="o">.</span><span class="n">toFile</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">generatedPath</span><span class="si">}</span><span class="s2">/test_step.json"</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertTrue</span><span class="p">(</span><span class="n">exists</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">generatedPath</span><span class="si">}</span><span class="s2">/test_step.json"</span><span class="p">))</span>
+        <span class="n">step_loaded</span> <span class="o">=</span> <span class="n">step</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="n">fromFile</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">generatedPath</span><span class="si">}</span><span class="s2">/test_step.json"</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">assertTrue</span><span class="p">(</span><span class="nb">isinstance</span><span class="p">(</span><span class="n">step_loaded</span><span class="p">,</span> <span class="n">step</span><span class="o">.</span><span class="vm">__class__</span><span class="p">))</span>
 
         <span class="c1"># restore the dataset to the step if it has a dataSet attribute as this is not </span>
         <span class="c1"># saved in the JSON file. If using a step in a DatasetPipeline, it will be </span>
-        <span class="c1"># restored automatically in the pipeline&#39;s apply method.</span>
-        <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">step_loaded</span><span class="p">,</span> <span class="s2">&quot;dataSet&quot;</span><span class="p">):</span>
+        <span class="c1"># restored automatically in the pipeline's apply method.</span>
+        <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">step_loaded</span><span class="p">,</span> <span class="s2">"dataSet"</span><span class="p">):</span>
             <span class="n">step_loaded</span><span class="o">.</span><span class="n">dataSet</span> <span class="o">=</span> <span class="n">dataset</span>
 
         <span class="c1"># check if the deserialized step gives the same output</span>
@@ -191,15 +191,15 @@
 <div class="viewcode-block" id="DescriptorCheckMixIn">
 <a class="viewcode-back" href="../../../../api/qsprpred.utils.testing.html#qsprpred.utils.testing.check_mixins.DescriptorCheckMixIn">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">DescriptorCheckMixIn</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Mixin class for common descriptor checks.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Mixin class for common descriptor checks."""</span>
 
 <div class="viewcode-block" id="DescriptorCheckMixIn.checkFeatures">
 <a class="viewcode-back" href="../../../../api/qsprpred.utils.testing.html#qsprpred.utils.testing.check_mixins.DescriptorCheckMixIn.checkFeatures">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">checkFeatures</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">X_train</span><span class="p">,</span> <span class="n">y_train</span><span class="p">,</span> <span class="n">X_test</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">y_test</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Check if features matrices are the correct type and shape and if the indices</span>
+<span class="w">        </span><span class="sd">"""Check if features matrices are the correct type and shape and if the indices</span>
 <span class="sd">        are consistent between features and targets. Also check if there is no overlap</span>
 <span class="sd">        between the train and test indices if both are provided.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">assertTrue</span><span class="p">(</span><span class="nb">isinstance</span><span class="p">(</span><span class="n">X_train</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">))</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">assertTrue</span><span class="p">(</span><span class="nb">isinstance</span><span class="p">(</span><span class="n">y_train</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">))</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">assertTrue</span><span class="p">(</span><span class="n">X_train</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="n">y_train</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
@@ -220,7 +220,7 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">checkDescriptors</span><span class="p">(</span>
             <span class="bp">self</span><span class="p">,</span> <span class="n">dataset</span><span class="p">:</span> <span class="n">QSPRDataSet</span><span class="p">,</span> <span class="n">target_props</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span> <span class="o">|</span> <span class="n">TargetSpec</span><span class="p">]</span>
     <span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Check if information about descriptors is consistent in the data set. Checks</span>
+<span class="w">        </span><span class="sd">"""Check if information about descriptors is consistent in the data set. Checks</span>
 <span class="sd">        if calculators are consistent with the descriptors contained in the data set.</span>
 <span class="sd">        This is tested also before and after serialization.</span>
 
@@ -230,7 +230,7 @@
 
 <span class="sd">        Raises:</span>
 <span class="sd">            AssertionError: If the consistency check fails.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="c1"># check if the descriptors are consistent with getDescriptors method</span>
         <span class="n">expected_length</span> <span class="o">=</span> <span class="mi">0</span>
         <span class="k">for</span> <span class="n">calc</span> <span class="ow">in</span> <span class="n">dataset</span><span class="o">.</span><span class="n">descriptorSets</span><span class="p">:</span>
@@ -246,8 +246,8 @@
                 <span class="n">ds_loaded</span><span class="o">.</span><span class="n">targetProperties</span><span class="p">,</span> <span class="n">target_props</span>
         <span class="p">):</span>
             <span class="k">if</span> <span class="n">ds_loaded_prop</span><span class="o">.</span><span class="n">task</span><span class="o">.</span><span class="n">isClassification</span><span class="p">():</span>
-                <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">ds_loaded_prop</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">target_prop</span><span class="p">[</span><span class="s2">&quot;name&quot;</span><span class="p">])</span>
-                <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">ds_loaded_prop</span><span class="o">.</span><span class="n">task</span><span class="p">,</span> <span class="n">target_prop</span><span class="p">[</span><span class="s2">&quot;task&quot;</span><span class="p">])</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">ds_loaded_prop</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">target_prop</span><span class="p">[</span><span class="s2">"name"</span><span class="p">])</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">ds_loaded_prop</span><span class="o">.</span><span class="n">task</span><span class="p">,</span> <span class="n">target_prop</span><span class="p">[</span><span class="s2">"task"</span><span class="p">])</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">assertTrue</span><span class="p">(</span><span class="n">ds_loaded</span><span class="o">.</span><span class="n">descriptorSets</span><span class="p">)</span>
         <span class="k">for</span> <span class="n">calc</span> <span class="ow">in</span> <span class="n">ds_loaded</span><span class="o">.</span><span class="n">descriptors</span><span class="p">:</span>
             <span class="n">calc</span> <span class="o">=</span> <span class="n">calc</span><span class="o">.</span><span class="n">calculator</span>
@@ -260,7 +260,7 @@
 <div class="viewcode-block" id="DataPrepCheckMixIn">
 <a class="viewcode-back" href="../../../../api/qsprpred.utils.testing.html#qsprpred.utils.testing.check_mixins.DataPrepCheckMixIn">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">DataPrepCheckMixIn</span><span class="p">(</span><span class="n">DescriptorCheckMixIn</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Mixin for testing data preparation.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Mixin for testing data preparation."""</span>
 
 <div class="viewcode-block" id="DataPrepCheckMixIn.checkPrep">
 <a class="viewcode-back" href="../../../../api/qsprpred.utils.testing.html#qsprpred.utils.testing.check_mixins.DataPrepCheckMixIn.checkPrep">[docs]</a>
@@ -270,15 +270,15 @@
             <span class="n">pipeline</span><span class="p">:</span> <span class="n">DatasetPipeline</span><span class="p">,</span>
             <span class="n">split</span><span class="p">:</span> <span class="n">DataSplit</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Check if the data preparation is consistent before and after reloading&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Check if the data preparation is consistent before and after reloading"""</span>
 
         <span class="k">def</span><span class="w"> </span><span class="nf">checkIdenticalFeatures</span><span class="p">(</span><span class="n">features1</span><span class="p">,</span> <span class="n">features2</span><span class="p">):</span>
-<span class="w">            </span><span class="sd">&quot;&quot;&quot;check that two sets of features and targets are identical</span>
+<span class="w">            </span><span class="sd">"""check that two sets of features and targets are identical</span>
 <span class="sd">            </span>
 <span class="sd">            Args:</span>
 <span class="sd">                features1 (tuple(pd.Dataframe)): (X_train, y_train, X_test, y_test)</span>
 <span class="sd">                features2 (tuple(pd.Dataframe)): (X_train, y_train, X_test, y_test)</span>
-<span class="sd">            &quot;&quot;&quot;</span>
+<span class="sd">            """</span>
             <span class="k">for</span> <span class="n">f1</span><span class="p">,</span> <span class="n">f2</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">features1</span><span class="p">,</span> <span class="n">features2</span><span class="p">):</span>
                 <span class="k">if</span> <span class="n">f1</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">f2</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
                     <span class="bp">self</span><span class="o">.</span><span class="n">assertTrue</span><span class="p">(</span><span class="n">f1</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">equals</span><span class="p">(</span><span class="n">f2</span><span class="o">.</span><span class="n">index</span><span class="p">))</span>
@@ -300,8 +300,8 @@
             <span class="n">checkIdenticalFeatures</span><span class="p">(</span><span class="n">features</span><span class="p">,</span> <span class="n">feature_list</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
 
         <span class="c1"># check if the features are the same after reloading the pipeline</span>
-        <span class="n">pipeline</span><span class="o">.</span><span class="n">toFile</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">dataset</span><span class="o">.</span><span class="n">path</span><span class="si">}</span><span class="s2">_pipeline.json&quot;</span><span class="p">)</span>
-        <span class="n">pipeline_reload</span> <span class="o">=</span> <span class="n">DatasetPipeline</span><span class="o">.</span><span class="n">fromFile</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">dataset</span><span class="o">.</span><span class="n">path</span><span class="si">}</span><span class="s2">_pipeline.json&quot;</span><span class="p">)</span>
+        <span class="n">pipeline</span><span class="o">.</span><span class="n">toFile</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">dataset</span><span class="o">.</span><span class="n">path</span><span class="si">}</span><span class="s2">_pipeline.json"</span><span class="p">)</span>
+        <span class="n">pipeline_reload</span> <span class="o">=</span> <span class="n">DatasetPipeline</span><span class="o">.</span><span class="n">fromFile</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">dataset</span><span class="o">.</span><span class="n">path</span><span class="si">}</span><span class="s2">_pipeline.json"</span><span class="p">)</span>
         <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">features</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span>
                 <span class="n">pipeline_reload</span><span class="o">.</span><span class="n">applyOnDataSet</span><span class="p">(</span><span class="n">dataset</span><span class="p">,</span> <span class="n">split</span><span class="p">,</span> <span class="n">fit</span><span class="o">=</span><span class="kc">False</span><span class="p">)):</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">checkFeatures</span><span class="p">(</span><span class="o">*</span><span class="n">features</span><span class="p">)</span>
@@ -311,11 +311,11 @@
 <div class="viewcode-block" id="DataPrepCheckMixIn.checkSplit">
 <a class="viewcode-back" href="../../../../api/qsprpred.utils.testing.html#qsprpred.utils.testing.check_mixins.DataPrepCheckMixIn.checkSplit">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">checkSplit</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">dataset</span><span class="p">:</span> <span class="n">QSPRDataSet</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Check if the split has the data it should have after splitting.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Check if the split has the data it should have after splitting."""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">assertTrue</span><span class="p">(</span><span class="nb">isinstance</span><span class="p">(</span><span class="n">dataset</span><span class="o">.</span><span class="n">getSplit</span><span class="p">(</span><span class="n">name</span><span class="p">),</span> <span class="n">DataSplit</span><span class="p">))</span>
 
         <span class="k">for</span> <span class="n">X_train</span><span class="p">,</span> <span class="n">y_train</span><span class="p">,</span> <span class="n">X_test</span><span class="p">,</span> <span class="n">y_test</span> <span class="ow">in</span> <span class="n">dataset</span><span class="o">.</span><span class="n">iterSplit</span><span class="p">(</span><span class="n">name</span><span class="p">,</span>
-                                                                  <span class="n">as_type</span><span class="o">=</span><span class="s2">&quot;pandas&quot;</span><span class="p">):</span>
+                                                                  <span class="n">as_type</span><span class="o">=</span><span class="s2">"pandas"</span><span class="p">):</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">checkFeatures</span><span class="p">(</span><span class="n">X_train</span><span class="p">,</span> <span class="n">y_train</span><span class="p">,</span> <span class="n">X_test</span><span class="p">,</span> <span class="n">y_test</span><span class="p">)</span></div>
 </div>
 
@@ -324,16 +324,16 @@
 <div class="viewcode-block" id="ModelCheckMixIn">
 <a class="viewcode-back" href="../../../../api/qsprpred.utils.testing.html#qsprpred.utils.testing.check_mixins.ModelCheckMixIn">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">ModelCheckMixIn</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;This class holds the tests for the QSPRmodel class.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""This class holds the tests for the QSPRmodel class."""</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">gridFile</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="vm">__file__</span><span class="p">)</span><span class="si">}</span><span class="s2">/test_files/search_space_test.json&quot;</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="vm">__file__</span><span class="p">)</span><span class="si">}</span><span class="s2">/test_files/search_space_test.json"</span>
 
 <div class="viewcode-block" id="ModelCheckMixIn.getParamGrid">
 <a class="viewcode-back" href="../../../../api/qsprpred.utils.testing.html#qsprpred.utils.testing.check_mixins.ModelCheckMixIn.getParamGrid">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">getParamGrid</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">model</span><span class="p">:</span> <span class="n">QSPRModel</span><span class="p">,</span> <span class="n">grid</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Get the parameter grid for a model.</span>
+<span class="w">        </span><span class="sd">"""Get the parameter grid for a model.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            model (QSPRModel): The model to get the parameter grid for.</span>
@@ -341,9 +341,9 @@
 
 <span class="sd">        Returns:</span>
 <span class="sd">            dict: The parameter grid.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
-        <span class="n">mname</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">name</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;_&quot;</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="n">mname</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">name</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"_"</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
         <span class="n">grid_params</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="n">loadParamsGrid</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">gridFile</span><span class="p">,</span> <span class="n">grid</span><span class="p">,</span> <span class="n">mname</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">grid_params</span><span class="p">[</span><span class="n">grid_params</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="n">mname</span><span class="p">,</span> <span class="mi">1</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span></div>
 
@@ -377,22 +377,22 @@
 <div class="viewcode-block" id="ModelCheckMixIn.fitTest">
 <a class="viewcode-back" href="../../../../api/qsprpred.utils.testing.html#qsprpred.utils.testing.check_mixins.ModelCheckMixIn.fitTest">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">fitTest</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">model</span><span class="p">:</span> <span class="n">QSPRModel</span><span class="p">,</span> <span class="n">ds</span><span class="p">:</span> <span class="n">QSPRDataSet</span><span class="p">,</span> <span class="n">pipeline</span><span class="p">:</span> <span class="n">DatasetPipeline</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Test model fitting, optimization and evaluation.</span>
+<span class="w">        </span><span class="sd">"""Test model fitting, optimization and evaluation.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            model (QSPRModel): The model to test.</span>
 <span class="sd">            ds (QSPRDataSet): The dataset to use for testing.</span>
 <span class="sd">            pipeline (DatasetPipeline): The pipeline to use for testing.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="c1"># perform bayes optimization</span>
         <span class="n">model</span><span class="o">.</span><span class="n">initFromData</span><span class="p">(</span><span class="n">ds</span><span class="p">,</span> <span class="n">pipeline</span><span class="p">)</span>
-        <span class="n">score_func</span> <span class="o">=</span> <span class="s2">&quot;r2&quot;</span> <span class="k">if</span> <span class="n">model</span><span class="o">.</span><span class="n">task</span><span class="o">.</span><span class="n">isRegression</span><span class="p">()</span> <span class="k">else</span> <span class="s2">&quot;roc_auc_ovr&quot;</span>
-        <span class="n">search_space_bs</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">getParamGrid</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="s2">&quot;bayes&quot;</span><span class="p">)</span>
+        <span class="n">score_func</span> <span class="o">=</span> <span class="s2">"r2"</span> <span class="k">if</span> <span class="n">model</span><span class="o">.</span><span class="n">task</span><span class="o">.</span><span class="n">isRegression</span><span class="p">()</span> <span class="k">else</span> <span class="s2">"roc_auc_ovr"</span>
+        <span class="n">search_space_bs</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">getParamGrid</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="s2">"bayes"</span><span class="p">)</span>
         <span class="n">bayesoptimizer</span> <span class="o">=</span> <span class="n">OptunaOptimization</span><span class="p">(</span>
             <span class="n">param_grid</span><span class="o">=</span><span class="n">search_space_bs</span><span class="p">,</span>
             <span class="n">n_trials</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
             <span class="n">model_assessor</span><span class="o">=</span><span class="n">Assessor</span><span class="p">(</span>
-                <span class="n">name</span><span class="o">=</span><span class="s2">&quot;optuna_crossval&quot;</span><span class="p">,</span>
+                <span class="n">name</span><span class="o">=</span><span class="s2">"optuna_crossval"</span><span class="p">,</span>
                 <span class="n">split</span><span class="o">=</span><span class="n">KFold</span><span class="p">(</span><span class="n">n_splits</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">shuffle</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="n">model</span><span class="o">.</span><span class="n">randomState</span><span class="p">),</span>
                 <span class="n">scoring</span><span class="o">=</span><span class="n">score_func</span><span class="p">,</span>
                 <span class="n">mode</span><span class="o">=</span><span class="n">EarlyStoppingMode</span><span class="o">.</span><span class="n">NOT_RECORDING</span>
@@ -401,14 +401,14 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">checkOptimization</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">ds</span><span class="p">,</span> <span class="n">pipeline</span><span class="p">,</span> <span class="n">bayesoptimizer</span><span class="p">)</span>
         <span class="n">model</span><span class="o">.</span><span class="n">cleanFiles</span><span class="p">()</span>
         <span class="c1"># perform grid search</span>
-        <span class="n">search_space_gs</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">getParamGrid</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="s2">&quot;grid&quot;</span><span class="p">)</span>
+        <span class="n">search_space_gs</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">getParamGrid</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="s2">"grid"</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">model</span><span class="o">.</span><span class="n">task</span><span class="o">.</span><span class="n">isClassification</span><span class="p">():</span>
-            <span class="n">score_func</span> <span class="o">=</span> <span class="n">SklearnMetrics</span><span class="p">(</span><span class="s2">&quot;accuracy&quot;</span><span class="p">)</span>
+            <span class="n">score_func</span> <span class="o">=</span> <span class="n">SklearnMetrics</span><span class="p">(</span><span class="s2">"accuracy"</span><span class="p">)</span>
         <span class="n">gridsearcher</span> <span class="o">=</span> <span class="n">GridSearchOptimization</span><span class="p">(</span>
             <span class="n">param_grid</span><span class="o">=</span><span class="n">search_space_gs</span><span class="p">,</span>
             <span class="n">score_aggregation</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">median</span><span class="p">,</span>
             <span class="n">model_assessor</span><span class="o">=</span><span class="n">Assessor</span><span class="p">(</span>
-                <span class="n">name</span><span class="o">=</span><span class="s2">&quot;grid_test&quot;</span><span class="p">,</span>
+                <span class="n">name</span><span class="o">=</span><span class="s2">"grid_test"</span><span class="p">,</span>
                 <span class="n">split</span><span class="o">=</span><span class="n">RandomSplit</span><span class="p">(</span><span class="n">test_fraction</span><span class="o">=</span><span class="mf">0.2</span><span class="p">),</span>
                 <span class="n">scoring</span><span class="o">=</span><span class="n">score_func</span><span class="p">,</span>
                 <span class="n">use_proba</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
@@ -418,10 +418,10 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">checkOptimization</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">ds</span><span class="p">,</span> <span class="n">pipeline</span><span class="p">,</span> <span class="n">gridsearcher</span><span class="p">)</span>
         <span class="n">model</span><span class="o">.</span><span class="n">cleanFiles</span><span class="p">()</span>
         <span class="c1"># perform crossvalidation</span>
-        <span class="n">score_func</span> <span class="o">=</span> <span class="s2">&quot;r2&quot;</span> <span class="k">if</span> <span class="n">model</span><span class="o">.</span><span class="n">task</span><span class="o">.</span><span class="n">isRegression</span><span class="p">()</span> <span class="k">else</span> <span class="s2">&quot;roc_auc_ovr&quot;</span>
+        <span class="n">score_func</span> <span class="o">=</span> <span class="s2">"r2"</span> <span class="k">if</span> <span class="n">model</span><span class="o">.</span><span class="n">task</span><span class="o">.</span><span class="n">isRegression</span><span class="p">()</span> <span class="k">else</span> <span class="s2">"roc_auc_ovr"</span>
         <span class="n">n_folds</span> <span class="o">=</span> <span class="mi">5</span>
         <span class="n">cross_val</span> <span class="o">=</span> <span class="n">Assessor</span><span class="p">(</span>
-            <span class="n">name</span><span class="o">=</span><span class="s2">&quot;crossval&quot;</span><span class="p">,</span>
+            <span class="n">name</span><span class="o">=</span><span class="s2">"crossval"</span><span class="p">,</span>
             <span class="n">scoring</span><span class="o">=</span><span class="n">score_func</span><span class="p">,</span>
             <span class="n">split</span><span class="o">=</span><span class="n">KFold</span><span class="p">(</span><span class="n">n_splits</span><span class="o">=</span><span class="n">n_folds</span><span class="p">,</span> <span class="n">shuffle</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="n">model</span><span class="o">.</span><span class="n">randomState</span><span class="p">),</span>
             <span class="n">mode</span><span class="o">=</span><span class="n">EarlyStoppingMode</span><span class="o">.</span><span class="n">RECORDING</span><span class="p">,</span>
@@ -431,7 +431,7 @@
         <span class="k">if</span> <span class="n">model</span><span class="o">.</span><span class="n">isMultiTask</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">scores</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="p">(</span><span class="n">n_folds</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">targetProperties</span><span class="p">)))</span>
         <span class="n">test_set</span> <span class="o">=</span> <span class="n">Assessor</span><span class="p">(</span>
-            <span class="n">name</span><span class="o">=</span><span class="s2">&quot;test&quot;</span><span class="p">,</span>
+            <span class="n">name</span><span class="o">=</span><span class="s2">"test"</span><span class="p">,</span>
             <span class="n">scoring</span><span class="o">=</span><span class="n">score_func</span><span class="p">,</span>
             <span class="n">split</span><span class="o">=</span><span class="n">RandomSplit</span><span class="p">(</span><span class="n">test_fraction</span><span class="o">=</span><span class="mf">0.2</span><span class="p">),</span>
             <span class="n">mode</span><span class="o">=</span><span class="n">EarlyStoppingMode</span><span class="o">.</span><span class="n">NOT_RECORDING</span><span class="p">,</span>
@@ -440,8 +440,8 @@
         <span class="n">scores</span> <span class="o">=</span> <span class="n">test_set</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">ds</span><span class="p">,</span> <span class="n">pipeline</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">model</span><span class="o">.</span><span class="n">isMultiTask</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">scores</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">targetProperties</span><span class="p">)))</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">assertTrue</span><span class="p">(</span><span class="n">exists</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">model</span><span class="o">.</span><span class="n">outDir</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">model</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">_crossval.tsv&quot;</span><span class="p">))</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">assertTrue</span><span class="p">(</span><span class="n">exists</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">model</span><span class="o">.</span><span class="n">outDir</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">model</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">_test.tsv&quot;</span><span class="p">))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertTrue</span><span class="p">(</span><span class="n">exists</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">model</span><span class="o">.</span><span class="n">outDir</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">model</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">_crossval.tsv"</span><span class="p">))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertTrue</span><span class="p">(</span><span class="n">exists</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">model</span><span class="o">.</span><span class="n">outDir</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">model</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">_test.tsv"</span><span class="p">))</span>
         <span class="c1"># train the model on all data</span>
         <span class="n">path</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">fitDataset</span><span class="p">(</span><span class="n">ds</span><span class="p">,</span> <span class="n">pipeline</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">assertTrue</span><span class="p">(</span><span class="n">exists</span><span class="p">(</span><span class="n">path</span><span class="p">))</span>
@@ -459,7 +459,7 @@
             <span class="n">expect_equal_result</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
             <span class="o">**</span><span class="n">pred_kwargs</span><span class="p">,</span>
     <span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Test model predictions.</span>
+<span class="w">        </span><span class="sd">"""Test model predictions.</span>
 
 <span class="sd">        Checks if the shape of the predictions is as expected and if the predictions</span>
 <span class="sd">        of the predictMols function are consistent with the predictions of the</span>
@@ -473,12 +473,12 @@
 <span class="sd">            expect_equal_result (bool): Whether the expected result should be equal or</span>
 <span class="sd">                not equal to the predictions of the comparison model.</span>
 <span class="sd">            **pred_kwargs:</span>
-<span class="sd">                Extra keyword arguments to pass to the predictor&#39;s `predictMols` method.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">                Extra keyword arguments to pass to the predictor's `predictMols` method.</span>
+<span class="sd">        """</span>
 
         <span class="k">def</span><span class="w"> </span><span class="nf">reorder_predictions</span><span class="p">(</span><span class="n">predictions</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">order</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">Index</span><span class="p">,</span>
                                 <span class="n">dataset</span><span class="p">:</span> <span class="n">QSPRDataSet</span><span class="p">):</span>
-<span class="w">            </span><span class="sd">&quot;&quot;&quot;Reorder the predictions according to the order of the dataset.&quot;&quot;&quot;</span>
+<span class="w">            </span><span class="sd">"""Reorder the predictions according to the order of the dataset."""</span>
             <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">predictions</span><span class="p">,</span> <span class="nb">list</span><span class="p">):</span>
                 <span class="n">predictions</span> <span class="o">=</span> <span class="p">[</span>
                     <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">pred</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="n">order</span><span class="p">)</span>
@@ -582,13 +582,13 @@
         <span class="n">FitMonitor</span><span class="p">,</span>
     <span class="p">]:</span>
         <span class="n">score_func</span> <span class="o">=</span> <span class="p">(</span>
-            <span class="s2">&quot;r2&quot;</span> <span class="k">if</span> <span class="n">ds</span><span class="o">.</span><span class="n">targetProperties</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">task</span><span class="o">.</span><span class="n">isRegression</span><span class="p">()</span> <span class="k">else</span> <span class="s2">&quot;roc_auc_ovr&quot;</span>
+            <span class="s2">"r2"</span> <span class="k">if</span> <span class="n">ds</span><span class="o">.</span><span class="n">targetProperties</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">task</span><span class="o">.</span><span class="n">isRegression</span><span class="p">()</span> <span class="k">else</span> <span class="s2">"roc_auc_ovr"</span>
         <span class="p">)</span>
-        <span class="n">search_space_gs</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">getParamGrid</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="s2">&quot;grid&quot;</span><span class="p">)</span>
+        <span class="n">search_space_gs</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">getParamGrid</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="s2">"grid"</span><span class="p">)</span>
         <span class="n">gridsearcher</span> <span class="o">=</span> <span class="n">GridSearchOptimization</span><span class="p">(</span>
             <span class="n">param_grid</span><span class="o">=</span><span class="n">search_space_gs</span><span class="p">,</span>
             <span class="n">model_assessor</span><span class="o">=</span><span class="n">Assessor</span><span class="p">(</span>
-                <span class="n">name</span><span class="o">=</span><span class="s2">&quot;grid_test&quot;</span><span class="p">,</span>
+                <span class="n">name</span><span class="o">=</span><span class="s2">"grid_test"</span><span class="p">,</span>
                 <span class="n">split</span><span class="o">=</span><span class="n">RandomSplit</span><span class="p">(</span><span class="n">test_fraction</span><span class="o">=</span><span class="mf">0.2</span><span class="p">),</span>
                 <span class="n">scoring</span><span class="o">=</span><span class="n">score_func</span><span class="p">,</span>
                 <span class="n">mode</span><span class="o">=</span><span class="n">EarlyStoppingMode</span><span class="o">.</span><span class="n">NOT_RECORDING</span><span class="p">,</span>
@@ -600,14 +600,14 @@
         <span class="n">model</span><span class="o">.</span><span class="n">save</span><span class="p">()</span>
         <span class="c1"># perform crossvalidation</span>
         <span class="n">Assessor</span><span class="p">(</span>
-            <span class="n">name</span><span class="o">=</span><span class="s2">&quot;crossval&quot;</span><span class="p">,</span>
+            <span class="n">name</span><span class="o">=</span><span class="s2">"crossval"</span><span class="p">,</span>
             <span class="n">split</span><span class="o">=</span><span class="n">KFold</span><span class="p">(</span><span class="n">n_splits</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">shuffle</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="n">model</span><span class="o">.</span><span class="n">randomState</span><span class="p">),</span>
             <span class="n">mode</span><span class="o">=</span><span class="n">EarlyStoppingMode</span><span class="o">.</span><span class="n">RECORDING</span><span class="p">,</span>
             <span class="n">scoring</span><span class="o">=</span><span class="n">score_func</span><span class="p">,</span>
             <span class="n">monitor</span><span class="o">=</span><span class="n">crossval_monitor</span><span class="p">,</span>
         <span class="p">)(</span><span class="n">model</span><span class="p">,</span> <span class="n">ds</span><span class="p">,</span> <span class="n">pipeline</span><span class="p">)</span>
         <span class="n">Assessor</span><span class="p">(</span>
-            <span class="n">name</span><span class="o">=</span><span class="s2">&quot;test&quot;</span><span class="p">,</span>
+            <span class="n">name</span><span class="o">=</span><span class="s2">"test"</span><span class="p">,</span>
             <span class="n">split</span><span class="o">=</span><span class="n">RandomSplit</span><span class="p">(</span><span class="n">test_fraction</span><span class="o">=</span><span class="mf">0.2</span><span class="p">),</span>
             <span class="n">mode</span><span class="o">=</span><span class="n">EarlyStoppingMode</span><span class="o">.</span><span class="n">NOT_RECORDING</span><span class="p">,</span>
             <span class="n">scoring</span><span class="o">=</span><span class="n">score_func</span><span class="p">,</span>
@@ -623,10 +623,10 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">baseMonitorTest</span><span class="p">(</span>
             <span class="bp">self</span><span class="p">,</span>
             <span class="n">monitor</span><span class="p">:</span> <span class="n">BaseMonitor</span><span class="p">,</span>
-            <span class="n">monitor_type</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">&quot;hyperparam&quot;</span><span class="p">,</span> <span class="s2">&quot;crossval&quot;</span><span class="p">,</span> <span class="s2">&quot;test&quot;</span><span class="p">,</span> <span class="s2">&quot;fit&quot;</span><span class="p">],</span>
+            <span class="n">monitor_type</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"hyperparam"</span><span class="p">,</span> <span class="s2">"crossval"</span><span class="p">,</span> <span class="s2">"test"</span><span class="p">,</span> <span class="s2">"fit"</span><span class="p">],</span>
             <span class="n">neural_net</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span>
     <span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Test the base monitor.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Test the base monitor."""</span>
 
         <span class="k">def</span><span class="w"> </span><span class="nf">check_fit_empty</span><span class="p">(</span><span class="n">monitor</span><span class="p">):</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">monitor</span><span class="o">.</span><span class="n">fitLog</span><span class="p">),</span> <span class="mi">0</span><span class="p">)</span>
@@ -645,7 +645,7 @@
 
         <span class="k">def</span><span class="w"> </span><span class="nf">check_hyperparam_monitor</span><span class="p">(</span><span class="n">monitor</span><span class="p">):</span>
             <span class="c1"># calculate number of iterations from config</span>
-            <span class="n">n_iter</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">prod</span><span class="p">([</span><span class="nb">len</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">monitor</span><span class="o">.</span><span class="n">config</span><span class="p">[</span><span class="s2">&quot;param_grid&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">()])</span>
+            <span class="n">n_iter</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">prod</span><span class="p">([</span><span class="nb">len</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">monitor</span><span class="o">.</span><span class="n">config</span><span class="p">[</span><span class="s2">"param_grid"</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">()])</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">assertGreater</span><span class="p">(</span><span class="n">n_iter</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">monitor</span><span class="o">.</span><span class="n">assessments</span><span class="p">),</span> <span class="n">n_iter</span><span class="p">)</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">monitor</span><span class="o">.</span><span class="n">parameters</span><span class="p">),</span> <span class="n">n_iter</span><span class="p">)</span>
@@ -678,23 +678,23 @@
             <span class="bp">self</span><span class="o">.</span><span class="n">assertIsNotNone</span><span class="p">(</span><span class="n">monitor</span><span class="o">.</span><span class="n">currentEpoch</span><span class="p">)</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">assertIsNotNone</span><span class="p">(</span><span class="n">monitor</span><span class="o">.</span><span class="n">currentBatch</span><span class="p">)</span>
 
-        <span class="k">if</span> <span class="n">monitor_type</span> <span class="o">==</span> <span class="s2">&quot;hyperparam&quot;</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">monitor_type</span> <span class="o">==</span> <span class="s2">"hyperparam"</span><span class="p">:</span>
             <span class="n">check_hyperparam_monitor</span><span class="p">(</span><span class="n">monitor</span><span class="p">)</span>
-        <span class="k">elif</span> <span class="n">monitor_type</span> <span class="o">==</span> <span class="s2">&quot;crossval&quot;</span><span class="p">:</span>
+        <span class="k">elif</span> <span class="n">monitor_type</span> <span class="o">==</span> <span class="s2">"crossval"</span><span class="p">:</span>
             <span class="c1"># length should be the number of folds times the total length of the dataset</span>
             <span class="c1"># as both the training and test set are stored for each fold</span>
             <span class="n">check_assessor_monitor</span><span class="p">(</span><span class="n">monitor</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span>
                                    <span class="nb">len</span><span class="p">(</span><span class="n">monitor</span><span class="o">.</span><span class="n">assessmentDataset</span><span class="o">.</span><span class="n">getTargets</span><span class="p">())</span> <span class="o">*</span> <span class="mi">5</span><span class="p">)</span>
-        <span class="k">elif</span> <span class="n">monitor_type</span> <span class="o">==</span> <span class="s2">&quot;test&quot;</span><span class="p">:</span>
+        <span class="k">elif</span> <span class="n">monitor_type</span> <span class="o">==</span> <span class="s2">"test"</span><span class="p">:</span>
             <span class="n">check_assessor_monitor</span><span class="p">(</span><span class="n">monitor</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span>
                                    <span class="nb">len</span><span class="p">(</span><span class="n">monitor</span><span class="o">.</span><span class="n">assessmentDataset</span><span class="o">.</span><span class="n">getTargets</span><span class="p">()))</span>
-        <span class="k">elif</span> <span class="n">monitor_type</span> <span class="o">==</span> <span class="s2">&quot;fit&quot;</span><span class="p">:</span>
+        <span class="k">elif</span> <span class="n">monitor_type</span> <span class="o">==</span> <span class="s2">"fit"</span><span class="p">:</span>
             <span class="k">if</span> <span class="n">neural_net</span><span class="p">:</span>
                 <span class="n">check_fit_monitor</span><span class="p">(</span><span class="n">monitor</span><span class="p">)</span>
             <span class="k">else</span><span class="p">:</span>
                 <span class="n">check_fit_empty</span><span class="p">(</span><span class="n">monitor</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Unknown monitor type </span><span class="si">{</span><span class="n">monitor_type</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span></div>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Unknown monitor type </span><span class="si">{</span><span class="n">monitor_type</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="MonitorsCheckMixIn.fileMonitorTest">
@@ -702,57 +702,57 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">fileMonitorTest</span><span class="p">(</span>
             <span class="bp">self</span><span class="p">,</span>
             <span class="n">monitor</span><span class="p">:</span> <span class="n">FileMonitor</span><span class="p">,</span>
-            <span class="n">monitor_type</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">&quot;hyperparam&quot;</span><span class="p">,</span> <span class="s2">&quot;crossval&quot;</span><span class="p">,</span> <span class="s2">&quot;test&quot;</span><span class="p">,</span> <span class="s2">&quot;fit&quot;</span><span class="p">],</span>
+            <span class="n">monitor_type</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"hyperparam"</span><span class="p">,</span> <span class="s2">"crossval"</span><span class="p">,</span> <span class="s2">"test"</span><span class="p">,</span> <span class="s2">"fit"</span><span class="p">],</span>
             <span class="n">neural_net</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span>
     <span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Test if the correct files are generated&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Test if the correct files are generated"""</span>
 
         <span class="k">def</span><span class="w"> </span><span class="nf">check_fit_files</span><span class="p">(</span><span class="n">path</span><span class="p">):</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">assertTrue</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">/fit_log.tsv&quot;</span><span class="p">))</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">assertTrue</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">/batch_log.tsv&quot;</span><span class="p">))</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">assertTrue</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">/fit_log.tsv"</span><span class="p">))</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">assertTrue</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">/batch_log.tsv"</span><span class="p">))</span>
 
         <span class="k">def</span><span class="w"> </span><span class="nf">check_assessment_files</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">monitor</span><span class="p">):</span>
             <span class="n">assessment_name</span> <span class="o">=</span> <span class="n">monitor</span><span class="o">.</span><span class="n">assessmentName</span> <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">monitor</span><span class="p">,</span>
-                                                                <span class="s2">&quot;assessmentName&quot;</span><span class="p">)</span> <span class="k">else</span> \
-                <span class="n">monitor</span><span class="p">[</span><span class="s2">&quot;assessmentName&quot;</span><span class="p">]</span>
-            <span class="n">output_path</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">assessment_name</span><span class="si">}</span><span class="s2">&quot;</span>
+                                                                <span class="s2">"assessmentName"</span><span class="p">)</span> <span class="k">else</span> \
+                <span class="n">monitor</span><span class="p">[</span><span class="s2">"assessmentName"</span><span class="p">]</span>
+            <span class="n">output_path</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">assessment_name</span><span class="si">}</span><span class="s2">"</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">assertTrue</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">output_path</span><span class="p">))</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">assertTrue</span><span class="p">(</span>
                 <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span>
-                <span class="n">exists</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">output_path</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">assessment_name</span><span class="si">}</span><span class="s2">_settings.json&quot;</span><span class="p">)</span>
+                <span class="n">exists</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">output_path</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">assessment_name</span><span class="si">}</span><span class="s2">_settings.json"</span><span class="p">)</span>
             <span class="p">)</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">assertTrue</span><span class="p">(</span>
                 <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span>
-                <span class="n">exists</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">output_path</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">assessment_name</span><span class="si">}</span><span class="s2">_predictions.tsv&quot;</span><span class="p">)</span>
+                <span class="n">exists</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">output_path</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">assessment_name</span><span class="si">}</span><span class="s2">_predictions.tsv"</span><span class="p">)</span>
             <span class="p">)</span>
 
-            <span class="n">save_fits</span> <span class="o">=</span> <span class="n">monitor</span><span class="o">.</span><span class="n">saveFits</span> <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">monitor</span><span class="p">,</span> <span class="s2">&quot;saveFits&quot;</span><span class="p">)</span> <span class="k">else</span> <span class="n">monitor</span><span class="p">[</span>
-                <span class="s2">&quot;saveFits&quot;</span><span class="p">]</span>
+            <span class="n">save_fits</span> <span class="o">=</span> <span class="n">monitor</span><span class="o">.</span><span class="n">saveFits</span> <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">monitor</span><span class="p">,</span> <span class="s2">"saveFits"</span><span class="p">)</span> <span class="k">else</span> <span class="n">monitor</span><span class="p">[</span>
+                <span class="s2">"saveFits"</span><span class="p">]</span>
             <span class="k">if</span> <span class="n">save_fits</span> <span class="ow">and</span> <span class="n">neural_net</span><span class="p">:</span>
-                <span class="n">fold_data</span> <span class="o">=</span> <span class="n">monitor</span><span class="o">.</span><span class="n">foldData</span> <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">monitor</span><span class="p">,</span> <span class="s2">&quot;foldData&quot;</span><span class="p">)</span> <span class="k">else</span> \
-                    <span class="n">monitor</span><span class="p">[</span><span class="s2">&quot;foldData&quot;</span><span class="p">]</span>
+                <span class="n">fold_data</span> <span class="o">=</span> <span class="n">monitor</span><span class="o">.</span><span class="n">foldData</span> <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">monitor</span><span class="p">,</span> <span class="s2">"foldData"</span><span class="p">)</span> <span class="k">else</span> \
+                    <span class="n">monitor</span><span class="p">[</span><span class="s2">"foldData"</span><span class="p">]</span>
                 <span class="k">for</span> <span class="n">fold</span> <span class="ow">in</span> <span class="n">fold_data</span><span class="p">:</span>
-                    <span class="n">check_fit_files</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">output_path</span><span class="si">}</span><span class="s2">/fold_</span><span class="si">{</span><span class="n">fold</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+                    <span class="n">check_fit_files</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">output_path</span><span class="si">}</span><span class="s2">/fold_</span><span class="si">{</span><span class="n">fold</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
         <span class="k">def</span><span class="w"> </span><span class="nf">check_hyperparam_files</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">monitor</span><span class="p">):</span>
-            <span class="n">output_path</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">/GridSearchOptimization&quot;</span>
+            <span class="n">output_path</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">/GridSearchOptimization"</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">assertTrue</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">output_path</span><span class="p">))</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">assertTrue</span><span class="p">(</span>
-                <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">output_path</span><span class="si">}</span><span class="s2">/GridSearchOptimization_scores.tsv&quot;</span><span class="p">)</span>
+                <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">output_path</span><span class="si">}</span><span class="s2">/GridSearchOptimization_scores.tsv"</span><span class="p">)</span>
             <span class="p">)</span>
 
             <span class="k">if</span> <span class="n">monitor</span><span class="o">.</span><span class="n">saveAssessments</span><span class="p">:</span>
                 <span class="k">for</span> <span class="n">idx</span><span class="p">,</span> <span class="n">assessment</span> <span class="ow">in</span> <span class="n">monitor</span><span class="o">.</span><span class="n">assessments</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
-                    <span class="n">assessment</span><span class="p">[</span><span class="s2">&quot;saveFits&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">monitor</span><span class="o">.</span><span class="n">saveFits</span>
+                    <span class="n">assessment</span><span class="p">[</span><span class="s2">"saveFits"</span><span class="p">]</span> <span class="o">=</span> <span class="n">monitor</span><span class="o">.</span><span class="n">saveFits</span>
                     <span class="n">check_assessment_files</span><span class="p">(</span>
-                        <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">output_path</span><span class="si">}</span><span class="s2">/iteration_</span><span class="si">{</span><span class="n">idx</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">assessment</span>
+                        <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">output_path</span><span class="si">}</span><span class="s2">/iteration_</span><span class="si">{</span><span class="n">idx</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">assessment</span>
                     <span class="p">)</span>
 
-        <span class="k">if</span> <span class="n">monitor_type</span> <span class="o">==</span> <span class="s2">&quot;hyperparam&quot;</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">monitor_type</span> <span class="o">==</span> <span class="s2">"hyperparam"</span><span class="p">:</span>
             <span class="n">check_hyperparam_files</span><span class="p">(</span><span class="n">monitor</span><span class="o">.</span><span class="n">outDir</span><span class="p">,</span> <span class="n">monitor</span><span class="p">)</span>
-        <span class="k">elif</span> <span class="n">monitor_type</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">&quot;crossval&quot;</span><span class="p">,</span> <span class="s2">&quot;test&quot;</span><span class="p">]:</span>
+        <span class="k">elif</span> <span class="n">monitor_type</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"crossval"</span><span class="p">,</span> <span class="s2">"test"</span><span class="p">]:</span>
             <span class="n">check_assessment_files</span><span class="p">(</span><span class="n">monitor</span><span class="o">.</span><span class="n">outDir</span><span class="p">,</span> <span class="n">monitor</span><span class="p">)</span>
-        <span class="k">elif</span> <span class="n">monitor_type</span> <span class="o">==</span> <span class="s2">&quot;fit&quot;</span> <span class="ow">and</span> <span class="n">neural_net</span><span class="p">:</span>
+        <span class="k">elif</span> <span class="n">monitor_type</span> <span class="o">==</span> <span class="s2">"fit"</span> <span class="ow">and</span> <span class="n">neural_net</span><span class="p">:</span>
             <span class="n">check_fit_files</span><span class="p">(</span><span class="n">monitor</span><span class="o">.</span><span class="n">outDir</span><span class="p">)</span></div>
 
 
@@ -761,7 +761,7 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">listMonitorTest</span><span class="p">(</span>
             <span class="bp">self</span><span class="p">,</span>
             <span class="n">monitor</span><span class="p">:</span> <span class="n">ListMonitor</span><span class="p">,</span>
-            <span class="n">monitor_type</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">&quot;hyperparam&quot;</span><span class="p">,</span> <span class="s2">&quot;crossval&quot;</span><span class="p">,</span> <span class="s2">&quot;test&quot;</span><span class="p">,</span> <span class="s2">&quot;fit&quot;</span><span class="p">],</span>
+            <span class="n">monitor_type</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"hyperparam"</span><span class="p">,</span> <span class="s2">"crossval"</span><span class="p">,</span> <span class="s2">"test"</span><span class="p">,</span> <span class="s2">"fit"</span><span class="p">],</span>
             <span class="n">neural_net</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span>
     <span class="p">):</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">baseMonitorTest</span><span class="p">(</span><span class="n">monitor</span><span class="o">.</span><span class="n">monitors</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">monitor_type</span><span class="p">,</span> <span class="n">neural_net</span><span class="p">)</span>
@@ -787,10 +787,10 @@
             <span class="n">model</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="n">pipeline</span><span class="p">,</span> <span class="n">hyperparam_monitor</span><span class="p">,</span> <span class="n">crossval_monitor</span><span class="p">,</span> <span class="n">test_monitor</span><span class="p">,</span>
             <span class="n">fit_monitor</span>
         <span class="p">)</span>
-        <span class="n">test_method</span><span class="p">(</span><span class="n">hyperparam_monitor</span><span class="p">,</span> <span class="s2">&quot;hyperparam&quot;</span><span class="p">,</span> <span class="n">neural_net</span><span class="p">)</span>
-        <span class="n">test_method</span><span class="p">(</span><span class="n">crossval_monitor</span><span class="p">,</span> <span class="s2">&quot;crossval&quot;</span><span class="p">,</span> <span class="n">neural_net</span><span class="p">)</span>
-        <span class="n">test_method</span><span class="p">(</span><span class="n">test_monitor</span><span class="p">,</span> <span class="s2">&quot;test&quot;</span><span class="p">,</span> <span class="n">neural_net</span><span class="p">)</span>
-        <span class="n">test_method</span><span class="p">(</span><span class="n">fit_monitor</span><span class="p">,</span> <span class="s2">&quot;fit&quot;</span><span class="p">,</span> <span class="n">neural_net</span><span class="p">)</span></div>
+        <span class="n">test_method</span><span class="p">(</span><span class="n">hyperparam_monitor</span><span class="p">,</span> <span class="s2">"hyperparam"</span><span class="p">,</span> <span class="n">neural_net</span><span class="p">)</span>
+        <span class="n">test_method</span><span class="p">(</span><span class="n">crossval_monitor</span><span class="p">,</span> <span class="s2">"crossval"</span><span class="p">,</span> <span class="n">neural_net</span><span class="p">)</span>
+        <span class="n">test_method</span><span class="p">(</span><span class="n">test_monitor</span><span class="p">,</span> <span class="s2">"test"</span><span class="p">,</span> <span class="n">neural_net</span><span class="p">)</span>
+        <span class="n">test_method</span><span class="p">(</span><span class="n">fit_monitor</span><span class="p">,</span> <span class="s2">"fit"</span><span class="p">,</span> <span class="n">neural_net</span><span class="p">)</span></div>
 </div>
 
 </pre></div>

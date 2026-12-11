@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>qsprpred.benchmarks.replica &mdash; QSPRpred 4.0.0a3 documentation</title>
+  <title>qsprpred.benchmarks.replica &mdash; QSPRpred 3.3.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=19f00094" />
       <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
@@ -16,7 +16,7 @@
   
         <script src="../../../_static/jquery.js?v=5d32c60e"></script>
         <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-        <script src="../../../_static/documentation_options.js?v=665135b5"></script>
+        <script src="../../../_static/documentation_options.js?v=3eb8911e"></script>
         <script src="../../../_static/doctools.js?v=9a2dae69"></script>
         <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
         <script>
@@ -53,7 +53,7 @@
             QSPRpred
           </a>
               <div class="version">
-                v4.0.0a3
+                v3.3.0
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
@@ -122,7 +122,7 @@
 <div class="viewcode-block" id="Replica">
 <a class="viewcode-back" href="../../../api/qsprpred.benchmarks.html#qsprpred.benchmarks.replica.Replica">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Replica</span><span class="p">(</span><span class="n">JSONSerializable</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Class that determines settings for a single replica of a benchmarking run.</span>
+<span class="w">    </span><span class="sd">"""Class that determines settings for a single replica of a benchmarking run.</span>
 
 <span class="sd">    Attributes:</span>
 <span class="sd">        idx (int):</span>
@@ -154,9 +154,9 @@
 <span class="sd">        model (QSPRModel):</span>
 <span class="sd">            Model to use for the replica. This is a deep copy of the model</span>
 <span class="sd">            provided in the constructor.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
-    <span class="n">_notJSON</span><span class="p">:</span> <span class="n">ClassVar</span> <span class="o">=</span> <span class="p">[</span><span class="o">*</span><span class="n">JSONSerializable</span><span class="o">.</span><span class="n">_notJSON</span><span class="p">,</span> <span class="s2">&quot;ds&quot;</span><span class="p">,</span> <span class="s2">&quot;results&quot;</span><span class="p">,</span> <span class="s2">&quot;model&quot;</span><span class="p">]</span>
+    <span class="n">_notJSON</span><span class="p">:</span> <span class="n">ClassVar</span> <span class="o">=</span> <span class="p">[</span><span class="o">*</span><span class="n">JSONSerializable</span><span class="o">.</span><span class="n">_notJSON</span><span class="p">,</span> <span class="s2">"ds"</span><span class="p">,</span> <span class="s2">"results"</span><span class="p">,</span> <span class="s2">"model"</span><span class="p">]</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
             <span class="bp">self</span><span class="p">,</span>
@@ -172,7 +172,7 @@
             <span class="n">subsets</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">DataSplit</span><span class="p">,</span> <span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">]],</span>
             <span class="n">random_seed</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
     <span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Initializes the replica.</span>
+<span class="w">        </span><span class="sd">"""Initializes the replica.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            idx (int):</span>
@@ -200,7 +200,7 @@
 <span class="sd">                the data.</span>
 <span class="sd">            random_seed (int):</span>
 <span class="sd">                Random seed to use for all random operations withing the replica.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">idx</span> <span class="o">=</span> <span class="n">idx</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="n">name</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">dataSource</span> <span class="o">=</span> <span class="n">data_source</span>
@@ -217,14 +217,14 @@
 
     <span class="k">def</span><span class="w"> </span><span class="nf">__getstate__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="n">o_dict</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">__getstate__</span><span class="p">()</span>
-        <span class="n">o_dict</span><span class="p">[</span><span class="s2">&quot;model&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">save</span><span class="p">()</span>
-        <span class="n">o_dict</span><span class="p">[</span><span class="s2">&quot;ds&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
-        <span class="n">o_dict</span><span class="p">[</span><span class="s2">&quot;results&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="n">o_dict</span><span class="p">[</span><span class="s2">"model"</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">save</span><span class="p">()</span>
+        <span class="n">o_dict</span><span class="p">[</span><span class="s2">"ds"</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="n">o_dict</span><span class="p">[</span><span class="s2">"results"</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
         <span class="k">return</span> <span class="n">o_dict</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">__setstate__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">state</span><span class="p">):</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">__setstate__</span><span class="p">(</span><span class="n">state</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">model</span> <span class="o">=</span> <span class="n">QSPRModel</span><span class="o">.</span><span class="n">fromFile</span><span class="p">(</span><span class="n">state</span><span class="p">[</span><span class="s2">&quot;model&quot;</span><span class="p">])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">model</span> <span class="o">=</span> <span class="n">QSPRModel</span><span class="o">.</span><span class="n">fromFile</span><span class="p">(</span><span class="n">state</span><span class="p">[</span><span class="s2">"model"</span><span class="p">])</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">ds</span> <span class="o">=</span> <span class="kc">None</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">results</span> <span class="o">=</span> <span class="kc">None</span>
 
@@ -233,39 +233,39 @@
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">requiresGpu</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Whether the model requires a GPU.</span>
+<span class="w">        </span><span class="sd">"""Whether the model requires a GPU.</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            bool:</span>
 <span class="sd">                Whether the model requires a GPU.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">return</span> <span class="nb">hasattr</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">model</span><span class="p">,</span> <span class="s2">&quot;setGPUs&quot;</span><span class="p">)</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="nb">hasattr</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">model</span><span class="p">,</span> <span class="s2">"setGPUs"</span><span class="p">)</span>
 
 <div class="viewcode-block" id="Replica.setGPUs">
 <a class="viewcode-back" href="../../../api/qsprpred.benchmarks.html#qsprpred.benchmarks.replica.Replica.setGPUs">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">setGPUs</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">gpus</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Sets the GPUs to use for the model.</span>
+<span class="w">        </span><span class="sd">"""Sets the GPUs to use for the model.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            gpus (list[int]):</span>
 <span class="sd">                List of GPU indices to use.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">model</span><span class="p">,</span> <span class="s2">&quot;setGPUs&quot;</span><span class="p">):</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">model</span><span class="p">,</span> <span class="s2">"setGPUs"</span><span class="p">):</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">setGPUs</span><span class="p">(</span><span class="n">gpus</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Model does not support GPU usage.&quot;</span><span class="p">)</span></div>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Model does not support GPU usage."</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="Replica.getGPUs">
 <a class="viewcode-back" href="../../../api/qsprpred.benchmarks.html#qsprpred.benchmarks.replica.Replica.getGPUs">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">getGPUs</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Gets the GPUs to use for the model.</span>
+<span class="w">        </span><span class="sd">"""Gets the GPUs to use for the model.</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            list[int]:</span>
 <span class="sd">                List of GPU indices to use.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">model</span><span class="p">,</span> <span class="s2">&quot;getGPUs&quot;</span><span class="p">):</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">model</span><span class="p">,</span> <span class="s2">"getGPUs"</span><span class="p">):</span>
             <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">getGPUs</span><span class="p">()</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="k">return</span> <span class="p">[]</span></div>
@@ -273,24 +273,24 @@
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">id</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;A unique identifier for the replica.</span>
+<span class="w">        </span><span class="sd">"""A unique identifier for the replica.</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            str:</span>
 <span class="sd">                A unique identifier for the replica.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">randomSeed</span><span class="si">}</span><span class="s2">&quot;</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">randomSeed</span><span class="si">}</span><span class="s2">"</span>
 
 <div class="viewcode-block" id="Replica.initData">
 <a class="viewcode-back" href="../../../api/qsprpred.benchmarks.html#qsprpred.benchmarks.replica.Replica.initData">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">initData</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">reload</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Initializes the data set for this replica.</span>
+<span class="w">        </span><span class="sd">"""Initializes the data set for this replica.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            reload (bool, optional):</span>
 <span class="sd">                Whether to overwrite all existing data and</span>
 <span class="sd">                reinitialize from scratch. Defaults to `False`.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">ds</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">dataSource</span><span class="o">.</span><span class="n">getDataSet</span><span class="p">(</span><span class="n">deepcopy</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">targetProps</span><span class="p">),</span> <span class="p">)</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">reload</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">ds</span><span class="o">.</span><span class="n">clear</span><span class="p">()</span>
@@ -300,7 +300,7 @@
 <div class="viewcode-block" id="Replica.addDescriptors">
 <a class="viewcode-back" href="../../../api/qsprpred.benchmarks.html#qsprpred.benchmarks.replica.Replica.addDescriptors">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">addDescriptors</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">reload</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Adds descriptors to the current data set. Make sure to call</span>
+<span class="w">        </span><span class="sd">"""Adds descriptors to the current data set. Make sure to call</span>
 <span class="sd">        `initData` first to get it from the source.</span>
 
 <span class="sd">        Args:</span>
@@ -311,23 +311,23 @@
 <span class="sd">        Raises:</span>
 <span class="sd">            ValueError:</span>
 <span class="sd">                If the data set has not been initialized.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">ds</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Data set not initialized. Call initData first.&quot;</span><span class="p">)</span>
-        <span class="n">desc_id</span> <span class="o">=</span> <span class="s2">&quot;_&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">sorted</span><span class="p">([</span><span class="nb">str</span><span class="p">(</span><span class="n">d</span><span class="p">)</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">descriptors</span><span class="p">]))</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">ds</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">ds</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">desc_id</span><span class="si">}</span><span class="s2">&quot;</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Data set not initialized. Call initData first."</span><span class="p">)</span>
+        <span class="n">desc_id</span> <span class="o">=</span> <span class="s2">"_"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">sorted</span><span class="p">([</span><span class="nb">str</span><span class="p">(</span><span class="n">d</span><span class="p">)</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">descriptors</span><span class="p">]))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">ds</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">ds</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">desc_id</span><span class="si">}</span><span class="s2">"</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">requiresGpu</span><span class="p">:</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">ds</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">ds</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">_gpu&quot;</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">ds</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">ds</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">_gpu"</span>
         <span class="c1"># attempt to load the data set with descriptors</span>
         <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">ds</span><span class="o">.</span><span class="n">metaFile</span><span class="p">)</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">reload</span><span class="p">:</span>
-            <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Reloading existing </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">ds</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> from cache...&quot;</span><span class="p">)</span>
+            <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Reloading existing </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">ds</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> from cache..."</span><span class="p">)</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">ds</span> <span class="o">=</span> <span class="n">QSPRTable</span><span class="o">.</span><span class="n">fromFile</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">ds</span><span class="o">.</span><span class="n">metaFile</span><span class="p">)</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">ds</span><span class="o">.</span><span class="n">randomState</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">randomSeed</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">ds</span><span class="o">.</span><span class="n">setTargetProperties</span><span class="p">(</span><span class="n">deepcopy</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">targetProps</span><span class="p">))</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Data set </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">ds</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> not yet found. It will be created.&quot;</span><span class="p">)</span>
+            <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Data set </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">ds</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> not yet found. It will be created."</span><span class="p">)</span>
             <span class="c1"># calculate descriptors if necessary</span>
-            <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Calculating descriptors for </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">ds</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">.&quot;</span><span class="p">)</span>
+            <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Calculating descriptors for </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">ds</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">."</span><span class="p">)</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">ds</span><span class="o">.</span><span class="n">addDescriptors</span><span class="p">(</span><span class="n">deepcopy</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">descriptors</span><span class="p">),</span> <span class="n">recalculate</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">ds</span><span class="o">.</span><span class="n">setTargetProperties</span><span class="p">(</span><span class="n">deepcopy</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">targetProps</span><span class="p">))</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">ds</span><span class="o">.</span><span class="n">randomState</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">randomSeed</span>
@@ -337,17 +337,17 @@
 <div class="viewcode-block" id="Replica.initModel">
 <a class="viewcode-back" href="../../../api/qsprpred.benchmarks.html#qsprpred.benchmarks.replica.Replica.initModel">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">initModel</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Initializes the model for this replica. This includes</span>
+<span class="w">        </span><span class="sd">"""Initializes the model for this replica. This includes</span>
 <span class="sd">        initializing the model from the data set and optimizing</span>
 <span class="sd">        the hyperparameters if an optimizer is specified.</span>
 
 <span class="sd">        Raises:</span>
 <span class="sd">            ValueError:</span>
 <span class="sd">                If the data set has not been initialized.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">ds</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Data set not initialized. Call initData first.&quot;</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">id</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">ds</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">&quot;</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Data set not initialized. Call initData first."</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">id</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">ds</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">"</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">initFromData</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">ds</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">pipeline</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">initRandomState</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">randomSeed</span><span class="p">)</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">optimizer</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
@@ -358,7 +358,7 @@
 <div class="viewcode-block" id="Replica.runAssessment">
 <a class="viewcode-back" href="../../../api/qsprpred.benchmarks.html#qsprpred.benchmarks.replica.Replica.runAssessment">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">runAssessment</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Runs the model assessment for this replica. This includes</span>
+<span class="w">        </span><span class="sd">"""Runs the model assessment for this replica. This includes</span>
 <span class="sd">        running all model assessors and saving the results.</span>
 
 <span class="sd">        The results are saved in the `results` attribute. They can be</span>
@@ -368,34 +368,34 @@
 <span class="sd">        Raises:</span>
 <span class="sd">            ValueError:</span>
 <span class="sd">                If the model has not been initialized.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">ds</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Data set not initialized. Call initData first.&quot;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Data set not initialized. Call initData first."</span><span class="p">)</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">model</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Model not initialized. Call initModel first.&quot;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Model not initialized. Call initModel first."</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">results</span> <span class="o">=</span> <span class="kc">None</span>
         <span class="k">for</span> <span class="n">assessor</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">assessors</span><span class="p">:</span>
             <span class="k">if</span> <span class="n">assessor</span><span class="o">.</span><span class="n">name</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">subsets</span><span class="p">:</span>
                 <span class="c1"># apply assessor to subset of data only if specified</span>
                 <span class="n">subset</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">subsets</span><span class="p">[</span><span class="n">assessor</span><span class="o">.</span><span class="n">name</span><span class="p">]</span>
                 <span class="n">fold</span> <span class="o">=</span> <span class="p">[</span><span class="n">fold</span> <span class="k">for</span> <span class="n">fold</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">ds</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="n">subset</span><span class="p">[</span><span class="mi">0</span><span class="p">])][</span><span class="n">subset</span><span class="p">[</span><span class="mi">2</span><span class="p">]]</span>
-                <span class="n">indices</span> <span class="o">=</span> <span class="n">fold</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">if</span> <span class="n">subset</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="s2">&quot;Train&quot;</span> <span class="k">else</span> <span class="n">fold</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+                <span class="n">indices</span> <span class="o">=</span> <span class="n">fold</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">if</span> <span class="n">subset</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"Train"</span> <span class="k">else</span> <span class="n">fold</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
                 <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span>
-                    <span class="sa">f</span><span class="s2">&quot;Applying assessor </span><span class="si">{</span><span class="n">assessor</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> to subset of data for replica </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">id</span><span class="si">}</span><span class="s2">&quot;</span>
+                    <span class="sa">f</span><span class="s2">"Applying assessor </span><span class="si">{</span><span class="n">assessor</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> to subset of data for replica </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">id</span><span class="si">}</span><span class="s2">"</span>
                 <span class="p">)</span>
                 <span class="n">scores</span> <span class="o">=</span> <span class="n">assessor</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">model</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">ds</span><span class="p">[</span><span class="n">indices</span><span class="p">],</span> <span class="bp">self</span><span class="o">.</span><span class="n">pipeline</span><span class="p">)</span>
                 <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span>
-                    <span class="sa">f</span><span class="s2">&quot;Successfully applied assessor </span><span class="si">{</span><span class="n">assessor</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> to subset of data for replica </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">id</span><span class="si">}</span><span class="s2">&quot;</span>
+                    <span class="sa">f</span><span class="s2">"Successfully applied assessor </span><span class="si">{</span><span class="n">assessor</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> to subset of data for replica </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">id</span><span class="si">}</span><span class="s2">"</span>
                 <span class="p">)</span>
             <span class="k">else</span><span class="p">:</span>
                 <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span>
-                    <span class="sa">f</span><span class="s2">&quot;Applying assessor </span><span class="si">{</span><span class="n">assessor</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> on all data for replica </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">id</span><span class="si">}</span><span class="s2">&quot;</span>
+                    <span class="sa">f</span><span class="s2">"Applying assessor </span><span class="si">{</span><span class="n">assessor</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> on all data for replica </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">id</span><span class="si">}</span><span class="s2">"</span>
                 <span class="p">)</span>
                 <span class="n">scores</span> <span class="o">=</span> <span class="n">assessor</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">model</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">ds</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">pipeline</span><span class="p">)</span>
             <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">scores</span><span class="p">,</span> <span class="nb">float</span><span class="p">):</span>
                 <span class="n">scores</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">scores</span><span class="p">])</span>
             <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span>
-                <span class="sa">f</span><span class="s2">&quot;Assessor </span><span class="si">{</span><span class="n">assessor</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> scored model </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> in replica </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">id</span><span class="si">}</span><span class="s2">&quot;</span>
+                <span class="sa">f</span><span class="s2">"Assessor </span><span class="si">{</span><span class="n">assessor</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> scored model </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> in replica </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">id</span><span class="si">}</span><span class="s2">"</span>
             <span class="p">)</span>
             <span class="n">scores_df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">()</span>
             <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">fold_score</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">scores</span><span class="p">):</span>
@@ -406,18 +406,18 @@
                         <span class="n">tp</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">targetProps</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
                     <span class="n">score_df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
                         <span class="p">{</span>
-                            <span class="s2">&quot;Assessor&quot;</span><span class="p">:</span> <span class="p">[</span><span class="n">assessor</span><span class="o">.</span><span class="n">name</span><span class="p">],</span>
-                            <span class="s2">&quot;ScoreFunc&quot;</span><span class="p">:</span>
+                            <span class="s2">"Assessor"</span><span class="p">:</span> <span class="p">[</span><span class="n">assessor</span><span class="o">.</span><span class="n">name</span><span class="p">],</span>
+                            <span class="s2">"ScoreFunc"</span><span class="p">:</span>
                                 <span class="p">[</span>
                                     <span class="p">(</span>
                                         <span class="n">assessor</span><span class="o">.</span><span class="n">scoreFunc</span><span class="o">.</span><span class="n">name</span>
-                                        <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">assessor</span><span class="o">.</span><span class="n">scoreFunc</span><span class="p">,</span> <span class="s2">&quot;name&quot;</span><span class="p">)</span> <span class="k">else</span>
+                                        <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">assessor</span><span class="o">.</span><span class="n">scoreFunc</span><span class="p">,</span> <span class="s2">"name"</span><span class="p">)</span> <span class="k">else</span>
                                         <span class="n">assessor</span><span class="o">.</span><span class="n">scoreFunc</span><span class="o">.</span><span class="vm">__name__</span>
                                     <span class="p">)</span>
                                 <span class="p">],</span>
-                            <span class="s2">&quot;Score&quot;</span><span class="p">:</span> <span class="p">[</span><span class="n">fold_score</span><span class="p">],</span>
-                            <span class="s2">&quot;TargetProperty&quot;</span><span class="p">:</span> <span class="p">[</span><span class="n">tp</span><span class="o">.</span><span class="n">name</span><span class="p">],</span>
-                            <span class="s2">&quot;TargetTask&quot;</span><span class="p">:</span> <span class="p">[</span><span class="n">tp</span><span class="o">.</span><span class="n">task</span><span class="o">.</span><span class="n">name</span><span class="p">],</span>
+                            <span class="s2">"Score"</span><span class="p">:</span> <span class="p">[</span><span class="n">fold_score</span><span class="p">],</span>
+                            <span class="s2">"TargetProperty"</span><span class="p">:</span> <span class="p">[</span><span class="n">tp</span><span class="o">.</span><span class="n">name</span><span class="p">],</span>
+                            <span class="s2">"TargetTask"</span><span class="p">:</span> <span class="p">[</span><span class="n">tp</span><span class="o">.</span><span class="n">task</span><span class="o">.</span><span class="n">name</span><span class="p">],</span>
                         <span class="p">}</span>
                     <span class="p">)</span>
                     <span class="n">scores_df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">([</span><span class="n">scores_df</span><span class="p">,</span> <span class="n">score_df</span><span class="p">])</span>
@@ -425,18 +425,18 @@
                     <span class="k">for</span> <span class="n">tp_score</span><span class="p">,</span> <span class="n">tp</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">fold_score</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">targetProps</span><span class="p">):</span>
                         <span class="n">score_df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
                             <span class="p">{</span>
-                                <span class="s2">&quot;Assessor&quot;</span><span class="p">:</span> <span class="p">[</span><span class="n">assessor</span><span class="o">.</span><span class="n">name</span><span class="p">],</span>
-                                <span class="s2">&quot;ScoreFunc&quot;</span><span class="p">:</span>
+                                <span class="s2">"Assessor"</span><span class="p">:</span> <span class="p">[</span><span class="n">assessor</span><span class="o">.</span><span class="n">name</span><span class="p">],</span>
+                                <span class="s2">"ScoreFunc"</span><span class="p">:</span>
                                     <span class="p">[</span>
                                         <span class="p">(</span>
                                             <span class="n">assessor</span><span class="o">.</span><span class="n">scoreFunc</span><span class="o">.</span><span class="n">name</span>
-                                            <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">assessor</span><span class="o">.</span><span class="n">scoreFunc</span><span class="p">,</span> <span class="s2">&quot;name&quot;</span><span class="p">)</span> <span class="k">else</span>
+                                            <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">assessor</span><span class="o">.</span><span class="n">scoreFunc</span><span class="p">,</span> <span class="s2">"name"</span><span class="p">)</span> <span class="k">else</span>
                                             <span class="n">assessor</span><span class="o">.</span><span class="n">scoreFunc</span><span class="o">.</span><span class="vm">__name__</span>
                                         <span class="p">)</span>
                                     <span class="p">],</span>
-                                <span class="s2">&quot;Score&quot;</span><span class="p">:</span> <span class="p">[</span><span class="n">tp_score</span><span class="p">],</span>
-                                <span class="s2">&quot;TargetProperty&quot;</span><span class="p">:</span> <span class="p">[</span><span class="n">tp</span><span class="o">.</span><span class="n">name</span><span class="p">],</span>
-                                <span class="s2">&quot;TargetTask&quot;</span><span class="p">:</span> <span class="p">[</span><span class="n">tp</span><span class="o">.</span><span class="n">task</span><span class="o">.</span><span class="n">name</span><span class="p">],</span>
+                                <span class="s2">"Score"</span><span class="p">:</span> <span class="p">[</span><span class="n">tp_score</span><span class="p">],</span>
+                                <span class="s2">"TargetProperty"</span><span class="p">:</span> <span class="p">[</span><span class="n">tp</span><span class="o">.</span><span class="n">name</span><span class="p">],</span>
+                                <span class="s2">"TargetTask"</span><span class="p">:</span> <span class="p">[</span><span class="n">tp</span><span class="o">.</span><span class="n">task</span><span class="o">.</span><span class="n">name</span><span class="p">],</span>
                             <span class="p">}</span>
                         <span class="p">)</span>
                         <span class="n">scores_df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">([</span><span class="n">scores_df</span><span class="p">,</span> <span class="n">score_df</span><span class="p">])</span>
@@ -449,7 +449,7 @@
 <div class="viewcode-block" id="Replica.createReport">
 <a class="viewcode-back" href="../../../api/qsprpred.benchmarks.html#qsprpred.benchmarks.replica.Replica.createReport">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">createReport</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Creates a report from the results of this replica.</span>
+<span class="w">        </span><span class="sd">"""Creates a report from the results of this replica.</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            pd.DataFrame:</span>
@@ -458,20 +458,20 @@
 <span class="sd">        Raises:</span>
 <span class="sd">            ValueError:</span>
 <span class="sd">                If the results have not been calculated.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">results</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Results not available. Call runAssessment first.&quot;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Results not available. Call runAssessment first."</span><span class="p">)</span>
         <span class="n">results</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
-        <span class="n">results</span><span class="p">[</span><span class="s2">&quot;ModelFile&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">metaFile</span>
-        <span class="n">results</span><span class="p">[</span><span class="s2">&quot;Algorithm&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">alg</span><span class="o">.</span><span class="vm">__name__</span>
-        <span class="n">results</span><span class="p">[</span><span class="s2">&quot;AlgorithmParams&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">parameters</span><span class="p">)</span>
-        <span class="n">results</span><span class="p">[</span><span class="s2">&quot;ReplicaID&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">id</span>
-        <span class="n">results</span><span class="p">[</span><span class="s2">&quot;DataSet&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">ds</span><span class="o">.</span><span class="n">name</span>
-        <span class="n">out_file</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">outPrefix</span><span class="si">}</span><span class="s2">_replica.json&quot;</span>
+        <span class="n">results</span><span class="p">[</span><span class="s2">"ModelFile"</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">metaFile</span>
+        <span class="n">results</span><span class="p">[</span><span class="s2">"Algorithm"</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">alg</span><span class="o">.</span><span class="vm">__name__</span>
+        <span class="n">results</span><span class="p">[</span><span class="s2">"AlgorithmParams"</span><span class="p">]</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">parameters</span><span class="p">)</span>
+        <span class="n">results</span><span class="p">[</span><span class="s2">"ReplicaID"</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">id</span>
+        <span class="n">results</span><span class="p">[</span><span class="s2">"DataSet"</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">ds</span><span class="o">.</span><span class="n">name</span>
+        <span class="n">out_file</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">outPrefix</span><span class="si">}</span><span class="s2">_replica.json"</span>
         <span class="k">for</span> <span class="n">assessor</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">assessors</span><span class="p">:</span>
             <span class="c1"># FIXME: some problems in monitor serialization now prevent this</span>
             <span class="n">assessor</span><span class="o">.</span><span class="n">monitor</span> <span class="o">=</span> <span class="n">NullMonitor</span><span class="p">()</span>
-        <span class="n">results</span><span class="p">[</span><span class="s2">&quot;ReplicaFile&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">toFile</span><span class="p">(</span><span class="n">out_file</span><span class="p">)</span>
+        <span class="n">results</span><span class="p">[</span><span class="s2">"ReplicaFile"</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">toFile</span><span class="p">(</span><span class="n">out_file</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">results</span></div>
 </div>
 

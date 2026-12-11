@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>qsprpred.data.storage.interfaces.descriptor_provider &mdash; QSPRpred 4.0.0a3 documentation</title>
+  <title>qsprpred.data.storage.interfaces.descriptor_provider &mdash; QSPRpred 3.3.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=19f00094" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/sphinx-design.min.css?v=95c83b7e" />
@@ -16,7 +16,7 @@
   
         <script src="../../../../../_static/jquery.js?v=5d32c60e"></script>
         <script src="../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-        <script src="../../../../../_static/documentation_options.js?v=665135b5"></script>
+        <script src="../../../../../_static/documentation_options.js?v=3eb8911e"></script>
         <script src="../../../../../_static/doctools.js?v=9a2dae69"></script>
         <script src="../../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
         <script>
@@ -53,7 +53,7 @@
             QSPRpred
           </a>
               <div class="version">
-                v4.0.0a3
+                v3.3.0
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../../../../search.html" method="get">
@@ -107,19 +107,19 @@
 <div class="viewcode-block" id="DescriptorProvider">
 <a class="viewcode-back" href="../../../../../api/qsprpred.data.storage.interfaces.html#qsprpred.data.storage.interfaces.descriptor_provider.DescriptorProvider">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">DescriptorProvider</span><span class="p">(</span><span class="n">ABC</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Classes that implement this interface provide a way to store and retrieve</span>
+<span class="w">    </span><span class="sd">"""Classes that implement this interface provide a way to store and retrieve</span>
 <span class="sd">    molecular descriptors or other high-dimensional embeddings of molecules. It</span>
 <span class="sd">    assumes that descriptors are divided into sets of related descriptors and</span>
 <span class="sd">    described by a `DescriptorSet` object.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="nd">@property</span>
     <span class="nd">@abstractmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">descriptorSets</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">DescriptorSet</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Get the descriptor sets that are currently in the storage.</span>
+<span class="w">        </span><span class="sd">"""Get the descriptor sets that are currently in the storage.</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            a `list` of descriptor sets</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
 <div class="viewcode-block" id="DescriptorProvider.dropDescriptorSets">
 <a class="viewcode-back" href="../../../../../api/qsprpred.data.storage.interfaces.html#qsprpred.data.storage.interfaces.descriptor_provider.DescriptorProvider.dropDescriptorSets">[docs]</a>
@@ -128,54 +128,54 @@
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">descriptors</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">DescriptorSet</span> <span class="o">|</span> <span class="nb">str</span><span class="p">],</span>
     <span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Drop descriptor sets from the storage.</span>
+<span class="w">        </span><span class="sd">"""Drop descriptor sets from the storage.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            descriptors:</span>
 <span class="sd">                The descriptor sets to drop.</span>
-<span class="sd">        &quot;&quot;&quot;</span></div>
+<span class="sd">        """</span></div>
 
 
 <div class="viewcode-block" id="DescriptorProvider.addDescriptors">
 <a class="viewcode-back" href="../../../../../api/qsprpred.data.storage.interfaces.html#qsprpred.data.storage.interfaces.descriptor_provider.DescriptorProvider.addDescriptors">[docs]</a>
     <span class="nd">@abstractmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">addDescriptors</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">descriptors</span><span class="p">:</span> <span class="n">DescriptorSet</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Add descriptors to the dataset.</span>
+<span class="w">        </span><span class="sd">"""Add descriptors to the dataset.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            descriptors (list[DescriptorSet]): The descriptors to add.</span>
 <span class="sd">            args: Additional positional arguments to be passed to each descriptor set.</span>
 <span class="sd">            kwargs: Additional keyword arguments to be passed to each descriptor set.</span>
-<span class="sd">        &quot;&quot;&quot;</span></div>
+<span class="sd">        """</span></div>
 
 
 <div class="viewcode-block" id="DescriptorProvider.getDescriptors">
 <a class="viewcode-back" href="../../../../../api/qsprpred.data.storage.interfaces.html#qsprpred.data.storage.interfaces.descriptor_provider.DescriptorProvider.getDescriptors">[docs]</a>
     <span class="nd">@abstractmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">getDescriptors</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Get the table of descriptors that are currently in the storage.</span>
+<span class="w">        </span><span class="sd">"""Get the table of descriptors that are currently in the storage.</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            a pd.DataFrame with the descriptors</span>
-<span class="sd">        &quot;&quot;&quot;</span></div>
+<span class="sd">        """</span></div>
 
 
 <div class="viewcode-block" id="DescriptorProvider.getDescriptorNames">
 <a class="viewcode-back" href="../../../../../api/qsprpred.data.storage.interfaces.html#qsprpred.data.storage.interfaces.descriptor_provider.DescriptorProvider.getDescriptorNames">[docs]</a>
     <span class="nd">@abstractmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">getDescriptorNames</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Get the names of the descriptors that are currently in the storage.</span>
+<span class="w">        </span><span class="sd">"""Get the names of the descriptors that are currently in the storage.</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            a `list` of descriptor names</span>
-<span class="sd">        &quot;&quot;&quot;</span></div>
+<span class="sd">        """</span></div>
 
 
 <div class="viewcode-block" id="DescriptorProvider.hasDescriptors">
 <a class="viewcode-back" href="../../../../../api/qsprpred.data.storage.interfaces.html#qsprpred.data.storage.interfaces.descriptor_provider.DescriptorProvider.hasDescriptors">[docs]</a>
     <span class="nd">@abstractmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">hasDescriptors</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Indicates if the storage has descriptors.&quot;&quot;&quot;</span></div>
+<span class="w">        </span><span class="sd">"""Indicates if the storage has descriptors."""</span></div>
 </div>
 
 </pre></div>

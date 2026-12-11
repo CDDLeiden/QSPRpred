@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>qsprpred.extra.data.storage.protein.interfaces.protein_storage &mdash; QSPRpred 4.0.0a3 documentation</title>
+  <title>qsprpred.extra.data.storage.protein.interfaces.protein_storage &mdash; QSPRpred 3.3.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../../../../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../../../../../../../_static/css/theme.css?v=19f00094" />
       <link rel="stylesheet" type="text/css" href="../../../../../../../_static/sphinx-design.min.css?v=95c83b7e" />
@@ -16,7 +16,7 @@
   
         <script src="../../../../../../../_static/jquery.js?v=5d32c60e"></script>
         <script src="../../../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-        <script src="../../../../../../../_static/documentation_options.js?v=665135b5"></script>
+        <script src="../../../../../../../_static/documentation_options.js?v=3eb8911e"></script>
         <script src="../../../../../../../_static/doctools.js?v=9a2dae69"></script>
         <script src="../../../../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
         <script>
@@ -53,7 +53,7 @@
             QSPRpred
           </a>
               <div class="version">
-                v4.0.0a3
+                v3.3.0
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../../../../../../search.html" method="get">
@@ -107,17 +107,17 @@
 <div class="viewcode-block" id="ProteinStorage">
 <a class="viewcode-back" href="../../../../../../../api/qsprpred.extra.data.storage.protein.interfaces.html#qsprpred.extra.data.storage.protein.interfaces.protein_storage.ProteinStorage">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">ProteinStorage</span><span class="p">(</span><span class="n">PropertyStorage</span><span class="p">,</span> <span class="n">ABC</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Storage for proteins.</span>
+<span class="w">    </span><span class="sd">"""Storage for proteins.</span>
 
 <span class="sd">    Attributes:</span>
 <span class="sd">        sequenceProp (str): name of the property that contains all protein sequences</span>
 <span class="sd">        proteins (Iterable[StoredProtein]): all proteins in the store</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="nd">@property</span>
     <span class="nd">@abstractmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">sequenceProp</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Get the name of the property that contains all protein sequences.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Get the name of the property that contains all protein sequences."""</span>
 
 <div class="viewcode-block" id="ProteinStorage.add_protein">
 <a class="viewcode-back" href="../../../../../../../api/qsprpred.extra.data.storage.protein.interfaces.html#qsprpred.extra.data.storage.protein.interfaces.protein_storage.ProteinStorage.add_protein">[docs]</a>
@@ -125,7 +125,7 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">add_protein</span><span class="p">(</span>
             <span class="bp">self</span><span class="p">,</span> <span class="n">protein</span><span class="p">:</span> <span class="n">StoredProtein</span><span class="p">,</span> <span class="n">raise_on_existing</span><span class="o">=</span><span class="kc">True</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">StoredProtein</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Add a protein to the store.</span>
+<span class="w">        </span><span class="sd">"""Add a protein to the store.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            protein (StoredProtein): protein sequence</span>
@@ -134,44 +134,44 @@
 
 <span class="sd">        Returns:</span>
 <span class="sd">            StoredProtein: instance of the added protein</span>
-<span class="sd">        &quot;&quot;&quot;</span></div>
+<span class="sd">        """</span></div>
 
 
     <span class="nd">@property</span>
     <span class="nd">@abstractmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">proteins</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Iterable</span><span class="p">[</span><span class="n">StoredProtein</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Get all proteins in the store.</span>
+<span class="w">        </span><span class="sd">"""Get all proteins in the store.</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            Iterable[StoredProtein]: iterable of `Protein` instances</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
 <div class="viewcode-block" id="ProteinStorage.getProtein">
 <a class="viewcode-back" href="../../../../../../../api/qsprpred.extra.data.storage.protein.interfaces.html#qsprpred.extra.data.storage.protein.interfaces.protein_storage.ProteinStorage.getProtein">[docs]</a>
     <span class="nd">@abstractmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">getProtein</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">protein_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">StoredProtein</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Get a protein from the store using its name.</span>
+<span class="w">        </span><span class="sd">"""Get a protein from the store using its name.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            protein_id (str): name of the protein to search</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            StoredProtein: instance of `Protein`</span>
-<span class="sd">        &quot;&quot;&quot;</span></div>
+<span class="sd">        """</span></div>
 
 
 <div class="viewcode-block" id="ProteinStorage.getPCMInfo">
 <a class="viewcode-back" href="../../../../../../../api/qsprpred.extra.data.storage.protein.interfaces.html#qsprpred.extra.data.storage.protein.interfaces.protein_storage.ProteinStorage.getPCMInfo">[docs]</a>
     <span class="nd">@abstractmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">getPCMInfo</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">],</span> <span class="nb">dict</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return a dictionary mapping of protein ids to their sequences and a</span>
+<span class="w">        </span><span class="sd">"""Return a dictionary mapping of protein ids to their sequences and a</span>
 <span class="sd">        dictionary with metadata for each. This is mainly for compatibility with</span>
-<span class="sd">        QSPRpred&#39;s PCM modelling API.</span>
+<span class="sd">        QSPRpred's PCM modelling API.</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            sequences (dict): Dictionary of protein sequences.</span>
 <span class="sd">            metadata (dict): Dictionary of metadata for each protein.</span>
-<span class="sd">        &quot;&quot;&quot;</span></div>
+<span class="sd">        """</span></div>
 </div>
 
 </pre></div>

@@ -44,10 +44,26 @@ qsprpred.extra.gpu.models.neural\_network module
    :undoc-members:
    :show-inheritance:
 
+qsprpred.extra.gpu.models.randomnets module
+-------------------------------------------
+
+.. automodule:: qsprpred.extra.gpu.models.randomnets
+   :members:
+   :undoc-members:
+   :show-inheritance:
+
 qsprpred.extra.gpu.models.tests module
 --------------------------------------
 
 .. automodule:: qsprpred.extra.gpu.models.tests
+   :members:
+   :undoc-members:
+   :show-inheritance:
+
+qsprpred.extra.gpu.models.tests\_randomnets module
+--------------------------------------------------
+
+.. automodule:: qsprpred.extra.gpu.models.tests_randomnets
    :members:
    :undoc-members:
    :show-inheritance:

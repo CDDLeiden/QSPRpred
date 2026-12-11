@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>qsprpred.plotting.regression &mdash; QSPRpred 4.0.0a3 documentation</title>
+  <title>qsprpred.plotting.regression &mdash; QSPRpred 3.3.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=19f00094" />
       <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
@@ -16,7 +16,7 @@
   
         <script src="../../../_static/jquery.js?v=5d32c60e"></script>
         <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-        <script src="../../../_static/documentation_options.js?v=665135b5"></script>
+        <script src="../../../_static/documentation_options.js?v=3eb8911e"></script>
         <script src="../../../_static/doctools.js?v=9a2dae69"></script>
         <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
         <script>
@@ -53,7 +53,7 @@
             QSPRpred
           </a>
               <div class="version">
-                v4.0.0a3
+                v3.3.0
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
@@ -97,7 +97,7 @@
            <div itemprop="articleBody">
              
   <h1>Source code for qsprpred.plotting.regression</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;Module for plotting regression models.&quot;&quot;&quot;</span>
+<span></span><span class="sd">"""Module for plotting regression models."""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">ABC</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">copy</span><span class="w"> </span><span class="kn">import</span> <span class="n">deepcopy</span>
@@ -118,19 +118,19 @@
 <div class="viewcode-block" id="RegressionPlot">
 <a class="viewcode-back" href="../../../api/qsprpred.plotting.html#qsprpred.plotting.regression.RegressionPlot">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">RegressionPlot</span><span class="p">(</span><span class="n">ModelPlot</span><span class="p">,</span> <span class="n">ABC</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Base class for all regression plots.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Base class for all regression plots."""</span>
 
 <div class="viewcode-block" id="RegressionPlot.getSupportedTasks">
 <a class="viewcode-back" href="../../../api/qsprpred.plotting.html#qsprpred.plotting.regression.RegressionPlot.getSupportedTasks">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">getSupportedTasks</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">ModelTasks</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return a list of supported model tasks.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Return a list of supported model tasks."""</span>
         <span class="k">return</span> <span class="p">[</span><span class="n">ModelTasks</span><span class="o">.</span><span class="n">REGRESSION</span><span class="p">,</span> <span class="n">ModelTasks</span><span class="o">.</span><span class="n">MULTITASK_REGRESSION</span><span class="p">]</span></div>
 
 
 <div class="viewcode-block" id="RegressionPlot.prepareAssessment">
 <a class="viewcode-back" href="../../../api/qsprpred.plotting.html#qsprpred.plotting.regression.RegressionPlot.prepareAssessment">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">prepareAssessment</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">assessment_df</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Prepare assessment dataframe for plotting</span>
+<span class="w">        </span><span class="sd">"""Prepare assessment dataframe for plotting</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            name (str):</span>
@@ -145,23 +145,23 @@
 <span class="sd">            pd.DataFrame:</span>
 <span class="sd">                The dataframe containing the assessment results,</span>
 <span class="sd">                columns: ID, Fold, Set, Property, Label, Prediction, Set</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="c1"># Melt all property columns into one column</span>
-        <span class="n">id_vars</span> <span class="o">=</span> <span class="p">[</span><span class="n">assessment_df</span><span class="o">.</span><span class="n">columns</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="s2">&quot;Fold&quot;</span><span class="p">,</span> <span class="s2">&quot;Set&quot;</span><span class="p">]</span>
+        <span class="n">id_vars</span> <span class="o">=</span> <span class="p">[</span><span class="n">assessment_df</span><span class="o">.</span><span class="n">columns</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="s2">"Fold"</span><span class="p">,</span> <span class="s2">"Set"</span><span class="p">]</span>
         <span class="n">df</span> <span class="o">=</span> <span class="n">assessment_df</span><span class="o">.</span><span class="n">melt</span><span class="p">(</span><span class="n">id_vars</span><span class="o">=</span><span class="n">id_vars</span><span class="p">)</span>
         <span class="c1"># split the variable (&lt;property_name&gt;_&lt;suffixes&gt;_&lt;Label/Prediction&gt;) column</span>
         <span class="c1"># into the property name and the type (Label or Prediction)</span>
-        <span class="n">df</span><span class="p">[[</span><span class="s2">&quot;Property&quot;</span><span class="p">,</span> <span class="s2">&quot;type&quot;</span><span class="p">]]</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s2">&quot;variable&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">rsplit</span><span class="p">(</span><span class="s2">&quot;_&quot;</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">expand</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-        <span class="n">df</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="s2">&quot;variable&quot;</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">inplace</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="n">df</span><span class="p">[[</span><span class="s2">"Property"</span><span class="p">,</span> <span class="s2">"type"</span><span class="p">]]</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s2">"variable"</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">rsplit</span><span class="p">(</span><span class="s2">"_"</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">expand</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="n">df</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="s2">"variable"</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">inplace</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
         <span class="c1"># pivot the dataframe so that Label and Prediction are separate columns</span>
         <span class="n">df</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">pivot_table</span><span class="p">(</span>
-            <span class="n">index</span><span class="o">=</span><span class="p">[</span><span class="o">*</span><span class="n">id_vars</span><span class="p">,</span> <span class="s2">&quot;Property&quot;</span><span class="p">],</span> <span class="n">columns</span><span class="o">=</span><span class="s2">&quot;type&quot;</span><span class="p">,</span> <span class="n">values</span><span class="o">=</span><span class="s2">&quot;value&quot;</span>
+            <span class="n">index</span><span class="o">=</span><span class="p">[</span><span class="o">*</span><span class="n">id_vars</span><span class="p">,</span> <span class="s2">"Property"</span><span class="p">],</span> <span class="n">columns</span><span class="o">=</span><span class="s2">"type"</span><span class="p">,</span> <span class="n">values</span><span class="o">=</span><span class="s2">"value"</span>
         <span class="p">)</span>
-        <span class="n">df</span><span class="o">.</span><span class="n">dropna</span><span class="p">(</span><span class="n">subset</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;Label&quot;</span><span class="p">],</span>
+        <span class="n">df</span><span class="o">.</span><span class="n">dropna</span><span class="p">(</span><span class="n">subset</span><span class="o">=</span><span class="p">[</span><span class="s2">"Label"</span><span class="p">],</span>
                   <span class="n">inplace</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>  <span class="c1"># Remove rows with missing values in the label column</span>
         <span class="n">df</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">inplace</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
         <span class="n">df</span><span class="o">.</span><span class="n">columns</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="kc">None</span>
-        <span class="n">df</span><span class="p">[</span><span class="s2">&quot;Assessment&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">name</span>
+        <span class="n">df</span><span class="p">[</span><span class="s2">"Assessment"</span><span class="p">]</span> <span class="o">=</span> <span class="n">name</span>
 
         <span class="k">return</span> <span class="n">df</span></div>
 
@@ -169,13 +169,13 @@
 <div class="viewcode-block" id="RegressionPlot.prepareRegressionResults">
 <a class="viewcode-back" href="../../../api/qsprpred.plotting.html#qsprpred.plotting.regression.RegressionPlot.prepareRegressionResults">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">prepareRegressionResults</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Prepare regression results dataframe for plotting.</span>
+<span class="w">        </span><span class="sd">"""Prepare regression results dataframe for plotting.</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            pd.DataFrame:</span>
 <span class="sd">                the dataframe containing the regression results,</span>
 <span class="sd">                columns: Model, QSPRID, Fold, Property, Label, Prediction, Set</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">model_results</span> <span class="o">=</span> <span class="p">{}</span>
         <span class="k">for</span> <span class="n">model</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">models</span><span class="p">:</span>
             <span class="c1"># Read in and prepare the assessment set results</span>
@@ -187,12 +187,12 @@
                     <span class="n">targets</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">datasets</span><span class="p">[</span><span class="n">model</span><span class="o">.</span><span class="n">name</span><span class="p">]</span><span class="o">.</span><span class="n">getTargets</span><span class="p">()</span>
                     <span class="n">assessment</span> <span class="o">=</span> <span class="n">assessment</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span>
                         <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="n">col</span> <span class="k">for</span> <span class="n">col</span> <span class="ow">in</span> <span class="n">assessment</span><span class="o">.</span><span class="n">columns</span> <span class="k">if</span>
-                                 <span class="n">col</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s2">&quot;Label&quot;</span><span class="p">)])</span>
+                                 <span class="n">col</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s2">"Label"</span><span class="p">)])</span>
                     <span class="c1"># add suffix Label to the target columns</span>
-                    <span class="n">targets</span><span class="o">.</span><span class="n">columns</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">col</span><span class="si">}</span><span class="s2">_Label&quot;</span> <span class="k">for</span> <span class="n">col</span> <span class="ow">in</span> <span class="n">targets</span><span class="o">.</span><span class="n">columns</span><span class="p">]</span>
+                    <span class="n">targets</span><span class="o">.</span><span class="n">columns</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">col</span><span class="si">}</span><span class="s2">_Label"</span> <span class="k">for</span> <span class="n">col</span> <span class="ow">in</span> <span class="n">targets</span><span class="o">.</span><span class="n">columns</span><span class="p">]</span>
                     <span class="n">assessment</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span><span class="n">assessment</span><span class="p">,</span> <span class="n">targets</span><span class="p">,</span> <span class="n">on</span><span class="o">=</span><span class="n">assessment</span><span class="o">.</span><span class="n">columns</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
                 <span class="n">df</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">prepareAssessment</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">assessment</span><span class="p">)</span>
-                <span class="n">df</span><span class="p">[</span><span class="s2">&quot;Model&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">name</span>
+                <span class="n">df</span><span class="p">[</span><span class="s2">"Model"</span><span class="p">]</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">name</span>
                 <span class="n">results</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">df</span><span class="p">)</span>
             <span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">(</span><span class="n">results</span><span class="p">)</span>
             <span class="nb">print</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
@@ -207,19 +207,19 @@
 <div class="viewcode-block" id="RegressionPlot.getSummary">
 <a class="viewcode-back" href="../../../api/qsprpred.plotting.html#qsprpred.plotting.regression.RegressionPlot.getSummary">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">getSummary</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;calculate the R2 and RMSE for each model per set (cross-validation or independent test)&quot;&quot;&quot;</span>
-        <span class="k">if</span> <span class="ow">not</span> <span class="nb">hasattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">&quot;results&quot;</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""calculate the R2 and RMSE for each model per set (cross-validation or independent test)"""</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">hasattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"results"</span><span class="p">):</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">prepareRegressionResults</span><span class="p">()</span>
         <span class="n">df</span> <span class="o">=</span> <span class="n">deepcopy</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">)</span>
         <span class="n">df_summary</span> <span class="o">=</span> <span class="p">(</span>
-            <span class="n">df</span><span class="o">.</span><span class="n">groupby</span><span class="p">([</span><span class="s2">&quot;Model&quot;</span><span class="p">,</span> <span class="s2">&quot;Assessment&quot;</span><span class="p">,</span> <span class="s2">&quot;Fold&quot;</span><span class="p">,</span> <span class="s2">&quot;Set&quot;</span><span class="p">,</span> <span class="s2">&quot;Property&quot;</span><span class="p">])</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span>
+            <span class="n">df</span><span class="o">.</span><span class="n">groupby</span><span class="p">([</span><span class="s2">"Model"</span><span class="p">,</span> <span class="s2">"Assessment"</span><span class="p">,</span> <span class="s2">"Fold"</span><span class="p">,</span> <span class="s2">"Set"</span><span class="p">,</span> <span class="s2">"Property"</span><span class="p">])</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span>
                 <span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span>
                     <span class="p">{</span>
-                        <span class="s2">&quot;R2&quot;</span><span class="p">:</span>
-                            <span class="n">metrics</span><span class="o">.</span><span class="n">r2_score</span><span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="s2">&quot;Label&quot;</span><span class="p">],</span> <span class="n">x</span><span class="p">[</span><span class="s2">&quot;Prediction&quot;</span><span class="p">]),</span>
-                        <span class="s2">&quot;RMSE&quot;</span><span class="p">:</span>
+                        <span class="s2">"R2"</span><span class="p">:</span>
+                            <span class="n">metrics</span><span class="o">.</span><span class="n">r2_score</span><span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="s2">"Label"</span><span class="p">],</span> <span class="n">x</span><span class="p">[</span><span class="s2">"Prediction"</span><span class="p">]),</span>
+                        <span class="s2">"RMSE"</span><span class="p">:</span>
                             <span class="n">metrics</span><span class="o">.</span>
-                            <span class="n">root_mean_squared_error</span><span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="s2">&quot;Label&quot;</span><span class="p">],</span> <span class="n">x</span><span class="p">[</span><span class="s2">&quot;Prediction&quot;</span><span class="p">]),</span>
+                            <span class="n">root_mean_squared_error</span><span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="s2">"Label"</span><span class="p">],</span> <span class="n">x</span><span class="p">[</span><span class="s2">"Prediction"</span><span class="p">]),</span>
                     <span class="p">}</span>
                 <span class="p">)</span>
             <span class="p">)</span><span class="o">.</span><span class="n">reset_index</span><span class="p">()</span>
@@ -233,7 +233,7 @@
 <div class="viewcode-block" id="CorrelationPlot">
 <a class="viewcode-back" href="../../../api/qsprpred.plotting.html#qsprpred.plotting.regression.CorrelationPlot">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">CorrelationPlot</span><span class="p">(</span><span class="n">RegressionPlot</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Class to plot the results of regression models. Plot predicted pX_train vs real pX_train.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Class to plot the results of regression models. Plot predicted pX_train vs real pX_train."""</span>
 
 <div class="viewcode-block" id="CorrelationPlot.make">
 <a class="viewcode-back" href="../../../api/qsprpred.plotting.html#qsprpred.plotting.regression.CorrelationPlot.make">[docs]</a>
@@ -243,7 +243,7 @@
             <span class="n">show</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
             <span class="n">out_path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">sns</span><span class="o">.</span><span class="n">FacetGrid</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Plot the results of regression models. Plot predicted pX_train vs real pX_train.</span>
+<span class="w">        </span><span class="sd">"""Plot the results of regression models. Plot predicted pX_train vs real pX_train.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            save (bool):</span>
@@ -251,36 +251,36 @@
 <span class="sd">            show (bool):</span>
 <span class="sd">                whether to show the plot</span>
 <span class="sd">            out_path (str | None):</span>
-<span class="sd">                path to save the plot to, e.g. &quot;results/plot.png&quot;, if `None`, the plot</span>
-<span class="sd">                will be saved to each model&#39;s output directory.</span>
+<span class="sd">                path to save the plot to, e.g. "results/plot.png", if `None`, the plot</span>
+<span class="sd">                will be saved to each model's output directory.</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            g (sns.FacetGrid):</span>
 <span class="sd">                the seaborn FacetGrid object used to make the plot</span>
 <span class="sd">            pd.DataFrame:</span>
 <span class="sd">                the summary data used to make the plot</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="c1"># prepare the dataframe for plotting</span>
         <span class="n">df</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">prepareRegressionResults</span><span class="p">()</span>
 
-        <span class="k">if</span> <span class="ow">not</span> <span class="nb">hasattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">&quot;summary&quot;</span><span class="p">):</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">hasattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"summary"</span><span class="p">):</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">getSummary</span><span class="p">()</span>
 
         <span class="c1"># Select only test set results</span>
-        <span class="n">df</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">df</span><span class="p">[</span><span class="s2">&quot;Set&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="s2">&quot;Test&quot;</span><span class="p">]</span>
+        <span class="n">df</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">df</span><span class="p">[</span><span class="s2">"Set"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"Test"</span><span class="p">]</span>
 
         <span class="c1"># plot the results</span>
         <span class="n">g</span> <span class="o">=</span> <span class="n">sns</span><span class="o">.</span><span class="n">FacetGrid</span><span class="p">(</span>
             <span class="n">df</span><span class="p">,</span>
-            <span class="n">col</span><span class="o">=</span><span class="s2">&quot;Property&quot;</span><span class="p">,</span>
-            <span class="n">row</span><span class="o">=</span><span class="s2">&quot;Model&quot;</span><span class="p">,</span>
-            <span class="n">hue</span><span class="o">=</span><span class="s2">&quot;Assessment&quot;</span><span class="p">,</span>
+            <span class="n">col</span><span class="o">=</span><span class="s2">"Property"</span><span class="p">,</span>
+            <span class="n">row</span><span class="o">=</span><span class="s2">"Model"</span><span class="p">,</span>
+            <span class="n">hue</span><span class="o">=</span><span class="s2">"Assessment"</span><span class="p">,</span>
             <span class="n">margin_titles</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
             <span class="n">height</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span>
             <span class="n">sharex</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
             <span class="n">sharey</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
         <span class="p">)</span>
-        <span class="n">g</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">sns</span><span class="o">.</span><span class="n">scatterplot</span><span class="p">,</span> <span class="s2">&quot;Label&quot;</span><span class="p">,</span> <span class="s2">&quot;Prediction&quot;</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="mi">7</span><span class="p">,</span> <span class="n">edgecolor</span><span class="o">=</span><span class="s2">&quot;none&quot;</span><span class="p">)</span>
+        <span class="n">g</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">sns</span><span class="o">.</span><span class="n">scatterplot</span><span class="p">,</span> <span class="s2">"Label"</span><span class="p">,</span> <span class="s2">"Prediction"</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="mi">7</span><span class="p">,</span> <span class="n">edgecolor</span><span class="o">=</span><span class="s2">"none"</span><span class="p">)</span>
         <span class="c1"># set x and y range to be the same for each plot</span>
         <span class="k">for</span> <span class="n">ax</span> <span class="ow">in</span> <span class="n">g</span><span class="o">.</span><span class="n">axes_dict</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
             <span class="n">x_min</span><span class="p">,</span> <span class="n">x_max</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">get_xlim</span><span class="p">()</span>
@@ -290,9 +290,9 @@
             <span class="n">pad</span> <span class="o">=</span> <span class="p">(</span><span class="n">ax_max</span> <span class="o">-</span> <span class="n">ax_min</span><span class="p">)</span> <span class="o">*</span> <span class="mf">0.1</span>
             <span class="n">ax</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="n">ax_min</span> <span class="o">-</span> <span class="n">pad</span><span class="p">,</span> <span class="n">ax_max</span> <span class="o">+</span> <span class="n">pad</span><span class="p">)</span>
             <span class="n">ax</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="n">ax_min</span> <span class="o">-</span> <span class="n">pad</span><span class="p">,</span> <span class="n">ax_max</span> <span class="o">+</span> <span class="n">pad</span><span class="p">)</span>
-            <span class="n">ax</span><span class="o">.</span><span class="n">set_aspect</span><span class="p">(</span><span class="s2">&quot;equal&quot;</span><span class="p">,</span> <span class="s2">&quot;box&quot;</span><span class="p">)</span>
+            <span class="n">ax</span><span class="o">.</span><span class="n">set_aspect</span><span class="p">(</span><span class="s2">"equal"</span><span class="p">,</span> <span class="s2">"box"</span><span class="p">)</span>
         <span class="k">for</span> <span class="n">ax</span> <span class="ow">in</span> <span class="n">g</span><span class="o">.</span><span class="n">axes_dict</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
-            <span class="n">ax</span><span class="o">.</span><span class="n">axline</span><span class="p">((</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="n">slope</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">c</span><span class="o">=</span><span class="s2">&quot;.2&quot;</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s2">&quot;--&quot;</span><span class="p">)</span>
+            <span class="n">ax</span><span class="o">.</span><span class="n">axline</span><span class="p">((</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="n">slope</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">c</span><span class="o">=</span><span class="s2">".2"</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s2">"--"</span><span class="p">)</span>
 
         <span class="n">g</span><span class="o">.</span><span class="n">add_legend</span><span class="p">()</span>
 
@@ -302,7 +302,7 @@
                 <span class="n">plt</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="n">out_path</span><span class="p">,</span> <span class="n">dpi</span><span class="o">=</span><span class="mi">300</span><span class="p">)</span>
             <span class="k">else</span><span class="p">:</span>
                 <span class="k">for</span> <span class="n">model</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">models</span><span class="p">:</span>
-                    <span class="n">plt</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">model</span><span class="o">.</span><span class="n">outPrefix</span><span class="si">}</span><span class="s2">_correlation.png&quot;</span><span class="p">,</span> <span class="n">dpi</span><span class="o">=</span><span class="mi">300</span><span class="p">)</span>
+                    <span class="n">plt</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">model</span><span class="o">.</span><span class="n">outPrefix</span><span class="si">}</span><span class="s2">_correlation.png"</span><span class="p">,</span> <span class="n">dpi</span><span class="o">=</span><span class="mi">300</span><span class="p">)</span>
         <span class="c1"># show the plot</span>
         <span class="k">if</span> <span class="n">show</span><span class="p">:</span>
             <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
@@ -316,11 +316,11 @@
 <div class="viewcode-block" id="WilliamsPlot">
 <a class="viewcode-back" href="../../../api/qsprpred.plotting.html#qsprpred.plotting.regression.WilliamsPlot">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">WilliamsPlot</span><span class="p">(</span><span class="n">RegressionPlot</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Williams plot; plot of standardized residuals versus leverages&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Williams plot; plot of standardized residuals versus leverages"""</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">models</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">QSPRModel</span><span class="p">],</span> <span class="n">assessments</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
                  <span class="n">datasets</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">QSPRDataSet</span><span class="p">]):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Initialize the Williams plot.</span>
+<span class="w">        </span><span class="sd">"""Initialize the Williams plot.</span>
 <span class="sd">        Args:</span>
 <span class="sd">            models (list[QSPRModel]):</span>
 <span class="sd">                the models to plot</span>
@@ -328,7 +328,7 @@
 <span class="sd">                the assessments to plot</span>
 <span class="sd">            datasets (list[QSPRDataSet]):</span>
 <span class="sd">                the datasets to plot</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">models</span><span class="p">,</span> <span class="n">assessments</span><span class="p">,</span> <span class="n">datasets</span><span class="p">)</span>
 
 <div class="viewcode-block" id="WilliamsPlot.make">
@@ -340,7 +340,7 @@
             <span class="n">show</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
             <span class="n">out_path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">sns</span><span class="o">.</span><span class="n">FacetGrid</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span> <span class="n">List</span><span class="p">[</span><span class="nb">float</span><span class="p">]]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;make Williams plot</span>
+<span class="w">        </span><span class="sd">"""make Williams plot</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            property_name (str):</span>
@@ -350,8 +350,8 @@
 <span class="sd">            show (bool):</span>
 <span class="sd">                whether to show the plot</span>
 <span class="sd">            out_path (str | None):</span>
-<span class="sd">                path to save the plot to, e.g. &quot;results/plot.png&quot;, if `None`, the plot</span>
-<span class="sd">                will be saved to each model&#39;s output directory.</span>
+<span class="sd">                path to save the plot to, e.g. "results/plot.png", if `None`, the plot</span>
+<span class="sd">                will be saved to each model's output directory.</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            g (sns.FacetGrid):</span>
@@ -360,12 +360,12 @@
 <span class="sd">                the leverages and standardized residuals for each compound</span>
 <span class="sd">            dict[str, float]:</span>
 <span class="sd">                the h* values for the datasets</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
         <span class="k">def</span><span class="w"> </span><span class="nf">calculateLeverages</span><span class="p">(</span>
                 <span class="n">features_train</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span> <span class="n">features_test</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span>
         <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
-<span class="w">            </span><span class="sd">&quot;&quot;&quot;Calculate the leverages for each compound in the dataset.</span>
+<span class="w">            </span><span class="sd">"""Calculate the leverages for each compound in the dataset.</span>
 
 <span class="sd">            Args:</span>
 <span class="sd">                features_train (pd.DataFrame):</span>
@@ -378,14 +378,14 @@
 <span class="sd">                    the leverages for each compound in the dataset</span>
 <span class="sd">                float:</span>
 <span class="sd">                    the h* value for the dataset</span>
-<span class="sd">            &quot;&quot;&quot;</span>
+<span class="sd">            """</span>
             <span class="n">X_train</span> <span class="o">=</span> <span class="n">features_train</span><span class="o">.</span><span class="n">values</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span>
             <span class="n">X_test</span> <span class="o">=</span> <span class="n">features_test</span><span class="o">.</span><span class="n">values</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span>
 
             <span class="c1"># assert the number of samples is greater than the number of features</span>
             <span class="k">assert</span> <span class="n">X_train</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">X_train</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="p">(</span>
-                <span class="sa">f</span><span class="s2">&quot;The number of samples (</span><span class="si">{</span><span class="n">X_train</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2">) should be greater than the &quot;</span>
-                <span class="sa">f</span><span class="s2">&quot;number of features (</span><span class="si">{</span><span class="n">X_train</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2">) for calculating the leverages.&quot;</span>
+                <span class="sa">f</span><span class="s2">"The number of samples (</span><span class="si">{</span><span class="n">X_train</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2">) should be greater than the "</span>
+                <span class="sa">f</span><span class="s2">"number of features (</span><span class="si">{</span><span class="n">X_train</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2">) for calculating the leverages."</span>
             <span class="p">)</span>
 
             <span class="c1"># get the diagonal elements of the hat matrix</span>
@@ -408,9 +408,9 @@
 
             <span class="k">if</span> <span class="n">h_star</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
                 <span class="nb">print</span><span class="p">(</span>
-                    <span class="sa">f</span><span class="s2">&quot;Warning: h* = </span><span class="si">{</span><span class="n">h_star</span><span class="si">}</span><span class="s2"> is greater than 1, this may indicate that the &quot;</span>
-                    <span class="s2">&quot;number of samples is too small for the number of features. &quot;</span>
-                    <span class="s2">&quot;Leverage values are between 0 and 1, so h* should be less than 1.&quot;</span>
+                    <span class="sa">f</span><span class="s2">"Warning: h* = </span><span class="si">{</span><span class="n">h_star</span><span class="si">}</span><span class="s2"> is greater than 1, this may indicate that the "</span>
+                    <span class="s2">"number of samples is too small for the number of features. "</span>
+                    <span class="s2">"Leverage values are between 0 and 1, so h* should be less than 1."</span>
                 <span class="p">)</span>
 
             <span class="k">return</span> <span class="n">leverages</span><span class="p">,</span> <span class="n">h_star</span>
@@ -419,7 +419,7 @@
         <span class="n">df</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">prepareRegressionResults</span><span class="p">()</span>
 
         <span class="c1"># Select property to plot</span>
-        <span class="n">df</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">df</span><span class="p">[</span><span class="s2">&quot;Property&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="n">property_name</span><span class="p">]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+        <span class="n">df</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">df</span><span class="p">[</span><span class="s2">"Property"</span><span class="p">]</span> <span class="o">==</span> <span class="n">property_name</span><span class="p">]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
 
         <span class="c1"># calculate the leverages and h* for each model, assessment and fold</span>
         <span class="n">model_leverages</span> <span class="o">=</span> <span class="p">{}</span>
@@ -427,13 +427,13 @@
         <span class="n">model_p</span> <span class="o">=</span> <span class="p">{}</span>  <span class="c1"># number of descriptors</span>
         <span class="k">for</span> <span class="n">model</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">models</span><span class="p">:</span>
             <span class="n">dataset</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">datasets</span><span class="p">[</span><span class="n">model</span><span class="o">.</span><span class="n">name</span><span class="p">]</span>
-            <span class="k">for</span> <span class="n">assessment</span> <span class="ow">in</span> <span class="n">df</span><span class="p">[</span><span class="s2">&quot;Assessment&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">unique</span><span class="p">():</span>
+            <span class="k">for</span> <span class="n">assessment</span> <span class="ow">in</span> <span class="n">df</span><span class="p">[</span><span class="s2">"Assessment"</span><span class="p">]</span><span class="o">.</span><span class="n">unique</span><span class="p">():</span>
                 <span class="n">df_assessment</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span>
-                    <span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">&quot;Model&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="n">model</span><span class="o">.</span><span class="n">name</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">&quot;Assessment&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="n">assessment</span><span class="p">)]</span>
-                <span class="k">for</span> <span class="n">fold</span> <span class="ow">in</span> <span class="n">df_assessment</span><span class="p">[</span><span class="s2">&quot;Fold&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">unique</span><span class="p">():</span>
-                    <span class="n">df_</span> <span class="o">=</span> <span class="n">df_assessment</span><span class="p">[(</span><span class="n">df_assessment</span><span class="p">[</span><span class="s2">&quot;Fold&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="n">fold</span><span class="p">)]</span>
-                    <span class="n">train_ind</span> <span class="o">=</span> <span class="n">df_</span><span class="p">[</span><span class="n">df_</span><span class="p">[</span><span class="s2">&quot;Set&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="s2">&quot;Train&quot;</span><span class="p">][</span><span class="n">df_</span><span class="o">.</span><span class="n">columns</span><span class="p">[</span><span class="mi">0</span><span class="p">]]</span><span class="o">.</span><span class="n">to_list</span><span class="p">()</span>
-                    <span class="n">test_ind</span> <span class="o">=</span> <span class="n">df_</span><span class="p">[</span><span class="n">df_</span><span class="p">[</span><span class="s2">&quot;Set&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="s2">&quot;Test&quot;</span><span class="p">][</span><span class="n">df_</span><span class="o">.</span><span class="n">columns</span><span class="p">[</span><span class="mi">0</span><span class="p">]]</span><span class="o">.</span><span class="n">to_list</span><span class="p">()</span>
+                    <span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">"Model"</span><span class="p">]</span> <span class="o">==</span> <span class="n">model</span><span class="o">.</span><span class="n">name</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">"Assessment"</span><span class="p">]</span> <span class="o">==</span> <span class="n">assessment</span><span class="p">)]</span>
+                <span class="k">for</span> <span class="n">fold</span> <span class="ow">in</span> <span class="n">df_assessment</span><span class="p">[</span><span class="s2">"Fold"</span><span class="p">]</span><span class="o">.</span><span class="n">unique</span><span class="p">():</span>
+                    <span class="n">df_</span> <span class="o">=</span> <span class="n">df_assessment</span><span class="p">[(</span><span class="n">df_assessment</span><span class="p">[</span><span class="s2">"Fold"</span><span class="p">]</span> <span class="o">==</span> <span class="n">fold</span><span class="p">)]</span>
+                    <span class="n">train_ind</span> <span class="o">=</span> <span class="n">df_</span><span class="p">[</span><span class="n">df_</span><span class="p">[</span><span class="s2">"Set"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"Train"</span><span class="p">][</span><span class="n">df_</span><span class="o">.</span><span class="n">columns</span><span class="p">[</span><span class="mi">0</span><span class="p">]]</span><span class="o">.</span><span class="n">to_list</span><span class="p">()</span>
+                    <span class="n">test_ind</span> <span class="o">=</span> <span class="n">df_</span><span class="p">[</span><span class="n">df_</span><span class="p">[</span><span class="s2">"Set"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"Test"</span><span class="p">][</span><span class="n">df_</span><span class="o">.</span><span class="n">columns</span><span class="p">[</span><span class="mi">0</span><span class="p">]]</span><span class="o">.</span><span class="n">to_list</span><span class="p">()</span>
                     <span class="c1"># FIXME: Pipeline is refit for each fold, this is not ideal</span>
                     <span class="c1"># this information should be ideally be retrieved from the</span>
                     <span class="c1"># assessment, pipeline or similar</span>
@@ -446,78 +446,78 @@
                     <span class="n">leverages</span><span class="p">,</span> <span class="n">h_star</span> <span class="o">=</span> <span class="n">calculateLeverages</span><span class="p">(</span><span class="n">X_train</span><span class="p">,</span> <span class="n">X_test</span><span class="p">)</span>
 
                     <span class="n">model_name</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">name</span>
-                    <span class="n">model_leverages</span><span class="p">[</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">model_name</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">assessment</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">fold</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">leverages</span>
-                    <span class="n">model_h_star</span><span class="p">[</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">model_name</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">assessment</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">fold</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">h_star</span>
-                    <span class="n">model_p</span><span class="p">[</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">model_name</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">assessment</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">fold</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">X_train</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+                    <span class="n">model_leverages</span><span class="p">[</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">model_name</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">assessment</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">fold</span><span class="si">}</span><span class="s2">"</span><span class="p">]</span> <span class="o">=</span> <span class="n">leverages</span>
+                    <span class="n">model_h_star</span><span class="p">[</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">model_name</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">assessment</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">fold</span><span class="si">}</span><span class="s2">"</span><span class="p">]</span> <span class="o">=</span> <span class="n">h_star</span>
+                    <span class="n">model_p</span><span class="p">[</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">model_name</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">assessment</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">fold</span><span class="si">}</span><span class="s2">"</span><span class="p">]</span> <span class="o">=</span> <span class="n">X_train</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
 
         <span class="c1"># Add the leverages to the dataframe</span>
-        <span class="n">df</span><span class="p">[</span><span class="s2">&quot;leverage&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span>
-            <span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">model_leverages</span><span class="p">[</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">x</span><span class="p">[</span><span class="s1">&#39;Model&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">x</span><span class="p">[</span><span class="s1">&#39;Assessment&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">x</span><span class="p">[</span><span class="s1">&#39;Fold&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">][</span>
+        <span class="n">df</span><span class="p">[</span><span class="s2">"leverage"</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span>
+            <span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">model_leverages</span><span class="p">[</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">x</span><span class="p">[</span><span class="s1">'Model'</span><span class="p">]</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">x</span><span class="p">[</span><span class="s1">'Assessment'</span><span class="p">]</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">x</span><span class="p">[</span><span class="s1">'Fold'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">][</span>
                 <span class="n">x</span><span class="p">[</span><span class="n">df</span><span class="o">.</span><span class="n">columns</span><span class="p">[</span><span class="mi">0</span><span class="p">]]],</span>
             <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
         <span class="p">)</span>
-        <span class="n">df</span><span class="p">[</span><span class="s2">&quot;n_features&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span>
-            <span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">model_p</span><span class="p">[</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">x</span><span class="p">[</span><span class="s1">&#39;Model&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">x</span><span class="p">[</span><span class="s1">&#39;Assessment&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">x</span><span class="p">[</span><span class="s1">&#39;Fold&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span>
+        <span class="n">df</span><span class="p">[</span><span class="s2">"n_features"</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span>
+            <span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">model_p</span><span class="p">[</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">x</span><span class="p">[</span><span class="s1">'Model'</span><span class="p">]</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">x</span><span class="p">[</span><span class="s1">'Assessment'</span><span class="p">]</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">x</span><span class="p">[</span><span class="s1">'Fold'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span>
         <span class="p">)</span>
 
         <span class="c1"># calculate the residuals</span>
-        <span class="n">df</span><span class="p">[</span><span class="s2">&quot;residual&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s2">&quot;Label&quot;</span><span class="p">]</span> <span class="o">-</span> <span class="n">df</span><span class="p">[</span><span class="s2">&quot;Prediction&quot;</span><span class="p">]</span>
+        <span class="n">df</span><span class="p">[</span><span class="s2">"residual"</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s2">"Label"</span><span class="p">]</span> <span class="o">-</span> <span class="n">df</span><span class="p">[</span><span class="s2">"Prediction"</span><span class="p">]</span>
 
         <span class="c1"># calculate the residuals standard deviation</span>
-        <span class="n">df</span><span class="p">[</span><span class="s2">&quot;n_samples&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span>
-            <span class="p">[</span><span class="s2">&quot;Model&quot;</span><span class="p">,</span> <span class="s2">&quot;Assessment&quot;</span><span class="p">,</span> <span class="s2">&quot;Property&quot;</span><span class="p">,</span> <span class="s2">&quot;Fold&quot;</span><span class="p">,</span> <span class="s2">&quot;Set&quot;</span><span class="p">]</span>
-        <span class="p">)[</span><span class="s2">&quot;residual&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">transform</span><span class="p">(</span><span class="s2">&quot;count&quot;</span><span class="p">)</span>
+        <span class="n">df</span><span class="p">[</span><span class="s2">"n_samples"</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span>
+            <span class="p">[</span><span class="s2">"Model"</span><span class="p">,</span> <span class="s2">"Assessment"</span><span class="p">,</span> <span class="s2">"Property"</span><span class="p">,</span> <span class="s2">"Fold"</span><span class="p">,</span> <span class="s2">"Set"</span><span class="p">]</span>
+        <span class="p">)[</span><span class="s2">"residual"</span><span class="p">]</span><span class="o">.</span><span class="n">transform</span><span class="p">(</span><span class="s2">"count"</span><span class="p">)</span>
 
         <span class="c1"># calculate degrees of freedom</span>
-        <span class="n">df</span><span class="p">[</span><span class="s2">&quot;df&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s2">&quot;n_samples&quot;</span><span class="p">]</span> <span class="o">-</span> <span class="n">df</span><span class="p">[</span><span class="s2">&quot;n_features&quot;</span><span class="p">]</span> <span class="o">-</span> <span class="mi">1</span>
+        <span class="n">df</span><span class="p">[</span><span class="s2">"df"</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s2">"n_samples"</span><span class="p">]</span> <span class="o">-</span> <span class="n">df</span><span class="p">[</span><span class="s2">"n_features"</span><span class="p">]</span> <span class="o">-</span> <span class="mi">1</span>
 
         <span class="n">RSE</span> <span class="o">=</span> <span class="p">{}</span>
         <span class="c1"># check if the degrees of freedom is greater than 0 for each model, assessment, property, and set</span>
         <span class="k">for</span> <span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="nb">property</span><span class="p">,</span> <span class="n">assessment</span><span class="p">,</span> <span class="n">fold</span><span class="p">,</span> <span class="nb">set</span><span class="p">),</span> <span class="n">df_</span> <span class="ow">in</span> <span class="n">df</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span>
-                <span class="p">[</span><span class="s2">&quot;Model&quot;</span><span class="p">,</span> <span class="s2">&quot;Property&quot;</span><span class="p">,</span> <span class="s2">&quot;Assessment&quot;</span><span class="p">,</span> <span class="s2">&quot;Fold&quot;</span><span class="p">,</span> <span class="s2">&quot;Set&quot;</span><span class="p">]):</span>
-            <span class="k">if</span> <span class="n">df_</span><span class="p">[</span><span class="s2">&quot;df&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="p">[</span><span class="s2">"Model"</span><span class="p">,</span> <span class="s2">"Property"</span><span class="p">,</span> <span class="s2">"Assessment"</span><span class="p">,</span> <span class="s2">"Fold"</span><span class="p">,</span> <span class="s2">"Set"</span><span class="p">]):</span>
+            <span class="k">if</span> <span class="n">df_</span><span class="p">[</span><span class="s2">"df"</span><span class="p">]</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
                 <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-                    <span class="s2">&quot;Degrees of freedom is less than or equal to 0 for some models, &quot;</span>
-                    <span class="s2">&quot;properties trainingset. Check the number of samples and features, the &quot;</span>
-                    <span class="s2">&quot;number of samples should be greater than the number of features.&quot;</span>
+                    <span class="s2">"Degrees of freedom is less than or equal to 0 for some models, "</span>
+                    <span class="s2">"properties trainingset. Check the number of samples and features, the "</span>
+                    <span class="s2">"number of samples should be greater than the number of features."</span>
                 <span class="p">)</span>
             <span class="n">RSE</span><span class="p">[(</span><span class="n">model</span><span class="p">,</span> <span class="nb">property</span><span class="p">,</span> <span class="n">assessment</span><span class="p">,</span> <span class="n">fold</span><span class="p">,</span> <span class="nb">set</span><span class="p">)]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span>
-                <span class="p">(</span><span class="mi">1</span> <span class="o">/</span> <span class="n">df_</span><span class="p">[</span><span class="s2">&quot;df&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">df_</span><span class="p">[</span><span class="s2">&quot;residual&quot;</span><span class="p">]</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span>
+                <span class="p">(</span><span class="mi">1</span> <span class="o">/</span> <span class="n">df_</span><span class="p">[</span><span class="s2">"df"</span><span class="p">]</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">df_</span><span class="p">[</span><span class="s2">"residual"</span><span class="p">]</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span>
             <span class="p">)</span>
 
         <span class="c1"># add the residual standard error to the df</span>
-        <span class="n">df</span><span class="p">[</span><span class="s2">&quot;RSE&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">RSE</span><span class="p">[</span>
-            <span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="s2">&quot;Model&quot;</span><span class="p">],</span> <span class="n">x</span><span class="p">[</span><span class="s2">&quot;Property&quot;</span><span class="p">],</span> <span class="n">x</span><span class="p">[</span><span class="s2">&quot;Assessment&quot;</span><span class="p">],</span> <span class="n">x</span><span class="p">[</span><span class="s2">&quot;Fold&quot;</span><span class="p">],</span> <span class="n">x</span><span class="p">[</span><span class="s2">&quot;Set&quot;</span><span class="p">])],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+        <span class="n">df</span><span class="p">[</span><span class="s2">"RSE"</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">RSE</span><span class="p">[</span>
+            <span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="s2">"Model"</span><span class="p">],</span> <span class="n">x</span><span class="p">[</span><span class="s2">"Property"</span><span class="p">],</span> <span class="n">x</span><span class="p">[</span><span class="s2">"Assessment"</span><span class="p">],</span> <span class="n">x</span><span class="p">[</span><span class="s2">"Fold"</span><span class="p">],</span> <span class="n">x</span><span class="p">[</span><span class="s2">"Set"</span><span class="p">])],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
 
         <span class="c1"># calculate the standardized residuals</span>
-        <span class="n">df</span><span class="p">[</span><span class="s2">&quot;std_resid&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s2">&quot;residual&quot;</span><span class="p">]</span> <span class="o">/</span> <span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">&quot;RSE&quot;</span><span class="p">]</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">df</span><span class="p">[</span><span class="s2">&quot;leverage&quot;</span><span class="p">]))</span>
+        <span class="n">df</span><span class="p">[</span><span class="s2">"std_resid"</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s2">"residual"</span><span class="p">]</span> <span class="o">/</span> <span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">"RSE"</span><span class="p">]</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">df</span><span class="p">[</span><span class="s2">"leverage"</span><span class="p">]))</span>
 
         <span class="c1"># plot the results</span>
         <span class="n">g</span> <span class="o">=</span> <span class="n">sns</span><span class="o">.</span><span class="n">FacetGrid</span><span class="p">(</span>
-            <span class="n">df</span><span class="p">[</span><span class="n">df</span><span class="p">[</span><span class="s2">&quot;Set&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="s2">&quot;Test&quot;</span><span class="p">],</span>
-            <span class="n">col</span><span class="o">=</span><span class="s2">&quot;Property&quot;</span><span class="p">,</span>
-            <span class="n">row</span><span class="o">=</span><span class="s2">&quot;Model&quot;</span><span class="p">,</span>
+            <span class="n">df</span><span class="p">[</span><span class="n">df</span><span class="p">[</span><span class="s2">"Set"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"Test"</span><span class="p">],</span>
+            <span class="n">col</span><span class="o">=</span><span class="s2">"Property"</span><span class="p">,</span>
+            <span class="n">row</span><span class="o">=</span><span class="s2">"Model"</span><span class="p">,</span>
             <span class="n">margin_titles</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
             <span class="n">height</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span>
             <span class="n">sharex</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
             <span class="n">sharey</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
-            <span class="n">hue</span><span class="o">=</span><span class="s2">&quot;Assessment&quot;</span><span class="p">,</span>
+            <span class="n">hue</span><span class="o">=</span><span class="s2">"Assessment"</span><span class="p">,</span>
         <span class="p">)</span>
-        <span class="n">g</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">sns</span><span class="o">.</span><span class="n">scatterplot</span><span class="p">,</span> <span class="s2">&quot;leverage&quot;</span><span class="p">,</span> <span class="s2">&quot;std_resid&quot;</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="mi">7</span><span class="p">,</span> <span class="n">edgecolor</span><span class="o">=</span><span class="s2">&quot;none&quot;</span><span class="p">)</span>
-        <span class="c1"># add the h* line to each plot based on the model&#39;s h*</span>
+        <span class="n">g</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">sns</span><span class="o">.</span><span class="n">scatterplot</span><span class="p">,</span> <span class="s2">"leverage"</span><span class="p">,</span> <span class="s2">"std_resid"</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="mi">7</span><span class="p">,</span> <span class="n">edgecolor</span><span class="o">=</span><span class="s2">"none"</span><span class="p">)</span>
+        <span class="c1"># add the h* line to each plot based on the model's h*</span>
         <span class="c1"># and add hlines at +/- 3</span>
         <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">ax</span> <span class="ow">in</span> <span class="n">g</span><span class="o">.</span><span class="n">axes_dict</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
-            <span class="k">for</span> <span class="n">assessment</span> <span class="ow">in</span> <span class="n">df</span><span class="p">[</span><span class="n">df</span><span class="p">[</span><span class="s2">&quot;Model&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="n">k</span><span class="p">[</span><span class="mi">0</span><span class="p">]][</span><span class="s2">&quot;Assessment&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">unique</span><span class="p">():</span>
+            <span class="k">for</span> <span class="n">assessment</span> <span class="ow">in</span> <span class="n">df</span><span class="p">[</span><span class="n">df</span><span class="p">[</span><span class="s2">"Model"</span><span class="p">]</span> <span class="o">==</span> <span class="n">k</span><span class="p">[</span><span class="mi">0</span><span class="p">]][</span><span class="s2">"Assessment"</span><span class="p">]</span><span class="o">.</span><span class="n">unique</span><span class="p">():</span>
                 <span class="k">for</span> <span class="n">fold</span> <span class="ow">in</span> \
-                        <span class="n">df</span><span class="p">[(</span><span class="n">df</span><span class="p">[</span><span class="s2">&quot;Model&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="n">k</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">&quot;Assessment&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="n">assessment</span><span class="p">)][</span>
-                            <span class="s2">&quot;Fold&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">unique</span><span class="p">():</span>
-                    <span class="n">ax</span><span class="o">.</span><span class="n">axvline</span><span class="p">(</span><span class="n">model_h_star</span><span class="p">[</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">k</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">assessment</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">fold</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">],</span> <span class="n">c</span><span class="o">=</span><span class="s2">&quot;.2&quot;</span><span class="p">,</span>
-                               <span class="n">ls</span><span class="o">=</span><span class="s2">&quot;--&quot;</span><span class="p">)</span>
-            <span class="n">ax</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">c</span><span class="o">=</span><span class="s2">&quot;.2&quot;</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s2">&quot;--&quot;</span><span class="p">)</span>
-            <span class="n">ax</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="o">-</span><span class="mi">2</span><span class="p">,</span> <span class="n">c</span><span class="o">=</span><span class="s2">&quot;.2&quot;</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s2">&quot;--&quot;</span><span class="p">)</span>
+                        <span class="n">df</span><span class="p">[(</span><span class="n">df</span><span class="p">[</span><span class="s2">"Model"</span><span class="p">]</span> <span class="o">==</span> <span class="n">k</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">"Assessment"</span><span class="p">]</span> <span class="o">==</span> <span class="n">assessment</span><span class="p">)][</span>
+                            <span class="s2">"Fold"</span><span class="p">]</span><span class="o">.</span><span class="n">unique</span><span class="p">():</span>
+                    <span class="n">ax</span><span class="o">.</span><span class="n">axvline</span><span class="p">(</span><span class="n">model_h_star</span><span class="p">[</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">k</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">assessment</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">fold</span><span class="si">}</span><span class="s2">"</span><span class="p">],</span> <span class="n">c</span><span class="o">=</span><span class="s2">".2"</span><span class="p">,</span>
+                               <span class="n">ls</span><span class="o">=</span><span class="s2">"--"</span><span class="p">)</span>
+            <span class="n">ax</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">c</span><span class="o">=</span><span class="s2">".2"</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s2">"--"</span><span class="p">)</span>
+            <span class="n">ax</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="o">-</span><span class="mi">2</span><span class="p">,</span> <span class="n">c</span><span class="o">=</span><span class="s2">".2"</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s2">"--"</span><span class="p">)</span>
 
         <span class="c1"># set y axis tile to standardized residuals</span>
-        <span class="n">g</span><span class="o">.</span><span class="n">set_ylabels</span><span class="p">(</span><span class="s2">&quot;Studentized Residuals&quot;</span><span class="p">)</span>
+        <span class="n">g</span><span class="o">.</span><span class="n">set_ylabels</span><span class="p">(</span><span class="s2">"Studentized Residuals"</span><span class="p">)</span>
         <span class="n">g</span><span class="o">.</span><span class="n">add_legend</span><span class="p">()</span>
 
         <span class="c1"># save the plot</span>
@@ -526,15 +526,15 @@
                 <span class="n">plt</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="n">out_path</span><span class="p">,</span> <span class="n">dpi</span><span class="o">=</span><span class="mi">300</span><span class="p">)</span>
             <span class="k">else</span><span class="p">:</span>
                 <span class="k">for</span> <span class="n">model</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">models</span><span class="p">:</span>
-                    <span class="n">plt</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">model</span><span class="o">.</span><span class="n">outPrefix</span><span class="si">}</span><span class="s2">_williamsplot.png&quot;</span><span class="p">,</span> <span class="n">dpi</span><span class="o">=</span><span class="mi">300</span><span class="p">)</span>
+                    <span class="n">plt</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">model</span><span class="o">.</span><span class="n">outPrefix</span><span class="si">}</span><span class="s2">_williamsplot.png"</span><span class="p">,</span> <span class="n">dpi</span><span class="o">=</span><span class="mi">300</span><span class="p">)</span>
         <span class="c1"># show the plot</span>
         <span class="k">if</span> <span class="n">show</span><span class="p">:</span>
             <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
         <span class="n">plt</span><span class="o">.</span><span class="n">clf</span><span class="p">()</span>
         <span class="k">return</span> <span class="p">(</span>
             <span class="n">g</span><span class="p">,</span>
-            <span class="n">df</span><span class="p">[[</span><span class="n">df</span><span class="o">.</span><span class="n">columns</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="s2">&quot;Model&quot;</span><span class="p">,</span> <span class="s2">&quot;Property&quot;</span><span class="p">,</span> <span class="s2">&quot;Assessment&quot;</span><span class="p">,</span> <span class="s2">&quot;Fold&quot;</span><span class="p">,</span> <span class="s2">&quot;Set&quot;</span><span class="p">,</span>
-                <span class="s2">&quot;leverage&quot;</span><span class="p">,</span> <span class="s2">&quot;std_resid&quot;</span><span class="p">]],</span>
+            <span class="n">df</span><span class="p">[[</span><span class="n">df</span><span class="o">.</span><span class="n">columns</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="s2">"Model"</span><span class="p">,</span> <span class="s2">"Property"</span><span class="p">,</span> <span class="s2">"Assessment"</span><span class="p">,</span> <span class="s2">"Fold"</span><span class="p">,</span> <span class="s2">"Set"</span><span class="p">,</span>
+                <span class="s2">"leverage"</span><span class="p">,</span> <span class="s2">"std_resid"</span><span class="p">]],</span>
             <span class="n">model_h_star</span><span class="p">,</span>
         <span class="p">)</span></div>
 </div>

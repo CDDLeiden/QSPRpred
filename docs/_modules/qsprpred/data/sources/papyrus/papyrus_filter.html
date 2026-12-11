@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>qsprpred.data.sources.papyrus.papyrus_filter &mdash; QSPRpred 4.0.0a3 documentation</title>
+  <title>qsprpred.data.sources.papyrus.papyrus_filter &mdash; QSPRpred 3.3.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=19f00094" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/sphinx-design.min.css?v=95c83b7e" />
@@ -16,7 +16,7 @@
   
         <script src="../../../../../_static/jquery.js?v=5d32c60e"></script>
         <script src="../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-        <script src="../../../../../_static/documentation_options.js?v=665135b5"></script>
+        <script src="../../../../../_static/documentation_options.js?v=3eb8911e"></script>
         <script src="../../../../../_static/doctools.js?v=9a2dae69"></script>
         <script src="../../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
         <script>
@@ -53,7 +53,7 @@
             QSPRpred
           </a>
               <div class="version">
-                v4.0.0a3
+                v3.3.0
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../../../../search.html" method="get">
@@ -97,7 +97,7 @@
            <div itemprop="articleBody">
              
   <h1>Source code for qsprpred.data.sources.papyrus.papyrus_filter</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;  Filter Papyrus data.  &quot;&quot;&quot;</span>
+<span></span><span class="sd">"""  Filter Papyrus data.  """</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">os.path</span>
 
@@ -113,6 +113,25 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">qsprpred.logs</span><span class="w"> </span><span class="kn">import</span> <span class="n">logger</span>
 
 
+<div class="viewcode-block" id="to_pandas">
+<a class="viewcode-back" href="../../../../../api/qsprpred.data.sources.papyrus.html#qsprpred.data.sources.papyrus.papyrus_filter.to_pandas">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">to_pandas</span><span class="p">(</span><span class="n">data</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Convert a data frame returned by `papyrus_scripts` to pandas.</span>
+
+<span class="sd">    Newer versions of `papyrus_scripts` return polars data frames.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        data (pd.DataFrame | polars.DataFrame): data frame to convert</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        pd.DataFrame: the data as a pandas data frame</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">data</span>
+    <span class="k">return</span> <span class="n">data</span><span class="o">.</span><span class="n">to_pandas</span><span class="p">()</span></div>
+
+
+
 <div class="viewcode-block" id="papyrus_filter">
 <a class="viewcode-back" href="../../../../../api/qsprpred.data.sources.papyrus.html#qsprpred.data.sources.papyrus.papyrus_filter.papyrus_filter">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">papyrus_filter</span><span class="p">(</span>
@@ -120,7 +139,7 @@
     <span class="n">acc_key</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
     <span class="n">quality</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
     <span class="n">out_dir</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
-    <span class="n">activity_types</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;all&quot;</span><span class="p">,</span>
+    <span class="n">activity_types</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"all"</span><span class="p">,</span>
     <span class="n">prefix</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">drop_duplicates</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
     <span class="n">chunk_size</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mf">1e5</span><span class="p">,</span>
@@ -129,7 +148,7 @@
     <span class="n">plusplus</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
     <span class="n">papyrus_dir</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
 <span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Filters the downloaded Papyrus dataset for quality and accession key (UniProt)</span>
+<span class="w">    </span><span class="sd">"""Filters the downloaded Papyrus dataset for quality and accession key (UniProt)</span>
 <span class="sd">    and outputs a .tsv file of all compounds fulfilling these requirements.</span>
 
 <span class="sd">    Args:</span>
@@ -149,46 +168,46 @@
 <span class="sd">    Returns:</span>
 <span class="sd">        dataset (pd.DataFrame): filtered dataset</span>
 <span class="sd">        outfile (str): path to the output file</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">prefix</span> <span class="o">=</span> <span class="n">prefix</span> <span class="ow">or</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="s1">&#39;_&#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">acc_key</span><span class="p">)</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">quality</span><span class="si">}</span><span class="s2">&quot;</span>
-    <span class="n">outfile</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">out_dir</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">prefix</span><span class="si">}</span><span class="s2">.tsv&quot;</span><span class="p">)</span>
+<span class="sd">    """</span>
+    <span class="n">prefix</span> <span class="o">=</span> <span class="n">prefix</span> <span class="ow">or</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="s1">'_'</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">acc_key</span><span class="p">)</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">quality</span><span class="si">}</span><span class="s2">"</span>
+    <span class="n">outfile</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">out_dir</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">prefix</span><span class="si">}</span><span class="s2">.tsv"</span><span class="p">)</span>
 
     <span class="n">papyrus_dir</span> <span class="o">=</span> <span class="n">out_dir</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">papyrus_dir</span> <span class="k">else</span> <span class="n">papyrus_dir</span>
 
     <span class="k">if</span> <span class="n">use_existing</span> <span class="ow">and</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">outfile</span><span class="p">):</span>
-        <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Using existing data from </span><span class="si">{</span><span class="n">outfile</span><span class="si">}</span><span class="s2">...&quot;</span><span class="p">)</span>
-        <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_table</span><span class="p">(</span><span class="n">outfile</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s2">&quot;</span><span class="se">\t</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">header</span><span class="o">=</span><span class="mi">0</span><span class="p">),</span> <span class="n">outfile</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Using existing data from </span><span class="si">{</span><span class="n">outfile</span><span class="si">}</span><span class="s2">..."</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_table</span><span class="p">(</span><span class="n">outfile</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s2">"</span><span class="se">\t</span><span class="s2">"</span><span class="p">,</span> <span class="n">header</span><span class="o">=</span><span class="mi">0</span><span class="p">),</span> <span class="n">outfile</span>
 
     <span class="c1"># read data</span>
-    <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Reading data from </span><span class="si">{</span><span class="n">papyrus_dir</span><span class="si">}</span><span class="s2">...&quot;</span><span class="p">)</span>
+    <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Reading data from </span><span class="si">{</span><span class="n">papyrus_dir</span><span class="si">}</span><span class="s2">..."</span><span class="p">)</span>
     <span class="n">sample_data</span> <span class="o">=</span> <span class="n">read_papyrus</span><span class="p">(</span>
         <span class="n">is3d</span><span class="o">=</span><span class="n">stereo</span><span class="p">,</span> <span class="n">version</span><span class="o">=</span><span class="n">version</span><span class="p">,</span> <span class="n">chunksize</span><span class="o">=</span><span class="n">chunk_size</span><span class="p">,</span> <span class="n">source_path</span><span class="o">=</span><span class="n">papyrus_dir</span><span class="p">,</span> <span class="n">plusplus</span><span class="o">=</span><span class="n">plusplus</span>
     <span class="p">)</span>
-    <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Read all data.&quot;</span><span class="p">)</span>
+    <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Read all data."</span><span class="p">)</span>
 
     <span class="c1"># data filters</span>
     <span class="n">filter1</span> <span class="o">=</span> <span class="n">keep_quality</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="n">sample_data</span><span class="p">,</span> <span class="n">min_quality</span><span class="o">=</span><span class="n">quality</span><span class="p">)</span>
     <span class="n">filter2</span> <span class="o">=</span> <span class="n">keep_accession</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="n">filter1</span><span class="p">,</span> <span class="n">accession</span><span class="o">=</span><span class="n">acc_key</span><span class="p">)</span>
     <span class="n">filter3</span> <span class="o">=</span> <span class="n">keep_type</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="n">filter2</span><span class="p">,</span> <span class="n">activity_types</span><span class="o">=</span><span class="n">activity_types</span><span class="p">)</span>
-    <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Initialized filters.&quot;</span><span class="p">)</span>
+    <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Initialized filters."</span><span class="p">)</span>
 
     <span class="c1"># filter data per chunk</span>
-    <span class="n">filtered_data</span> <span class="o">=</span> <span class="n">consume_chunks</span><span class="p">(</span><span class="n">generator</span><span class="o">=</span><span class="n">filter3</span><span class="p">)</span>
-    <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Number of compounds:</span><span class="si">{</span><span class="n">filtered_data</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="n">filtered_data</span> <span class="o">=</span> <span class="n">to_pandas</span><span class="p">(</span><span class="n">consume_chunks</span><span class="p">(</span><span class="n">generator</span><span class="o">=</span><span class="n">filter3</span><span class="p">))</span>
+    <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Number of compounds:</span><span class="si">{</span><span class="n">filtered_data</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
     <span class="c1"># filter out duplicate InChiKeys</span>
     <span class="k">if</span> <span class="n">drop_duplicates</span><span class="p">:</span>
-        <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Filtering out duplicate molecules&quot;</span><span class="p">)</span>
-        <span class="n">amnt_mols_i</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">filtered_data</span><span class="p">[</span><span class="s2">&quot;InChIKey&quot;</span><span class="p">])</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Filtering out duplicate molecules"</span><span class="p">)</span>
+        <span class="n">amnt_mols_i</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">filtered_data</span><span class="p">[</span><span class="s2">"InChIKey"</span><span class="p">])</span>
         <span class="n">filtered_data</span><span class="o">.</span><span class="n">drop_duplicates</span><span class="p">(</span>
-            <span class="n">subset</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;InChIKey&quot;</span><span class="p">],</span> <span class="n">inplace</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">ignore_index</span><span class="o">=</span><span class="kc">True</span>
+            <span class="n">subset</span><span class="o">=</span><span class="p">[</span><span class="s2">"InChIKey"</span><span class="p">],</span> <span class="n">inplace</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">ignore_index</span><span class="o">=</span><span class="kc">True</span>
         <span class="p">)</span>
-        <span class="n">amnt_mols_f</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">filtered_data</span><span class="p">[</span><span class="s2">&quot;InChIKey&quot;</span><span class="p">])</span>
-        <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Filtered out </span><span class="si">{</span><span class="n">amnt_mols_i</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">amnt_mols_f</span><span class="si">}</span><span class="s2"> duplicate molecules&quot;</span><span class="p">)</span>
+        <span class="n">amnt_mols_f</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">filtered_data</span><span class="p">[</span><span class="s2">"InChIKey"</span><span class="p">])</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Filtered out </span><span class="si">{</span><span class="n">amnt_mols_i</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">amnt_mols_f</span><span class="si">}</span><span class="s2"> duplicate molecules"</span><span class="p">)</span>
 
     <span class="c1"># write filtered data to .tsv file</span>
-    <span class="n">filtered_data</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">outfile</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s2">&quot;</span><span class="se">\t</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-    <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Wrote data to file &#39;</span><span class="si">{</span><span class="n">outfile</span><span class="si">}</span><span class="s2">&#39;.&quot;</span><span class="p">)</span>
+    <span class="n">filtered_data</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">outfile</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s2">"</span><span class="se">\t</span><span class="s2">"</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Wrote data to file '</span><span class="si">{</span><span class="n">outfile</span><span class="si">}</span><span class="s2">'."</span><span class="p">)</span>
 
     <span class="k">return</span> <span class="n">filtered_data</span><span class="p">,</span> <span class="n">outfile</span></div>
 

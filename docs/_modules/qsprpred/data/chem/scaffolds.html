@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>qsprpred.data.chem.scaffolds &mdash; QSPRpred 4.0.0a3 documentation</title>
+  <title>qsprpred.data.chem.scaffolds &mdash; QSPRpred 3.3.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=19f00094" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=95c83b7e" />
@@ -16,7 +16,7 @@
   
         <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
         <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-        <script src="../../../../_static/documentation_options.js?v=665135b5"></script>
+        <script src="../../../../_static/documentation_options.js?v=3eb8911e"></script>
         <script src="../../../../_static/doctools.js?v=9a2dae69"></script>
         <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
         <script>
@@ -53,7 +53,7 @@
             QSPRpred
           </a>
               <div class="version">
-                v4.0.0a3
+                v3.3.0
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
@@ -111,7 +111,7 @@
 <div class="viewcode-block" id="Scaffold">
 <a class="viewcode-back" href="../../../../api/qsprpred.data.chem.html#qsprpred.data.chem.scaffolds.Scaffold">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Scaffold</span><span class="p">(</span><span class="n">MolProcessorWithID</span><span class="p">,</span> <span class="n">ABC</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Abstract base class for calculating molecular scaffolds of different kinds.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Abstract base class for calculating molecular scaffolds of different kinds."""</span>
     <span class="nd">@abstractmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
@@ -120,7 +120,7 @@
         <span class="o">*</span><span class="n">args</span><span class="p">,</span>
         <span class="o">**</span><span class="n">kwargs</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the scaffold for a molecule.</span>
+<span class="w">        </span><span class="sd">"""Calculate the scaffold for a molecule.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            mol (str | Mol | StoredMol):</span>
@@ -136,7 +136,7 @@
 
 <span class="sd">        Returns:</span>
 <span class="sd">            (pd.Series): smiles of the scaffold</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
     <span class="nd">@abstractmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
@@ -144,11 +144,11 @@
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">supportsParallel</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Check if the processor supports parallel processing.</span>
+<span class="w">        </span><span class="sd">"""Check if the processor supports parallel processing.</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            bool: True if the processor supports parallel processing, False otherwise.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="kc">True</span></div>
 
 
@@ -156,12 +156,12 @@
 <div class="viewcode-block" id="BemisMurckoRDKit">
 <a class="viewcode-back" href="../../../../api/qsprpred.data.chem.html#qsprpred.data.chem.scaffolds.BemisMurckoRDKit">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">BemisMurckoRDKit</span><span class="p">(</span><span class="n">Scaffold</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Class for calculating Murcko scaffolds of a given molecule</span>
+<span class="w">    </span><span class="sd">"""Class for calculating Murcko scaffolds of a given molecule</span>
 <span class="sd">    using the default implementation in RDKit. If you want an implementation</span>
 <span class="sd">    closer to the original paper, see the `BemisMurcko` class.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">mols</span><span class="p">,</span> <span class="n">props</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the scaffold for a molecule.</span>
+<span class="w">        </span><span class="sd">"""Calculate the scaffold for a molecule.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            mols (list[str or Mol or StoredMol]): Molecules to calculate the scaffold for.</span>
@@ -172,7 +172,7 @@
 
 <span class="sd">        Returns:</span>
 <span class="sd">            (pd.Series): smiles of the scaffold</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">res</span> <span class="o">=</span> <span class="p">[]</span>
         <span class="n">ids</span> <span class="o">=</span> <span class="p">[]</span>
         <span class="k">for</span> <span class="n">mol</span><span class="p">,</span> <span class="n">_id</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">iterMolsAndIDs</span><span class="p">(</span><span class="n">mols</span><span class="p">,</span> <span class="n">props</span><span class="p">):</span>
@@ -182,15 +182,15 @@
         <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="n">pd</span><span class="o">.</span><span class="n">Index</span><span class="p">(</span><span class="n">ids</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">idProp</span><span class="p">))</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="k">return</span> <span class="s2">&quot;BemisMurckoRDKit&quot;</span></div>
+        <span class="k">return</span> <span class="s2">"BemisMurckoRDKit"</span></div>
 
 
 
 <div class="viewcode-block" id="BemisMurcko">
 <a class="viewcode-back" href="../../../../api/qsprpred.data.chem.html#qsprpred.data.chem.scaffolds.BemisMurcko">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">BemisMurcko</span><span class="p">(</span><span class="n">Scaffold</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Extension of rdkit&#39;s BM-like scaffold to make it more true to the paper.</span>
-<span class="sd">    In BM&#39;s paper, exo bonds on linkers or on rings get cutoff but two</span>
+<span class="w">    </span><span class="sd">"""Extension of rdkit's BM-like scaffold to make it more true to the paper.</span>
+<span class="sd">    In BM's paper, exo bonds on linkers or on rings get cutoff but two</span>
 <span class="sd">    electrons remain.</span>
 
 <span class="sd">    In the rdkit implementation, both atoms in the exo bond get included.</span>
@@ -200,15 +200,15 @@
 <span class="sd">    When flattening the BM scaffold using MakeScaffoldGeneric() this leads to</span>
 <span class="sd">    distinct scaffolds, as C1CCC1=O is flattened to C1CCC1C and not C1CCC1.</span>
 
-<span class="sd">    In this approach, the two electrons are represented as SMILES &quot;=*&quot;. This</span>
+<span class="sd">    In this approach, the two electrons are represented as SMILES "=*". This</span>
 <span class="sd">    is to make sure the automatic oxidation state assignment of sulfur does</span>
 <span class="sd">    not flatten C1CS1(=*)(=*) into C1CS1 when explicit hydrogen count is</span>
 <span class="sd">    provided.</span>
 
 <span class="sd">    Ref.:</span>
 
-<span class="sd">    Bemis, G. W., &amp; Murcko, M. A. (1996). &quot;The properties of known drugs. 1.</span>
-<span class="sd">    Molecular frameworks.&quot; Journal of medicinal chemistry, 39(15), 2887-2893.</span>
+<span class="sd">    Bemis, G. W., &amp; Murcko, M. A. (1996). "The properties of known drugs. 1.</span>
+<span class="sd">    Molecular frameworks." Journal of medicinal chemistry, 39(15), 2887-2893.</span>
 
 <span class="sd">    Related RDKit issue: https://github.com/rdkit/rdkit/discussions/6844</span>
 
@@ -220,14 +220,14 @@
 <span class="sd">        useCSK (bool): Make scaffold generic (convert all bonds to single</span>
 <span class="sd">            and all atoms to carbon). If realBemismurcko is on, also</span>
 <span class="sd">            remove all flattened exo bonds.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">real_bemismurcko</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
         <span class="n">use_csk</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
         <span class="n">id_prop</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Initialize the scaffold generator.</span>
+<span class="w">        </span><span class="sd">"""Initialize the scaffold generator.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            real_bemismurcko (bool): Use guidelines from Bemis murcko paper.</span>
@@ -235,7 +235,7 @@
 <span class="sd">            use_csk (bool): Make scaffold generic (convert all bonds to single</span>
 <span class="sd">                and all atoms to carbon).</span>
 <span class="sd">            id_prop (str): Name of the property to use as the index.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">id_prop</span><span class="o">=</span><span class="n">id_prop</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">realBemisMurcko</span> <span class="o">=</span> <span class="n">real_bemismurcko</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">useCSK</span> <span class="o">=</span> <span class="n">use_csk</span>
@@ -244,14 +244,14 @@
 <a class="viewcode-back" href="../../../../api/qsprpred.data.chem.html#qsprpred.data.chem.scaffolds.BemisMurcko.findTerminalAtoms">[docs]</a>
     <span class="nd">@staticmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">findTerminalAtoms</span><span class="p">(</span><span class="n">mol</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Chem</span><span class="o">.</span><span class="n">Atom</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Find terminal atoms in a molecule.</span>
+<span class="w">        </span><span class="sd">"""Find terminal atoms in a molecule.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            mol (Mol): RDKit molecule.</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            list[Atom]: List of terminal atoms.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">res</span> <span class="o">=</span> <span class="p">[]</span>
         <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">mol</span><span class="o">.</span><span class="n">GetAtoms</span><span class="p">():</span>
             <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">GetBonds</span><span class="p">())</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
@@ -260,7 +260,7 @@
 
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">mols</span><span class="p">,</span> <span class="n">props</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the scaffold for a molecule.</span>
+<span class="w">        </span><span class="sd">"""Calculate the scaffold for a molecule.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            mols (list[str or Mol or StoredMol]): Molecules to calculate the scaffold for.</span>
@@ -271,7 +271,7 @@
 
 <span class="sd">        Returns:</span>
 <span class="sd">            (pd.Series): smiles of the scaffold</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">res</span> <span class="o">=</span> <span class="p">[]</span>
         <span class="n">ids</span> <span class="o">=</span> <span class="p">[]</span>
         <span class="k">for</span> <span class="n">mol</span><span class="p">,</span> <span class="n">_id</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">iterMolsAndIDs</span><span class="p">(</span><span class="n">mols</span><span class="p">,</span> <span class="n">props</span><span class="p">):</span>
@@ -282,8 +282,8 @@
             <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">realBemisMurcko</span><span class="p">:</span>
                 <span class="n">scaff</span> <span class="o">=</span> <span class="n">ReplaceSubstructs</span><span class="p">(</span>
                     <span class="n">scaff</span><span class="p">,</span>
-                    <span class="n">Chem</span><span class="o">.</span><span class="n">MolFromSmarts</span><span class="p">(</span><span class="s2">&quot;[$([D1]=[*])]&quot;</span><span class="p">),</span>
-                    <span class="n">Chem</span><span class="o">.</span><span class="n">MolFromSmarts</span><span class="p">(</span><span class="s2">&quot;[*]&quot;</span><span class="p">),</span>
+                    <span class="n">Chem</span><span class="o">.</span><span class="n">MolFromSmarts</span><span class="p">(</span><span class="s2">"[$([D1]=[*])]"</span><span class="p">),</span>
+                    <span class="n">Chem</span><span class="o">.</span><span class="n">MolFromSmarts</span><span class="p">(</span><span class="s2">"[*]"</span><span class="p">),</span>
                     <span class="n">replaceAll</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
                 <span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
 
@@ -296,7 +296,7 @@
         <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="n">pd</span><span class="o">.</span><span class="n">Index</span><span class="p">(</span><span class="n">ids</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">idProp</span><span class="p">))</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="k">return</span> <span class="s2">&quot;Bemis-Murcko&quot;</span></div>
+        <span class="k">return</span> <span class="s2">"Bemis-Murcko"</span></div>
 
 </pre></div>
 

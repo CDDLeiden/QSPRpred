@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>qsprpred.data.storage.interfaces.property_storage &mdash; QSPRpred 4.0.0a3 documentation</title>
+  <title>qsprpred.data.storage.interfaces.property_storage &mdash; QSPRpred 3.3.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=19f00094" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/sphinx-design.min.css?v=95c83b7e" />
@@ -16,7 +16,7 @@
   
         <script src="../../../../../_static/jquery.js?v=5d32c60e"></script>
         <script src="../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-        <script src="../../../../../_static/documentation_options.js?v=665135b5"></script>
+        <script src="../../../../../_static/documentation_options.js?v=3eb8911e"></script>
         <script src="../../../../../_static/doctools.js?v=9a2dae69"></script>
         <script src="../../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
         <script>
@@ -53,7 +53,7 @@
             QSPRpred
           </a>
               <div class="version">
-                v4.0.0a3
+                v3.3.0
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../../../../search.html" method="get">
@@ -110,79 +110,79 @@
 <div class="viewcode-block" id="PropertyStorage">
 <a class="viewcode-back" href="../../../../../api/qsprpred.data.storage.interfaces.html#qsprpred.data.storage.interfaces.chem_store.PropertyStorage">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">PropertyStorage</span><span class="p">(</span><span class="n">DataStorage</span><span class="p">,</span> <span class="n">ChunkIterable</span><span class="p">,</span> <span class="n">PropSearchable</span><span class="p">,</span> <span class="n">ABC</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;A simple `DataStorage` that maps property names to arbitrary data.</span>
+<span class="w">    </span><span class="sd">"""A simple `DataStorage` that maps property names to arbitrary data.</span>
 <span class="sd">    It is assumed that `PropertyStorage` stores entries with one or more properties</span>
 <span class="sd">    attached to each entry. It is up to the downstream implementation to decide how</span>
 <span class="sd">    the data is stored and how it is accessed as long as the interface is respected.</span>
 <span class="sd">    See the methods of this class and the base classes for more details.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="nd">@property</span>
     <span class="nd">@abstractmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">name</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Get the name of the storage.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Get the name of the storage."""</span>
 
     <span class="nd">@property</span>
     <span class="nd">@abstractmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">idProp</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Get the name of the property that contains the molecule IDs.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Get the name of the property that contains the molecule IDs."""</span>
 
 <div class="viewcode-block" id="PropertyStorage.getProperty">
 <a class="viewcode-back" href="../../../../../api/qsprpred.data.storage.interfaces.html#qsprpred.data.storage.interfaces.chem_store.PropertyStorage.getProperty">[docs]</a>
     <span class="nd">@abstractmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">getProperty</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">ids</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Iterable</span><span class="p">[</span><span class="n">Any</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Get values of a given property.</span>
+<span class="w">        </span><span class="sd">"""Get values of a given property.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            name (str): The name of the property.</span>
 <span class="sd">            ids (list, optional): The IDs of the entries to get the property for.</span>
-<span class="sd">        &quot;&quot;&quot;</span></div>
+<span class="sd">        """</span></div>
 
 
 <div class="viewcode-block" id="PropertyStorage.getProperties">
 <a class="viewcode-back" href="../../../../../api/qsprpred.data.storage.interfaces.html#qsprpred.data.storage.interfaces.chem_store.PropertyStorage.getProperties">[docs]</a>
     <span class="nd">@abstractmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">getProperties</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Get the property names contained in the storage.&quot;&quot;&quot;</span></div>
+<span class="w">        </span><span class="sd">"""Get the property names contained in the storage."""</span></div>
 
 
 <div class="viewcode-block" id="PropertyStorage.addProperty">
 <a class="viewcode-back" href="../../../../../api/qsprpred.data.storage.interfaces.html#qsprpred.data.storage.interfaces.chem_store.PropertyStorage.addProperty">[docs]</a>
     <span class="nd">@abstractmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">addProperty</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">data</span><span class="p">:</span> <span class="n">Sized</span><span class="p">,</span> <span class="n">ids</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Add a property to the dataset. The supplied data should be a sized list</span>
+<span class="w">        </span><span class="sd">"""Add a property to the dataset. The supplied data should be a sized list</span>
 <span class="sd">        of values of the same length as the number of entries in the storage.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            name (str): The name of the property.</span>
 <span class="sd">            data (list): The data of the property.</span>
 <span class="sd">            ids (list, optional): The IDs of the entries to add the property for.</span>
-<span class="sd">        &quot;&quot;&quot;</span></div>
+<span class="sd">        """</span></div>
 
 
 <div class="viewcode-block" id="PropertyStorage.hasProperty">
 <a class="viewcode-back" href="../../../../../api/qsprpred.data.storage.interfaces.html#qsprpred.data.storage.interfaces.chem_store.PropertyStorage.hasProperty">[docs]</a>
     <span class="nd">@abstractmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">hasProperty</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Check whether a property is present in the data frame.</span>
+<span class="w">        </span><span class="sd">"""Check whether a property is present in the data frame.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            name (str): Name of the property.</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            bool: Whether the property is present.</span>
-<span class="sd">        &quot;&quot;&quot;</span></div>
+<span class="sd">        """</span></div>
 
 
 <div class="viewcode-block" id="PropertyStorage.removeProperty">
 <a class="viewcode-back" href="../../../../../api/qsprpred.data.storage.interfaces.html#qsprpred.data.storage.interfaces.chem_store.PropertyStorage.removeProperty">[docs]</a>
     <span class="nd">@abstractmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">removeProperty</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Remove a property from the dataset.</span>
+<span class="w">        </span><span class="sd">"""Remove a property from the dataset.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            name (str): The name of the property.</span>
-<span class="sd">        &quot;&quot;&quot;</span></div>
+<span class="sd">        """</span></div>
 
 
 <div class="viewcode-block" id="PropertyStorage.getSubset">
@@ -192,8 +192,8 @@
             <span class="bp">self</span><span class="p">,</span>
             <span class="n">subset</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
             <span class="n">ids</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-    <span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">&quot;PropertyStorage&quot;</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Get a subset of the storage for the given properties.</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">"PropertyStorage"</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Get a subset of the storage for the given properties.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            subset (list): The list of property names to include in the subset.</span>
@@ -202,18 +202,18 @@
 
 <span class="sd">        Returns:</span>
 <span class="sd">            PropertyStorage: The subset of the storage.</span>
-<span class="sd">        &quot;&quot;&quot;</span></div>
+<span class="sd">        """</span></div>
 
 
 <div class="viewcode-block" id="PropertyStorage.getDF">
 <a class="viewcode-back" href="../../../../../api/qsprpred.data.storage.interfaces.html#qsprpred.data.storage.interfaces.chem_store.PropertyStorage.getDF">[docs]</a>
     <span class="nd">@abstractmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">getDF</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Get the stored properties as a pandas DataFrame.</span>
+<span class="w">        </span><span class="sd">"""Get the stored properties as a pandas DataFrame.</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            pd.DataFrame: The data as a pandas DataFrame.</span>
-<span class="sd">        &quot;&quot;&quot;</span></div>
+<span class="sd">        """</span></div>
 
 
 <div class="viewcode-block" id="PropertyStorage.iterChunks">
@@ -222,11 +222,11 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">iterChunks</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span>
                    <span class="n">size</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
                    <span class="n">on_props</span><span class="p">:</span> <span class="nb">list</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Generator</span><span class="p">[</span><span class="nb">list</span><span class="p">[</span><span class="n">Any</span><span class="p">],</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Iterate over chunks of molecules across the store.</span>
+<span class="w">        </span><span class="sd">"""Iterate over chunks of molecules across the store.</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            an iterable of lists of stored molecules</span>
-<span class="sd">        &quot;&quot;&quot;</span></div>
+<span class="sd">        """</span></div>
 
 
 <div class="viewcode-block" id="PropertyStorage.apply">
@@ -240,7 +240,7 @@
             <span class="n">on_props</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
             <span class="n">as_df</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Generator</span><span class="p">[</span><span class="n">Iterable</span><span class="p">[</span><span class="n">Any</span><span class="p">],</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Apply a function on all or selected properties of the chunks of data.</span>
+<span class="w">        </span><span class="sd">"""Apply a function on all or selected properties of the chunks of data.</span>
 <span class="sd">        The properties are supplied as the first positional argument to the function.</span>
 <span class="sd">        The format of the properties is up to the downstream implementation, but it</span>
 <span class="sd">        should always be a single object supplied as the first parameter.</span>
@@ -254,18 +254,18 @@
 
 <span class="sd">        Returns:</span>
 <span class="sd">            A generator that yields the results of the function applied to each chunk.</span>
-<span class="sd">        &quot;&quot;&quot;</span></div>
+<span class="sd">        """</span></div>
 
 
 <div class="viewcode-block" id="PropertyStorage.dropEntries">
 <a class="viewcode-back" href="../../../../../api/qsprpred.data.storage.interfaces.html#qsprpred.data.storage.interfaces.chem_store.PropertyStorage.dropEntries">[docs]</a>
     <span class="nd">@abstractmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">dropEntries</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">ids</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">str</span><span class="p">]):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Drop entries from the storage.</span>
+<span class="w">        </span><span class="sd">"""Drop entries from the storage.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            ids (list): The IDs of the entries to drop.</span>
-<span class="sd">        &quot;&quot;&quot;</span></div>
+<span class="sd">        """</span></div>
 
 
 <div class="viewcode-block" id="PropertyStorage.addEntries">
@@ -274,7 +274,7 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">addEntries</span><span class="p">(</span>
             <span class="bp">self</span><span class="p">,</span> <span class="n">ids</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">props</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">list</span><span class="p">],</span> <span class="n">raise_on_existing</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span>
     <span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Add entries to the storage.</span>
+<span class="w">        </span><span class="sd">"""Add entries to the storage.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            ids (list):</span>
@@ -287,7 +287,7 @@
 
 <span class="sd">        Raises:</span>
 <span class="sd">            ValueError: If an entry already exists and `overwrite` is `False`.</span>
-<span class="sd">        &quot;&quot;&quot;</span></div>
+<span class="sd">        """</span></div>
 
 
     <span class="nd">@abstractmethod</span>
@@ -310,7 +310,7 @@
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">dropEntries</span><span class="p">((</span><span class="n">key</span><span class="p">,))</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">)&quot;</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">)"</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="k">return</span> <span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>

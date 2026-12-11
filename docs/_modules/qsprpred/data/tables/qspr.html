@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>qsprpred.data.tables.qspr &mdash; QSPRpred 4.0.0a3 documentation</title>
+  <title>qsprpred.data.tables.qspr &mdash; QSPRpred 3.3.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=19f00094" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=95c83b7e" />
@@ -16,7 +16,7 @@
   
         <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
         <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-        <script src="../../../../_static/documentation_options.js?v=665135b5"></script>
+        <script src="../../../../_static/documentation_options.js?v=3eb8911e"></script>
         <script src="../../../../_static/doctools.js?v=9a2dae69"></script>
         <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
         <script>
@@ -53,7 +53,7 @@
             QSPRpred
           </a>
               <div class="version">
-                v4.0.0a3
+                v3.3.0
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
@@ -116,23 +116,23 @@
 <div class="viewcode-block" id="QSPRTable">
 <a class="viewcode-back" href="../../../../api/qsprpred.data.tables.html#qsprpred.data.QSPRTable">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">QSPRTable</span><span class="p">(</span><span class="n">QSPRDataSet</span><span class="p">,</span> <span class="n">MoleculeTable</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Implementation of `QSPRDataSet` using a collection of `PandasDataTable` objects.</span>
+<span class="w">    </span><span class="sd">"""Implementation of `QSPRDataSet` using a collection of `PandasDataTable` objects.</span>
 
 <span class="sd">    Attributes:</span>
 <span class="sd">        targetProperties (str): property to be predicted with QSPRmodel</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
             <span class="bp">self</span><span class="p">,</span>
             <span class="n">storage</span><span class="p">:</span> <span class="n">ChemStore</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
             <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
             <span class="n">target_props</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">TargetSpec</span> <span class="o">|</span> <span class="nb">dict</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-            <span class="n">path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;.&quot;</span><span class="p">,</span>
+            <span class="n">path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"."</span><span class="p">,</span>
             <span class="n">random_state</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-            <span class="n">store_format</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;pkl&quot;</span><span class="p">,</span>
+            <span class="n">store_format</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"pkl"</span><span class="p">,</span>
             <span class="n">drop_empty_target_props</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
     <span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Construct QSPRdata, also apply transformations of output property if</span>
+<span class="w">        </span><span class="sd">"""Construct QSPRdata, also apply transformations of output property if</span>
 <span class="sd">        specified.</span>
 
 <span class="sd">        Args:</span>
@@ -145,55 +145,55 @@
 <span class="sd">                in df. If `None`, target specifications will be inferred if this data </span>
 <span class="sd">                set has been saved previously. Defaults to `None`.</span>
 <span class="sd">            path (str, optional): </span>
-<span class="sd">                path to the directory where the data set will be saved. Defaults to &quot;.&quot;.</span>
+<span class="sd">                path to the directory where the data set will be saved. Defaults to ".".</span>
 <span class="sd">            random_state (int, optional): random state for splitting the data.</span>
 <span class="sd">            store_format (str, optional):</span>
-<span class="sd">                format to use for storing the data (&#39;pkl&#39; or &#39;csv&#39;).</span>
+<span class="sd">                format to use for storing the data ('pkl' or 'csv').</span>
 <span class="sd">            drop_empty_target_props (bool, optional):</span>
 <span class="sd">                whether to ignore entries with empty target properties. Defaults to</span>
 <span class="sd">                `True`.</span>
 
 <span class="sd">        Raises:</span>
 <span class="sd">            `ValueError`: Raised if threshold given with non-classification task.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span>
             <span class="n">storage</span><span class="o">=</span><span class="n">storage</span><span class="p">,</span>
-            <span class="n">name</span><span class="o">=</span><span class="n">name</span> <span class="ow">or</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">storage</span><span class="si">}</span><span class="s2">_qspr_data&quot;</span><span class="p">,</span>
+            <span class="n">name</span><span class="o">=</span><span class="n">name</span> <span class="ow">or</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">storage</span><span class="si">}</span><span class="s2">_qspr_data"</span><span class="p">,</span>
             <span class="n">path</span><span class="o">=</span><span class="n">path</span><span class="p">,</span>
             <span class="n">random_state</span><span class="o">=</span><span class="n">random_state</span><span class="p">,</span>
             <span class="n">store_format</span><span class="o">=</span><span class="n">store_format</span><span class="p">,</span>
         <span class="p">)</span>
         <span class="c1"># load target specifications if not specified and file exists</span>
         <span class="k">if</span> <span class="n">target_props</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">metaFile</span><span class="p">):</span>
-            <span class="n">meta</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="nb">open</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">metaFile</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">))</span>
-            <span class="n">target_props</span> <span class="o">=</span> <span class="n">meta</span><span class="p">[</span><span class="s2">&quot;py/state&quot;</span><span class="p">][</span><span class="s2">&quot;_targetProperties&quot;</span><span class="p">]</span>
+            <span class="n">meta</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="nb">open</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">metaFile</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">))</span>
+            <span class="n">target_props</span> <span class="o">=</span> <span class="n">meta</span><span class="p">[</span><span class="s2">"py/state"</span><span class="p">][</span><span class="s2">"_targetProperties"</span><span class="p">]</span>
             <span class="n">target_props</span> <span class="o">=</span> <span class="p">[</span>
                 <span class="n">TargetSpec</span><span class="o">.</span><span class="n">fromJSON</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">x</span><span class="p">))</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">target_props</span>
             <span class="p">]</span>
         <span class="k">elif</span> <span class="n">target_props</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-                <span class="s2">&quot;Target specifications must be specified for a new QSPRTable.&quot;</span><span class="p">)</span>
+                <span class="s2">"Target specifications must be specified for a new QSPRTable."</span><span class="p">)</span>
         <span class="c1"># populate feature matrix and target specifications</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_targetProperties</span> <span class="o">=</span> <span class="p">[]</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">setTargetProperties</span><span class="p">(</span><span class="n">target_props</span><span class="p">,</span> <span class="n">drop_empty_target_props</span><span class="p">)</span>
         <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span>
-            <span class="sa">f</span><span class="s2">&quot;Dataset &#39;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">&#39; created for &quot;</span>
-            <span class="sa">f</span><span class="s2">&quot;Targets: &#39;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">targetProperties</span><span class="si">}</span><span class="s2">&#39;. &quot;</span>
-            <span class="sa">f</span><span class="s2">&quot;Number of samples: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">storage</span><span class="p">)</span><span class="si">}</span><span class="s2">. &quot;</span>
+            <span class="sa">f</span><span class="s2">"Dataset '</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">' created for "</span>
+            <span class="sa">f</span><span class="s2">"Targets: '</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">targetProperties</span><span class="si">}</span><span class="s2">'. "</span>
+            <span class="sa">f</span><span class="s2">"Number of samples: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">storage</span><span class="p">)</span><span class="si">}</span><span class="s2">. "</span>
         <span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">splits</span> <span class="o">=</span> <span class="p">{}</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">targetProperties</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">TargetSpec</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Returns the specifications of target properties of the dataset.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Returns the specifications of target properties of the dataset."""</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_targetProperties</span>
 
     <span class="nd">@targetProperties</span><span class="o">.</span><span class="n">setter</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">targetProperties</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">target_properties</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">TargetSpec</span><span class="p">]):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Set the target properties of the dataset.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Set the target properties of the dataset."""</span>
         <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span>
-            <span class="s2">&quot;targetProperties is a read-only property. Use `setTargetProperties` to set &quot;</span>
-            <span class="s2">&quot;the target properties.&quot;</span>
+            <span class="s2">"targetProperties is a read-only property. Use `setTargetProperties` to set "</span>
+            <span class="s2">"the target properties."</span>
         <span class="p">)</span>
 
 <div class="viewcode-block" id="QSPRTable.fromDF">
@@ -204,12 +204,12 @@
             <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
             <span class="n">df</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span>
             <span class="n">target_props</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">TargetSpec</span> <span class="o">|</span> <span class="nb">dict</span><span class="p">],</span>
-            <span class="n">path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;.&quot;</span><span class="p">,</span>
-            <span class="n">smiles_col</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;SMILES&quot;</span><span class="p">,</span>
+            <span class="n">path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"."</span><span class="p">,</span>
+            <span class="n">smiles_col</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"SMILES"</span><span class="p">,</span>
             <span class="n">drop_empty_target_props</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
             <span class="o">**</span><span class="n">kwargs</span><span class="p">,</span>
-    <span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">&quot;QSPRTable&quot;</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Create `QSPRTable` from a pandas DataFrame.</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">"QSPRTable"</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Create `QSPRTable` from a pandas DataFrame.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            name (str): name of the data set</span>
@@ -223,7 +223,7 @@
 
 <span class="sd">        Returns:</span>
 <span class="sd">            QSPRTable: created data set</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">mt</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">fromDF</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">df</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="n">smiles_col</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">QSPRTable</span><span class="o">.</span><span class="n">fromMolTable</span><span class="p">(</span><span class="n">mt</span><span class="p">,</span> <span class="n">target_props</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="n">name</span><span class="p">,</span> <span class="n">path</span><span class="o">=</span><span class="n">path</span><span class="p">,</span>
                                       <span class="n">drop_empty_target_props</span><span class="o">=</span><span class="n">drop_empty_target_props</span><span class="p">)</span></div>
@@ -238,25 +238,25 @@
             <span class="n">filename</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
             <span class="n">path</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
             <span class="o">*</span><span class="n">args</span><span class="p">,</span>
-            <span class="n">sep</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;</span><span class="se">\t</span><span class="s2">&quot;</span><span class="p">,</span>
+            <span class="n">sep</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"</span><span class="se">\t</span><span class="s2">"</span><span class="p">,</span>
             <span class="n">target_props</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">TargetSpec</span> <span class="o">|</span> <span class="nb">dict</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
             <span class="o">**</span><span class="n">kwargs</span><span class="p">,</span>
     <span class="p">):</span>
-<span class="w">        </span><span class="sa">r</span><span class="sd">&quot;&quot;&quot;Create `QSPRTable` from table file (i.e. CSV or TSV).</span>
+<span class="w">        </span><span class="sa">r</span><span class="sd">"""Create `QSPRTable` from table file (i.e. CSV or TSV).</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            name (str): name of the data set</span>
 <span class="sd">            filename (str): path to the table file</span>
 <span class="sd">            path (str): path to the directory where the data set will be saved</span>
 <span class="sd">            *args: additional arguments for `MolTable` constructor</span>
-<span class="sd">            sep (str, optional): separator in the table file. Defaults to &quot;\t&quot;.</span>
+<span class="sd">            sep (str, optional): separator in the table file. Defaults to "\t".</span>
 <span class="sd">            target_props (list[TargetProperty | dict], optional): target properties to</span>
 <span class="sd">                use. Defaults to `None`.</span>
 <span class="sd">            **kwargs: additional keyword arguments for `MolTable` constructor</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            QSPRTable: `QSPRTable` object</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">mt</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">fromTableFile</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">filename</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="n">sep</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">QSPRTable</span><span class="o">.</span><span class="n">fromMolTable</span><span class="p">(</span><span class="n">mt</span><span class="p">,</span> <span class="n">target_props</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="n">mt</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">path</span><span class="o">=</span><span class="n">path</span><span class="p">)</span></div>
 
@@ -265,10 +265,10 @@
 <a class="viewcode-back" href="../../../../api/qsprpred.data.tables.html#qsprpred.data.QSPRTable.fromSDF">[docs]</a>
     <span class="nd">@classmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">fromSDF</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">filename</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">smiles_prop</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Create `QSPRTable` from SDF file.</span>
+<span class="w">        </span><span class="sd">"""Create `QSPRTable` from SDF file.</span>
 
 <span class="sd">        It is currently not implemented for `QSPRTable`, but you can convert from</span>
-<span class="sd">        &#39;MoleculeTable&#39; with the &#39;fromMolTable&#39; method.</span>
+<span class="sd">        'MoleculeTable' with the 'fromMolTable' method.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            name (str): name of the data set</span>
@@ -276,10 +276,10 @@
 <span class="sd">            smiles_prop (str): name of the property in the SDF file containing SMILES</span>
 <span class="sd">            *args: additional arguments for `QSPRTable` constructor</span>
 <span class="sd">            **kwargs: additional keyword arguments for `QSPRTable` constructor</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span>
-            <span class="sa">f</span><span class="s2">&quot;SDF loading not implemented for </span><span class="si">{</span><span class="n">QSPRTable</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">, yet. You can &quot;</span>
-            <span class="s2">&quot;convert from &#39;MoleculeTable&#39; with &#39;fromMolTable&#39;.&quot;</span>
+            <span class="sa">f</span><span class="s2">"SDF loading not implemented for </span><span class="si">{</span><span class="n">QSPRTable</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">, yet. You can "</span>
+            <span class="s2">"convert from 'MoleculeTable' with 'fromMolTable'."</span>
         <span class="p">)</span></div>
 
 
@@ -291,11 +291,11 @@
             <span class="n">mol_table</span><span class="p">:</span> <span class="n">MoleculeTable</span><span class="p">,</span>
             <span class="n">target_props</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">TargetSpec</span> <span class="o">|</span> <span class="nb">dict</span><span class="p">],</span>
             <span class="o">*</span><span class="n">args</span><span class="p">,</span>
-            <span class="n">path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;.&quot;</span><span class="p">,</span>
+            <span class="n">path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"."</span><span class="p">,</span>
             <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
             <span class="o">**</span><span class="n">kwargs</span><span class="p">,</span>
-    <span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">&quot;QSPRTable&quot;</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Create QSPRTable from a MoleculeTable.</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">"QSPRTable"</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Create QSPRTable from a MoleculeTable.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            mol_table (MoleculeTable): `MoleculeTable` to use as the data source</span>
@@ -310,15 +310,15 @@
 
 <span class="sd">        Returns:</span>
 <span class="sd">            QSPRTable: created data set</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">name</span> <span class="o">=</span> <span class="n">mol_table</span><span class="o">.</span><span class="n">name</span> <span class="k">if</span> <span class="n">name</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">name</span>
-        <span class="n">kwargs</span><span class="p">[</span><span class="s2">&quot;random_state&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">kwargs</span><span class="p">[</span><span class="s2">"random_state"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
             <span class="n">mol_table</span><span class="o">.</span><span class="n">randomState</span>
-            <span class="k">if</span> <span class="s2">&quot;random_state&quot;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">kwargs</span> <span class="k">else</span> <span class="n">kwargs</span><span class="p">[</span><span class="s2">&quot;random_state&quot;</span><span class="p">]</span>
+            <span class="k">if</span> <span class="s2">"random_state"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">kwargs</span> <span class="k">else</span> <span class="n">kwargs</span><span class="p">[</span><span class="s2">"random_state"</span><span class="p">]</span>
         <span class="p">)</span>
-        <span class="n">kwargs</span><span class="p">[</span><span class="s2">&quot;store_format&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">kwargs</span><span class="p">[</span><span class="s2">"store_format"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
             <span class="n">mol_table</span><span class="o">.</span><span class="n">storeFormat</span>
-            <span class="k">if</span> <span class="s2">&quot;store_format&quot;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">kwargs</span> <span class="k">else</span> <span class="n">kwargs</span><span class="p">[</span><span class="s2">&quot;store_format&quot;</span><span class="p">]</span>
+            <span class="k">if</span> <span class="s2">"store_format"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">kwargs</span> <span class="k">else</span> <span class="n">kwargs</span><span class="p">[</span><span class="s2">"store_format"</span><span class="p">]</span>
         <span class="p">)</span>
         <span class="n">ds</span> <span class="o">=</span> <span class="n">QSPRTable</span><span class="p">(</span>
             <span class="n">mol_table</span><span class="o">.</span><span class="n">storage</span><span class="p">,</span>
@@ -336,7 +336,7 @@
 <a class="viewcode-back" href="../../../../api/qsprpred.data.tables.html#qsprpred.data.QSPRTable.addTargetProperty">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">addTargetProperty</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">target_spec</span><span class="p">:</span> <span class="n">TargetSpec</span> <span class="o">|</span> <span class="nb">dict</span><span class="p">,</span>
                           <span class="n">drop_empty</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Add a target property to the dataset.</span>
+<span class="w">        </span><span class="sd">"""Add a target property to the dataset.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            target_spec (TargetSpec | dict):</span>
@@ -345,17 +345,17 @@
 <span class="sd">            drop_empty (bool):</span>
 <span class="sd">                whether to drop rows with empty target property values. Defaults to</span>
 <span class="sd">                `True`.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Adding target property &#39;</span><span class="si">{</span><span class="n">target_spec</span><span class="si">}</span><span class="s2">&#39; to dataset.&quot;</span><span class="p">)</span>
+<span class="sd">        """</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Adding target property '</span><span class="si">{</span><span class="n">target_spec</span><span class="si">}</span><span class="s2">' to dataset."</span><span class="p">)</span>
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">target_spec</span><span class="p">,</span> <span class="nb">dict</span><span class="p">):</span>
             <span class="n">target_spec</span> <span class="o">=</span> <span class="n">TargetSpec</span><span class="o">.</span><span class="n">fromDict</span><span class="p">(</span><span class="n">target_spec</span><span class="p">)</span>
         <span class="k">assert</span> <span class="p">(</span>
                 <span class="n">target_spec</span><span class="o">.</span><span class="n">name</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">getProperties</span><span class="p">()</span>
-        <span class="p">),</span> <span class="sa">f</span><span class="s2">&quot;Property </span><span class="si">{</span><span class="n">target_spec</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> not found in data set.&quot;</span>
+        <span class="p">),</span> <span class="sa">f</span><span class="s2">"Property </span><span class="si">{</span><span class="n">target_spec</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> not found in data set."</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">restoreTargetProperty</span><span class="p">(</span><span class="n">target_spec</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">target_spec</span><span class="o">.</span><span class="n">name</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">getTargetPropertiesNames</span><span class="p">():</span>
             <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span>
-                <span class="sa">f</span><span class="s2">&quot;Target property &#39;</span><span class="si">{</span><span class="n">target_spec</span><span class="si">}</span><span class="s2">&#39; already exists in dataset. It will be overwritten.&quot;</span>
+                <span class="sa">f</span><span class="s2">"Target property '</span><span class="si">{</span><span class="n">target_spec</span><span class="si">}</span><span class="s2">' already exists in dataset. It will be overwritten."</span>
             <span class="p">)</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_targetProperties</span> <span class="o">=</span> <span class="p">[</span>
                 <span class="n">tp</span> <span class="k">for</span> <span class="n">tp</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">targetProperties</span> <span class="k">if</span> <span class="n">tp</span><span class="o">.</span><span class="n">name</span> <span class="o">!=</span> <span class="n">target_spec</span><span class="o">.</span><span class="n">name</span>
@@ -371,20 +371,20 @@
 <div class="viewcode-block" id="QSPRTable.getTargetSpecs">
 <a class="viewcode-back" href="../../../../api/qsprpred.data.tables.html#qsprpred.data.QSPRTable.getTargetSpecs">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">getTargetSpecs</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">names</span><span class="p">:</span> <span class="nb">list</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">TargetSpec</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Get the target specifications with the given names.</span>
+<span class="w">        </span><span class="sd">"""Get the target specifications with the given names.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            names (list[str]): name of the target properties</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            (list[TargetSpec]): list of target specifications</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">if</span> <span class="n">names</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">targetProperties</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="nb">all</span><span class="p">(</span><span class="n">name</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">getTargetPropertiesNames</span><span class="p">()</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">names</span><span class="p">):</span>
             <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span>
-                <span class="sa">f</span><span class="s2">&quot;Some target properties </span><span class="si">{</span><span class="n">names</span><span class="si">}</span><span class="s2"> not found in dataset. &quot;</span>
-                <span class="sa">f</span><span class="s2">&quot;Available target properties: </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">getTargetPropertiesNames</span><span class="p">()</span><span class="si">}</span><span class="s2">&quot;</span>
+                <span class="sa">f</span><span class="s2">"Some target properties </span><span class="si">{</span><span class="n">names</span><span class="si">}</span><span class="s2"> not found in dataset. "</span>
+                <span class="sa">f</span><span class="s2">"Available target properties: </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">getTargetPropertiesNames</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span>
             <span class="p">)</span>
         <span class="k">return</span> <span class="p">[</span><span class="n">tp</span> <span class="k">for</span> <span class="n">tp</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">targetProperties</span> <span class="k">if</span> <span class="n">tp</span><span class="o">.</span><span class="n">name</span> <span class="ow">in</span> <span class="n">names</span><span class="p">]</span></div>
 
@@ -392,7 +392,7 @@
 <div class="viewcode-block" id="QSPRTable.getTargetSpec">
 <a class="viewcode-back" href="../../../../api/qsprpred.data.tables.html#qsprpred.data.QSPRTable.getTargetSpec">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">getTargetSpec</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">TargetSpec</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Get the target specification of a single target property by its name.</span>
+<span class="w">        </span><span class="sd">"""Get the target specification of a single target property by its name.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            name (str): name of the target property</span>
@@ -402,11 +402,11 @@
 
 <span class="sd">        Raises:</span>
 <span class="sd">            ValueError: if the target property with the given name is not found</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">for</span> <span class="n">tp</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">targetProperties</span><span class="p">:</span>
             <span class="k">if</span> <span class="n">tp</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="n">name</span><span class="p">:</span>
                 <span class="k">return</span> <span class="n">tp</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Target property &#39;</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">&#39; not found in dataset.&quot;</span><span class="p">)</span></div>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Target property '</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">' not found in dataset."</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="QSPRTable.setTargetProperties">
@@ -416,7 +416,7 @@
             <span class="n">target_props</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">TargetSpec</span> <span class="o">|</span> <span class="nb">dict</span><span class="p">],</span>
             <span class="n">drop_empty</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
     <span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Set list of target properties for the dataset.</span>
+<span class="w">        </span><span class="sd">"""Set list of target properties for the dataset.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            target_props (list[TargetSpec | dict]):</span>
@@ -425,21 +425,21 @@
 <span class="sd">            drop_empty (bool, optional):</span>
 <span class="sd">                whether to drop rows with empty target property values. Defaults to</span>
 <span class="sd">                `True`.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">target_props</span><span class="p">,</span> <span class="nb">list</span><span class="p">),</span> <span class="p">(</span>
-                <span class="s2">&quot;target_props should be a list of TargetSpec objects or dictionaries to &quot;</span>
-                <span class="s2">&quot;initialize TargetSpec objects from. Not a </span><span class="si">%s</span><span class="s2">.&quot;</span> <span class="o">%</span> <span class="nb">type</span><span class="p">(</span><span class="n">target_props</span><span class="p">)</span>
+                <span class="s2">"target_props should be a list of TargetSpec objects or dictionaries to "</span>
+                <span class="s2">"initialize TargetSpec objects from. Not a </span><span class="si">%s</span><span class="s2">."</span> <span class="o">%</span> <span class="nb">type</span><span class="p">(</span><span class="n">target_props</span><span class="p">)</span>
         <span class="p">)</span>
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">target_props</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="nb">dict</span><span class="p">):</span>
             <span class="k">assert</span> <span class="nb">all</span><span class="p">(</span><span class="nb">isinstance</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="nb">dict</span><span class="p">)</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">target_props</span><span class="p">),</span> <span class="p">(</span>
-                <span class="s2">&quot;target_props should be a list of TargetSpec objects or &quot;</span>
-                <span class="s2">&quot;dictionaries to initialize TargetSpec objects from, not a mix.&quot;</span>
+                <span class="s2">"target_props should be a list of TargetSpec objects or "</span>
+                <span class="s2">"dictionaries to initialize TargetSpec objects from, not a mix."</span>
             <span class="p">)</span>
             <span class="n">target_props</span> <span class="o">=</span> <span class="n">TargetSpec</span><span class="o">.</span><span class="n">fromList</span><span class="p">(</span><span class="n">target_props</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="k">assert</span> <span class="nb">all</span><span class="p">(</span><span class="nb">isinstance</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">TargetSpec</span><span class="p">)</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">target_props</span><span class="p">),</span> <span class="p">(</span>
-                <span class="s2">&quot;target_props should be a list of TargetSpec objects or &quot;</span>
-                <span class="s2">&quot;dictionaries to initialize TargetSpec objects from, not a mix.&quot;</span>
+                <span class="s2">"target_props should be a list of TargetSpec objects or "</span>
+                <span class="s2">"dictionaries to initialize TargetSpec objects from, not a mix."</span>
             <span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_targetProperties</span> <span class="o">=</span> <span class="p">[]</span>
         <span class="k">for</span> <span class="n">prop</span> <span class="ow">in</span> <span class="n">target_props</span><span class="p">:</span>
@@ -449,39 +449,39 @@
 <div class="viewcode-block" id="QSPRTable.unsetTargetProperty">
 <a class="viewcode-back" href="../../../../api/qsprpred.data.tables.html#qsprpred.data.QSPRTable.unsetTargetProperty">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">unsetTargetProperty</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">TargetSpec</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Unset a target property. It will not remove it from the data set, but</span>
+<span class="w">        </span><span class="sd">"""Unset a target property. It will not remove it from the data set, but</span>
 <span class="sd">        will make it unavailable for training.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            name (str | TargetSpec):</span>
 <span class="sd">                name or specification of the target property to drop</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">name</span> <span class="o">=</span> <span class="n">name</span><span class="o">.</span><span class="n">name</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">TargetSpec</span><span class="p">)</span> <span class="k">else</span> <span class="n">name</span>
         <span class="k">assert</span> <span class="p">(</span>
                 <span class="n">name</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">getTargetPropertiesNames</span><span class="p">()</span>
-        <span class="p">),</span> <span class="sa">f</span><span class="s2">&quot;Target property &#39;</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">&#39; not found in dataset.&quot;</span>
+        <span class="p">),</span> <span class="sa">f</span><span class="s2">"Target property '</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">' not found in dataset."</span>
         <span class="k">assert</span> <span class="p">(</span>
                 <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">targetProperties</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span>
-        <span class="p">),</span> <span class="s2">&quot;Cannot drop task from single-task dataset.&quot;</span>
+        <span class="p">),</span> <span class="s2">"Cannot drop task from single-task dataset."</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_targetProperties</span> <span class="o">=</span> <span class="p">[</span><span class="n">tp</span> <span class="k">for</span> <span class="n">tp</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">targetProperties</span> <span class="k">if</span> <span class="n">tp</span><span class="o">.</span><span class="n">name</span> <span class="o">!=</span> <span class="n">name</span><span class="p">]</span></div>
 
 
 <div class="viewcode-block" id="QSPRTable.restoreTargetProperty">
 <a class="viewcode-back" href="../../../../api/qsprpred.data.tables.html#qsprpred.data.QSPRTable.restoreTargetProperty">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">restoreTargetProperty</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">prop</span><span class="p">:</span> <span class="n">TargetSpec</span> <span class="o">|</span> <span class="nb">str</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Reset target property to its original value.</span>
+<span class="w">        </span><span class="sd">"""Reset target property to its original value.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            prop (TargetProperty | str): target property to reset</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">prop</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
             <span class="n">prop</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">getTargetSpec</span><span class="p">(</span><span class="n">prop</span><span class="p">)</span>
-        <span class="k">if</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">prop</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">_original&quot;</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">getProperties</span><span class="p">():</span>
+        <span class="k">if</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">prop</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">_original"</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">getProperties</span><span class="p">():</span>
             <span class="c1"># restore original values</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">addProperty</span><span class="p">(</span><span class="n">prop</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">getProperty</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">prop</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">_original&quot;</span><span class="p">))</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">addProperty</span><span class="p">(</span><span class="n">prop</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">getProperty</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">prop</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">_original"</span><span class="p">))</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="c1"># save original values for next reset</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">addProperty</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">prop</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">_original&quot;</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">getProperty</span><span class="p">(</span><span class="n">prop</span><span class="o">.</span><span class="n">name</span><span class="p">))</span></div>
+            <span class="bp">self</span><span class="o">.</span><span class="n">addProperty</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">prop</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">_original"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">getProperty</span><span class="p">(</span><span class="n">prop</span><span class="o">.</span><span class="n">name</span><span class="p">))</span></div>
 
 
 <div class="viewcode-block" id="QSPRTable.makeClassification">
@@ -491,7 +491,7 @@
             <span class="n">target_property</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
             <span class="n">th</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Switch to classification task using the given threshold values.</span>
+<span class="w">        </span><span class="sd">"""Switch to classification task using the given threshold values.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            target_property (str):</span>
@@ -500,39 +500,39 @@
 <span class="sd">                list of threshold values. If not provided, it is assumed that</span>
 <span class="sd">                the target property is already discretized and can be used for</span>
 <span class="sd">                classification.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">th</span><span class="p">,</span> <span class="p">(</span><span class="nb">list</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="kc">None</span><span class="p">))),</span> <span class="p">(</span>
-            <span class="s2">&quot;Thresholds must be a list of floats or None. &quot;</span>
-            <span class="sa">f</span><span class="s2">&quot;Got </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">th</span><span class="p">)</span><span class="si">}</span><span class="s2"> instead.&quot;</span>
+            <span class="s2">"Thresholds must be a list of floats or None. "</span>
+            <span class="sa">f</span><span class="s2">"Got </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">th</span><span class="p">)</span><span class="si">}</span><span class="s2"> instead."</span>
         <span class="p">)</span>
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">th</span><span class="p">,</span> <span class="nb">list</span><span class="p">):</span>
             <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">th</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">,</span> <span class="p">(</span>
-                <span class="s2">&quot;Thresholds must be a non-empty list of floats. &quot;</span>
+                <span class="s2">"Thresholds must be a non-empty list of floats. "</span>
             <span class="p">)</span>
             <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">th</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span> <span class="ow">or</span> <span class="nb">len</span><span class="p">(</span><span class="n">th</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">3</span><span class="p">,</span> <span class="p">(</span>
-                <span class="s2">&quot;Thresholds must be a single float for binary classification or &quot;</span>
-                <span class="s2">&quot;a list of at least 3 floats for multi-class classification.&quot;</span>
+                <span class="s2">"Thresholds must be a single float for binary classification or "</span>
+                <span class="s2">"a list of at least 3 floats for multi-class classification."</span>
             <span class="p">)</span>
 
         <span class="k">assert</span> <span class="n">target_property</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">getTargetPropertiesNames</span><span class="p">(),</span> <span class="p">(</span>
-            <span class="sa">f</span><span class="s2">&quot;Target property &#39;</span><span class="si">{</span><span class="n">target_property</span><span class="si">}</span><span class="s2">&#39; not found in dataset. &quot;</span>
-            <span class="sa">f</span><span class="s2">&quot;Available target properties: </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">getTargetPropertiesNames</span><span class="p">()</span><span class="si">}</span><span class="s2"> &quot;</span>
-            <span class="sa">f</span><span class="s2">&quot;To convert a regression task to classification, first add the &quot;</span>
-            <span class="sa">f</span><span class="s2">&quot;property as a target property with the &quot;</span>
-            <span class="sa">f</span><span class="s2">&quot;`addTargetProperty` method.&quot;</span>
+            <span class="sa">f</span><span class="s2">"Target property '</span><span class="si">{</span><span class="n">target_property</span><span class="si">}</span><span class="s2">' not found in dataset. "</span>
+            <span class="sa">f</span><span class="s2">"Available target properties: </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">getTargetPropertiesNames</span><span class="p">()</span><span class="si">}</span><span class="s2"> "</span>
+            <span class="sa">f</span><span class="s2">"To convert a regression task to classification, first add the "</span>
+            <span class="sa">f</span><span class="s2">"property as a target property with the "</span>
+            <span class="sa">f</span><span class="s2">"`addTargetProperty` method."</span>
         <span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">restoreTargetProperty</span><span class="p">(</span><span class="n">target_property</span><span class="p">)</span>
         <span class="n">target_values</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">getTarget</span><span class="p">(</span><span class="n">target_property</span><span class="p">)</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
         <span class="n">target_spec</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">getTargetSpec</span><span class="p">(</span><span class="n">target_property</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">target_values</span><span class="o">.</span><span class="n">isna</span><span class="p">()</span><span class="o">.</span><span class="n">all</span><span class="p">():</span>
             <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span>
-                <span class="sa">f</span><span class="s2">&quot;Target property &#39;</span><span class="si">{</span><span class="n">target_property</span><span class="si">}</span><span class="s2">&#39; has all NaNs. This happens &quot;</span>
-                <span class="s2">&quot;on the initialization of a PredictionDataSet, but should not happen &quot;</span>
-                <span class="s2">&quot;otherwise.&quot;</span>
+                <span class="sa">f</span><span class="s2">"Target property '</span><span class="si">{</span><span class="n">target_property</span><span class="si">}</span><span class="s2">' has all NaNs. This happens "</span>
+                <span class="s2">"on the initialization of a PredictionDataSet, but should not happen "</span>
+                <span class="s2">"otherwise."</span>
             <span class="p">)</span>
             <span class="k">assert</span> <span class="n">target_spec</span><span class="o">.</span><span class="n">task</span><span class="o">.</span><span class="n">isClassification</span><span class="p">(),</span> <span class="p">(</span>
-                <span class="sa">f</span><span class="s2">&quot;Target property &#39;</span><span class="si">{</span><span class="n">target_property</span><span class="si">}</span><span class="s2">&#39; is not a classification task. &quot;</span>
-                <span class="s2">&quot; and it has no values.&quot;</span>
+                <span class="sa">f</span><span class="s2">"Target property '</span><span class="si">{</span><span class="n">target_property</span><span class="si">}</span><span class="s2">' is not a classification task. "</span>
+                <span class="s2">" and it has no values."</span>
             <span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="c1"># convert target values to discrete classes if needed</span>
@@ -542,9 +542,9 @@
                     <span class="p">(</span><span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">float</span><span class="p">)</span> <span class="ow">and</span> <span class="n">value</span><span class="o">.</span><span class="n">is_integer</span><span class="p">())</span>
                     <span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">target_values</span>
                 <span class="p">),</span> <span class="p">(</span>
-                    <span class="s2">&quot;Precomputed classification target must be integers or booleans.&quot;</span>
-                    <span class="s2">&quot;Set the `th` argument to a list of threshold values to convert &quot;</span>
-                    <span class="s2">&quot;float values to discrete classes for classification.&quot;</span>
+                    <span class="s2">"Precomputed classification target must be integers or booleans."</span>
+                    <span class="s2">"Set the `th` argument to a list of threshold values to convert "</span>
+                    <span class="s2">"float values to discrete classes for classification."</span>
                 <span class="p">)</span>
             <span class="k">else</span><span class="p">:</span>
                 <span class="n">discretizer</span> <span class="o">=</span> <span class="n">Discretizer</span><span class="p">(</span><span class="n">target</span><span class="o">=</span><span class="n">target_property</span><span class="p">,</span> <span class="n">th</span><span class="o">=</span><span class="n">th</span><span class="p">)</span>
@@ -561,23 +561,23 @@
             <span class="k">else</span><span class="p">:</span>
                 <span class="n">target_spec</span><span class="o">.</span><span class="n">setTh</span><span class="p">(</span><span class="n">th</span><span class="p">)</span>
             <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span>
-                <span class="sa">f</span><span class="s2">&quot;Target property &#39;</span><span class="si">{</span><span class="n">target_property</span><span class="si">}</span><span class="s2">&#39; converted to classification.&quot;</span><span class="p">)</span></div>
+                <span class="sa">f</span><span class="s2">"Target property '</span><span class="si">{</span><span class="n">target_property</span><span class="si">}</span><span class="s2">' converted to classification."</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="QSPRTable.makeRegression">
 <a class="viewcode-back" href="../../../../api/qsprpred.data.tables.html#qsprpred.data.QSPRTable.makeRegression">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">makeRegression</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">target_property</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Switch to regression task using the given target property.</span>
+<span class="w">        </span><span class="sd">"""Switch to regression task using the given target property.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            target_property (str): name of the target property to use for regression</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">target_spec</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">getTargetSpec</span><span class="p">(</span><span class="n">target_property</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">restoreTargetProperty</span><span class="p">(</span><span class="n">target_spec</span><span class="p">)</span>
         <span class="n">target_spec</span><span class="o">.</span><span class="n">task</span> <span class="o">=</span> <span class="n">TargetTasks</span><span class="o">.</span><span class="n">REGRESSION</span>
-        <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">target_spec</span><span class="p">,</span> <span class="s2">&quot;th&quot;</span><span class="p">):</span>
+        <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">target_spec</span><span class="p">,</span> <span class="s2">"th"</span><span class="p">):</span>
             <span class="k">del</span> <span class="n">target_spec</span><span class="o">.</span><span class="n">th</span>
-        <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Target property &#39;</span><span class="si">{</span><span class="n">target_property</span><span class="si">}</span><span class="s2">&#39; converted to regression.&quot;</span><span class="p">)</span></div>
+        <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Target property '</span><span class="si">{</span><span class="n">target_property</span><span class="si">}</span><span class="s2">' converted to regression."</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="QSPRTable.checkClassification">
@@ -586,7 +586,7 @@
             <span class="bp">self</span><span class="p">,</span>
             <span class="n">target_property</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Checks the validity of the target property for classification tasks.</span>
+<span class="w">        </span><span class="sd">"""Checks the validity of the target property for classification tasks.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            target_property (str):</span>
@@ -595,7 +595,7 @@
 <span class="sd">        Returns:</span>
 <span class="sd">            bool: `True` if the target property is correctly set up for classification,</span>
 <span class="sd">            `False` otherwise.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">target_values</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">getTarget</span><span class="p">(</span><span class="n">target_property</span><span class="p">)</span>
         <span class="n">target_spec</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">getTargetSpec</span><span class="p">(</span><span class="n">target_property</span><span class="p">)</span>
 
@@ -605,38 +605,38 @@
                 <span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">target_values</span>
         <span class="p">):</span>
             <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span>
-                <span class="sa">f</span><span class="s2">&quot;Classification target property &#39;</span><span class="si">{</span><span class="n">target_property</span><span class="si">}</span><span class="s2">&#39; &quot;</span>
-                <span class="s2">&quot;should only contain integers or booleans. &quot;</span>
-                <span class="s2">&quot;Either convert it to discrete values using &quot;</span>
-                <span class="s2">&quot;`makeClassification` method with a threshold, &quot;</span>
-                <span class="s2">&quot;change the property values using `addProperty`, &quot;</span>
-                <span class="s2">&quot;or set the task to REGRESSION.&quot;</span>
+                <span class="sa">f</span><span class="s2">"Classification target property '</span><span class="si">{</span><span class="n">target_property</span><span class="si">}</span><span class="s2">' "</span>
+                <span class="s2">"should only contain integers or booleans. "</span>
+                <span class="s2">"Either convert it to discrete values using "</span>
+                <span class="s2">"`makeClassification` method with a threshold, "</span>
+                <span class="s2">"change the property values using `addProperty`, "</span>
+                <span class="s2">"or set the task to REGRESSION."</span>
             <span class="p">)</span>
             <span class="k">return</span> <span class="kc">False</span>
         <span class="n">n_classes</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">target_values</span><span class="o">.</span><span class="n">dropna</span><span class="p">()</span><span class="o">.</span><span class="n">unique</span><span class="p">())</span>
         <span class="k">if</span> <span class="n">n_classes</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
             <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span>
-                <span class="sa">f</span><span class="s2">&quot;Classification target property &#39;</span><span class="si">{</span><span class="n">target_property</span><span class="si">}</span><span class="s2">&#39; task &quot;</span>
-                <span class="sa">f</span><span class="s2">&quot;is set to </span><span class="si">{</span><span class="n">target_spec</span><span class="o">.</span><span class="n">task</span><span class="si">}</span><span class="s2">, but it contains only &quot;</span>
-                <span class="s2">&quot;1 class. Perhaps you meant to set the task to REGRESSION? &quot;</span>
-                <span class="s2">&quot;Training a classification model with only one class &quot;</span>
-                <span class="s2">&quot;is not meaningful.&quot;</span>
+                <span class="sa">f</span><span class="s2">"Classification target property '</span><span class="si">{</span><span class="n">target_property</span><span class="si">}</span><span class="s2">' task "</span>
+                <span class="sa">f</span><span class="s2">"is set to </span><span class="si">{</span><span class="n">target_spec</span><span class="o">.</span><span class="n">task</span><span class="si">}</span><span class="s2">, but it contains only "</span>
+                <span class="s2">"1 class. Perhaps you meant to set the task to REGRESSION? "</span>
+                <span class="s2">"Training a classification model with only one class "</span>
+                <span class="s2">"is not meaningful."</span>
             <span class="p">)</span>
             <span class="k">return</span> <span class="kc">False</span>
         <span class="k">elif</span> <span class="n">n_classes</span> <span class="o">==</span> <span class="mi">2</span> <span class="ow">and</span> <span class="n">target_spec</span><span class="o">.</span><span class="n">task</span> <span class="o">==</span> <span class="n">TargetTasks</span><span class="o">.</span><span class="n">MULTICLASS</span><span class="p">:</span>
             <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span>
-                <span class="sa">f</span><span class="s2">&quot;Classification target property &#39;</span><span class="si">{</span><span class="n">target_property</span><span class="si">}</span><span class="s2">&#39; task &quot;</span>
-                <span class="s2">&quot;is set to MULTICLASS, but it contains only &quot;</span>
-                <span class="sa">f</span><span class="s2">&quot;2 classes. Perhaps you meant to set the task to &quot;</span>
-                <span class="s2">&quot;SINGLECLASS?&quot;</span>
+                <span class="sa">f</span><span class="s2">"Classification target property '</span><span class="si">{</span><span class="n">target_property</span><span class="si">}</span><span class="s2">' task "</span>
+                <span class="s2">"is set to MULTICLASS, but it contains only "</span>
+                <span class="sa">f</span><span class="s2">"2 classes. Perhaps you meant to set the task to "</span>
+                <span class="s2">"SINGLECLASS?"</span>
             <span class="p">)</span>
             <span class="k">return</span> <span class="kc">False</span>
         <span class="k">elif</span> <span class="n">n_classes</span> <span class="o">&gt;</span> <span class="mi">2</span> <span class="ow">and</span> <span class="n">target_spec</span><span class="o">.</span><span class="n">task</span> <span class="o">==</span> <span class="n">TargetTasks</span><span class="o">.</span><span class="n">SINGLECLASS</span><span class="p">:</span>
             <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span>
-                <span class="sa">f</span><span class="s2">&quot;Classification target property &#39;</span><span class="si">{</span><span class="n">target_property</span><span class="si">}</span><span class="s2">&#39; task &quot;</span>
-                <span class="s2">&quot;is set to SINGLECLASS, but it contains more than &quot;</span>
-                <span class="sa">f</span><span class="s2">&quot;2 classes (</span><span class="si">{</span><span class="n">n_classes</span><span class="si">}</span><span class="s2">). Perhaps you meant to set the task to &quot;</span>
-                <span class="s2">&quot;MULTICLASS?&quot;</span>
+                <span class="sa">f</span><span class="s2">"Classification target property '</span><span class="si">{</span><span class="n">target_property</span><span class="si">}</span><span class="s2">' task "</span>
+                <span class="s2">"is set to SINGLECLASS, but it contains more than "</span>
+                <span class="sa">f</span><span class="s2">"2 classes (</span><span class="si">{</span><span class="n">n_classes</span><span class="si">}</span><span class="s2">). Perhaps you meant to set the task to "</span>
+                <span class="s2">"MULTICLASS?"</span>
             <span class="p">)</span>
             <span class="k">return</span> <span class="kc">False</span>
         <span class="k">return</span> <span class="kc">True</span></div>
@@ -644,43 +644,43 @@
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">isMultiTask</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Check if the dataset contains multiple target properties.</span>
+<span class="w">        </span><span class="sd">"""Check if the dataset contains multiple target properties.</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            (bool): `True` if the dataset contains multiple target properties</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">targetProperties</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">nTargetProperties</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Get the number of target properties in the dataset.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Get the number of target properties in the dataset."""</span>
         <span class="k">return</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">targetProperties</span><span class="p">)</span>
 
 <div class="viewcode-block" id="QSPRTable.getTargets">
 <a class="viewcode-back" href="../../../../api/qsprpred.data.tables.html#qsprpred.data.QSPRTable.getTargets">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">getTargets</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Get the target property values</span>
+<span class="w">        </span><span class="sd">"""Get the target property values</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            (pd.DataFrame): target property values</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">getDF</span><span class="p">()[</span><span class="bp">self</span><span class="o">.</span><span class="n">getTargetPropertiesNames</span><span class="p">()]</span></div>
 
 
 <div class="viewcode-block" id="QSPRTable.getTarget">
 <a class="viewcode-back" href="../../../../api/qsprpred.data.tables.html#qsprpred.data.QSPRTable.getTarget">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">getTarget</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">TargetSpec</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Get the target property values for the given target property.</span>
+<span class="w">        </span><span class="sd">"""Get the target property values for the given target property.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            name (str | TargetSpec): name or specification of the target property</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            (pd.Series): target property values</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">TargetSpec</span><span class="p">):</span>
             <span class="n">name</span> <span class="o">=</span> <span class="n">name</span><span class="o">.</span><span class="n">name</span>
-        <span class="k">assert</span> <span class="n">name</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">getTargetPropertiesNames</span><span class="p">(),</span> <span class="sa">f</span><span class="s2">&quot;Target property &#39;</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">&#39; not found in dataset.&quot;</span>
+        <span class="k">assert</span> <span class="n">name</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">getTargetPropertiesNames</span><span class="p">(),</span> <span class="sa">f</span><span class="s2">"Target property '</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">' not found in dataset."</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">getDF</span><span class="p">()[</span><span class="n">name</span><span class="p">]</span></div>
 
 
@@ -691,10 +691,10 @@
             <span class="n">subset</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
             <span class="n">ids</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
             <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-            <span class="n">path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;.&quot;</span><span class="p">,</span>
+            <span class="n">path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"."</span><span class="p">,</span>
             <span class="o">**</span><span class="n">kwargs</span><span class="p">,</span>
-    <span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">&quot;QSPRTable&quot;</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Get a subset of the data set.</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">"QSPRTable"</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Get a subset of the data set.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            subset (list[str]): list of columns to include in the subset</span>
@@ -702,12 +702,12 @@
 <span class="sd">                `None`.</span>
 <span class="sd">            name (str, optional): name of the subset. Defaults to `None`.</span>
 <span class="sd">            path (str, optional): path to the directory where the subset will be saved.</span>
-<span class="sd">                Defaults to &quot;.&quot;.</span>
+<span class="sd">                Defaults to ".".</span>
 <span class="sd">            **kwargs: additional keyword arguments for the constructor of `QSPRTable`.</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            QSPRTable: subset of the data set</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="c1"># add target properties if not already in the subset</span>
         <span class="c1"># as the QSPRTable requires them</span>
         <span class="n">subset</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">subset</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">getTargetPropertiesNames</span><span class="p">()))</span>
@@ -722,7 +722,7 @@
 <div class="viewcode-block" id="QSPRTable.addSplit">
 <a class="viewcode-back" href="../../../../api/qsprpred.data.tables.html#qsprpred.data.QSPRTable.addSplit">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">addSplit</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">split</span><span class="p">:</span> <span class="n">DataSplit</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Add a split to the dataset.</span>
+<span class="w">        </span><span class="sd">"""Add a split to the dataset.</span>
 
 <span class="sd">        Performs the split and stores the split object and the indices of the split.</span>
 <span class="sd">        If the split has a random state, it will be set to the random state of the</span>
@@ -731,83 +731,83 @@
 <span class="sd">        Args:</span>
 <span class="sd">            split (DataSplit): split to add</span>
 <span class="sd">            name (str): name of the split</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">splits</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
-            <span class="s2">&quot;split&quot;</span><span class="p">:</span> <span class="n">split</span><span class="p">,</span>
-            <span class="s2">&quot;ids&quot;</span><span class="p">:</span> <span class="p">[(</span><span class="n">train_idx</span><span class="o">.</span><span class="n">tolist</span><span class="p">(),</span> <span class="n">test_idx</span><span class="o">.</span><span class="n">tolist</span><span class="p">())</span> <span class="k">for</span> <span class="n">train_idx</span><span class="p">,</span> <span class="n">test_idx</span> <span class="ow">in</span>
+            <span class="s2">"split"</span><span class="p">:</span> <span class="n">split</span><span class="p">,</span>
+            <span class="s2">"ids"</span><span class="p">:</span> <span class="p">[(</span><span class="n">train_idx</span><span class="o">.</span><span class="n">tolist</span><span class="p">(),</span> <span class="n">test_idx</span><span class="o">.</span><span class="n">tolist</span><span class="p">())</span> <span class="k">for</span> <span class="n">train_idx</span><span class="p">,</span> <span class="n">test_idx</span> <span class="ow">in</span>
                     <span class="bp">self</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="n">split</span><span class="p">)],</span>
         <span class="p">}</span></div>
 
 
 <div class="viewcode-block" id="QSPRTable.getSplit">
 <a class="viewcode-back" href="../../../../api/qsprpred.data.tables.html#qsprpred.data.QSPRTable.getSplit">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">getSplit</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">as_type</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;split&quot;</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">getSplit</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">as_type</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"split"</span>
                  <span class="p">)</span> <span class="o">-&gt;</span> <span class="p">(</span><span class="n">DataSplit</span> <span class="o">|</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="n">pd</span><span class="o">.</span><span class="n">Index</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">Index</span><span class="p">]]):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Get the split with the given name.</span>
+<span class="w">        </span><span class="sd">"""Get the split with the given name.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            name (str): name of the split</span>
 <span class="sd">        as_type (str): Determines the type of output. Can be one of:</span>
-<span class="sd">            - &quot;split&quot;: Returns a DataSplit object.</span>
-<span class="sd">            - &quot;ids&quot;: Returns train and test indices.</span>
+<span class="sd">            - "split": Returns a DataSplit object.</span>
+<span class="sd">            - "ids": Returns train and test indices.</span>
 
 <span class="sd">        Returns:</span>
-<span class="sd">            DataSplit: split if `as_type` is &quot;split&quot;</span>
+<span class="sd">            DataSplit: split if `as_type` is "split"</span>
 <span class="sd">            list[tuple[pd.Index, pd.Index]]:</span>
-<span class="sd">                train and test indices if `as_type` is &quot;ids&quot;</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">                train and test indices if `as_type` is "ids"</span>
+<span class="sd">        """</span>
         <span class="n">split</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">splits</span><span class="p">[</span><span class="n">name</span><span class="p">]</span>
-        <span class="k">if</span> <span class="n">as_type</span> <span class="o">==</span> <span class="s2">&quot;split&quot;</span><span class="p">:</span>
-            <span class="k">return</span> <span class="n">split</span><span class="p">[</span><span class="s2">&quot;split&quot;</span><span class="p">]</span>
-        <span class="k">if</span> <span class="n">as_type</span> <span class="o">==</span> <span class="s2">&quot;ids&quot;</span><span class="p">:</span>
-            <span class="k">return</span> <span class="n">split</span><span class="p">[</span><span class="s2">&quot;ids&quot;</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">as_type</span> <span class="o">==</span> <span class="s2">"split"</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">split</span><span class="p">[</span><span class="s2">"split"</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">as_type</span> <span class="o">==</span> <span class="s2">"ids"</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">split</span><span class="p">[</span><span class="s2">"ids"</span><span class="p">]</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-                <span class="sa">f</span><span class="s2">&quot;Unknown as_type: </span><span class="si">{</span><span class="n">as_type</span><span class="si">}</span><span class="s2">, &quot;</span>
-                <span class="s2">&quot;should be &#39;split&#39; or &#39;ids&#39;.&quot;</span>
+                <span class="sa">f</span><span class="s2">"Unknown as_type: </span><span class="si">{</span><span class="n">as_type</span><span class="si">}</span><span class="s2">, "</span>
+                <span class="s2">"should be 'split' or 'ids'."</span>
             <span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="QSPRTable.iterSplit">
 <a class="viewcode-back" href="../../../../api/qsprpred.data.tables.html#qsprpred.data.QSPRTable.iterSplit">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">iterSplit</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">as_type</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;ids&quot;</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">iterSplit</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">as_type</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"ids"</span>
                   <span class="p">)</span> <span class="o">-&gt;</span> <span class="p">(</span>
             <span class="n">Generator</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="n">pd</span><span class="o">.</span><span class="n">Index</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">Index</span><span class="p">],</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">|</span>
             <span class="n">Generator</span><span class="p">[</span>
                 <span class="nb">tuple</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">],</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">|</span>
             <span class="n">Generator</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span>
                 <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">],</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">|</span>
-            <span class="n">Generator</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="s2">&quot;QSPRTable&quot;</span><span class="p">,</span> <span class="s2">&quot;QSPRTable&quot;</span><span class="p">],</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">]</span>
+            <span class="n">Generator</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="s2">"QSPRTable"</span><span class="p">,</span> <span class="s2">"QSPRTable"</span><span class="p">],</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">]</span>
     <span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Get the split with the given name.</span>
+<span class="w">        </span><span class="sd">"""Get the split with the given name.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            name (str): name of the split</span>
 <span class="sd">        as_type (str): Determines the type of output. Can be one of:</span>
-<span class="sd">            - &quot;ids&quot;: yields train and test indices.</span>
-<span class="sd">            - &quot;numpy&quot;: Yields train and test numpy arrays.</span>
-<span class="sd">            - &quot;pandas&quot;: Yields train and test pandas DataFrames.</span>
-<span class="sd">            - &quot;QSPRTable&quot;: Yields train and test QSPRTable objects.</span>
+<span class="sd">            - "ids": yields train and test indices.</span>
+<span class="sd">            - "numpy": Yields train and test numpy arrays.</span>
+<span class="sd">            - "pandas": Yields train and test pandas DataFrames.</span>
+<span class="sd">            - "QSPRTable": Yields train and test QSPRTable objects.</span>
 
 <span class="sd">        Yields:</span>
-<span class="sd">            tuple[pd.Index, pd.Index]: train and test indices if `as_type` is &quot;ids&quot;</span>
+<span class="sd">            tuple[pd.Index, pd.Index]: train and test indices if `as_type` is "ids"</span>
 <span class="sd">            tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:</span>
 <span class="sd">                train descriptors, train targets, test descriptors, test targets</span>
-<span class="sd">                `as_type` is &quot;numpy&quot;</span>
+<span class="sd">                `as_type` is "numpy"</span>
 <span class="sd">            tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame, pd.DataFrame]:</span>
 <span class="sd">                train descriptors, train targets, test descriptors, test targets</span>
-<span class="sd">                `as_type` is &quot;pandas&quot;</span>
+<span class="sd">                `as_type` is "pandas"</span>
 <span class="sd">            tuple[QSPRTable, QSPRTable]:</span>
-<span class="sd">                train and test QSPRTable objects if `as_type` is &quot;QSPRTable&quot;</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">                train and test QSPRTable objects if `as_type` is "QSPRTable"</span>
+<span class="sd">        """</span>
         <span class="n">split</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">splits</span><span class="p">[</span><span class="n">name</span><span class="p">]</span>
-        <span class="k">if</span> <span class="n">as_type</span> <span class="o">==</span> <span class="s2">&quot;ids&quot;</span><span class="p">:</span>
-            <span class="k">for</span> <span class="n">ids</span> <span class="ow">in</span> <span class="n">split</span><span class="p">[</span><span class="s2">&quot;ids&quot;</span><span class="p">]:</span>
+        <span class="k">if</span> <span class="n">as_type</span> <span class="o">==</span> <span class="s2">"ids"</span><span class="p">:</span>
+            <span class="k">for</span> <span class="n">ids</span> <span class="ow">in</span> <span class="n">split</span><span class="p">[</span><span class="s2">"ids"</span><span class="p">]:</span>
                 <span class="k">yield</span> <span class="n">ids</span>
-        <span class="k">elif</span> <span class="n">as_type</span> <span class="o">==</span> <span class="s2">&quot;numpy&quot;</span><span class="p">:</span>
+        <span class="k">elif</span> <span class="n">as_type</span> <span class="o">==</span> <span class="s2">"numpy"</span><span class="p">:</span>
             <span class="n">X</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">getDescriptors</span><span class="p">()</span>
             <span class="n">y</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">getTargets</span><span class="p">()</span>
-            <span class="k">for</span> <span class="n">ids</span> <span class="ow">in</span> <span class="n">split</span><span class="p">[</span><span class="s2">&quot;ids&quot;</span><span class="p">]:</span>
+            <span class="k">for</span> <span class="n">ids</span> <span class="ow">in</span> <span class="n">split</span><span class="p">[</span><span class="s2">"ids"</span><span class="p">]:</span>
                 <span class="n">train_idx</span><span class="p">,</span> <span class="n">test_idx</span> <span class="o">=</span> <span class="n">ids</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">ids</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
                 <span class="k">yield</span> <span class="p">(</span>
                     <span class="n">X</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">train_idx</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">,</span>
@@ -815,10 +815,10 @@
                     <span class="n">X</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">test_idx</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">,</span>
                     <span class="n">y</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">test_idx</span><span class="p">]</span><span class="o">.</span><span class="n">values</span>
                 <span class="p">)</span>
-        <span class="k">elif</span> <span class="n">as_type</span> <span class="o">==</span> <span class="s2">&quot;pandas&quot;</span><span class="p">:</span>
+        <span class="k">elif</span> <span class="n">as_type</span> <span class="o">==</span> <span class="s2">"pandas"</span><span class="p">:</span>
             <span class="n">X</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">getDescriptors</span><span class="p">()</span>
             <span class="n">y</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">getTargets</span><span class="p">()</span>
-            <span class="k">for</span> <span class="n">ids</span> <span class="ow">in</span> <span class="n">split</span><span class="p">[</span><span class="s2">&quot;ids&quot;</span><span class="p">]:</span>
+            <span class="k">for</span> <span class="n">ids</span> <span class="ow">in</span> <span class="n">split</span><span class="p">[</span><span class="s2">"ids"</span><span class="p">]:</span>
                 <span class="n">train_idx</span><span class="p">,</span> <span class="n">test_idx</span> <span class="o">=</span> <span class="n">ids</span>
                 <span class="k">yield</span> <span class="p">(</span>
                     <span class="n">X</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">train_idx</span><span class="p">],</span>
@@ -826,15 +826,15 @@
                     <span class="n">X</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">test_idx</span><span class="p">],</span>
                     <span class="n">y</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">test_idx</span><span class="p">]</span>
                 <span class="p">)</span>
-        <span class="k">elif</span> <span class="n">as_type</span> <span class="o">==</span> <span class="s2">&quot;QSPRTable&quot;</span><span class="p">:</span>
-            <span class="k">for</span> <span class="n">ids</span> <span class="ow">in</span> <span class="n">split</span><span class="p">[</span><span class="s2">&quot;ids&quot;</span><span class="p">]:</span>
+        <span class="k">elif</span> <span class="n">as_type</span> <span class="o">==</span> <span class="s2">"QSPRTable"</span><span class="p">:</span>
+            <span class="k">for</span> <span class="n">ids</span> <span class="ow">in</span> <span class="n">split</span><span class="p">[</span><span class="s2">"ids"</span><span class="p">]:</span>
                 <span class="n">train</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">getSubset</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">getProperties</span><span class="p">(),</span> <span class="n">ids</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
                 <span class="n">test</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">getSubset</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">getProperties</span><span class="p">(),</span> <span class="n">ids</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
                 <span class="k">yield</span> <span class="n">train</span><span class="p">,</span> <span class="n">test</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-                <span class="sa">f</span><span class="s2">&quot;Unknown as_type: </span><span class="si">{</span><span class="n">as_type</span><span class="si">}</span><span class="s2">, &quot;</span>
-                <span class="s2">&quot;should be &#39;ids&#39;, &#39;numpy&#39;, &#39;pandas&#39; or &#39;QSPRTable&#39;.&quot;</span>
+                <span class="sa">f</span><span class="s2">"Unknown as_type: </span><span class="si">{</span><span class="n">as_type</span><span class="si">}</span><span class="s2">, "</span>
+                <span class="s2">"should be 'ids', 'numpy', 'pandas' or 'QSPRTable'."</span>
             <span class="p">)</span></div>
 
 
@@ -851,7 +851,7 @@
         <span class="kc">None</span><span class="p">,</span>
         <span class="kc">None</span><span class="p">,</span>
     <span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Create folds from Descriptors and Targets. Can be used either for </span>
+<span class="w">        </span><span class="sd">"""Create folds from Descriptors and Targets. Can be used either for </span>
 <span class="sd">        cross-validation, bootstrapping or train-test split.</span>
 
 <span class="sd">        Args:</span>
@@ -861,10 +861,10 @@
 
 <span class="sd">        Yields:</span>
 <span class="sd">            pd.Index, pd.Index: indices of the train and test set</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">split</span><span class="p">,</span> <span class="s2">&quot;dataSet&quot;</span><span class="p">):</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">split</span><span class="p">,</span> <span class="s2">"dataSet"</span><span class="p">):</span>
             <span class="n">split</span><span class="o">.</span><span class="n">setDataSet</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
-        <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">split</span><span class="p">,</span> <span class="s2">&quot;randomState&quot;</span><span class="p">):</span>
+        <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">split</span><span class="p">,</span> <span class="s2">"randomState"</span><span class="p">):</span>
             <span class="k">if</span> <span class="n">split</span><span class="o">.</span><span class="n">randomState</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
                 <span class="n">split</span><span class="o">.</span><span class="n">randomState</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">randomState</span>
         <span class="n">X</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">getDescriptors</span><span class="p">()</span>
@@ -877,8 +877,8 @@
             <span class="k">yield</span> <span class="n">train_idx</span><span class="p">,</span> <span class="n">test_idx</span></div>
 
 
-    <span class="k">def</span><span class="w"> </span><span class="fm">__getitem__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">ids</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="s2">&quot;QSPRTable&quot;</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Get a subset of the data set.</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__getitem__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">ids</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="s2">"QSPRTable"</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Get a subset of the data set.</span>
 
 <span class="sd">        This method is used to get a subset of the data set by providing a list of IDs.</span>
 <span class="sd">        It is the same as calling `getSubset` method for all properties.</span>
@@ -889,7 +889,7 @@
 
 <span class="sd">        Returns:</span>
 <span class="sd">            QSPRTable: subset of the data set</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="c1"># FIXME: setting the random state here is not ideal, this should be done in the</span>
         <span class="c1"># getSubset method</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">getSubset</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">getProperties</span><span class="p">(),</span> <span class="n">ids</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">randomState</span><span class="p">)</span>
@@ -897,11 +897,11 @@
 <div class="viewcode-block" id="QSPRTable.filter">
 <a class="viewcode-back" href="../../../../api/qsprpred.data.tables.html#qsprpred.data.QSPRTable.filter">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">filter</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">table_filters</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Callable</span><span class="p">]):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Filter the data set using the given filters.</span>
+<span class="w">        </span><span class="sd">"""Filter the data set using the given filters.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            table_filters (list[DataFilter]): list of filters to apply</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">for</span> <span class="nb">filter</span> <span class="ow">in</span> <span class="n">table_filters</span><span class="p">:</span>
             <span class="n">ret</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="nb">filter</span><span class="o">.</span><span class="n">transform</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">getDescriptors</span><span class="p">(),</span> <span class="bp">self</span><span class="o">.</span><span class="n">getTargets</span><span class="p">())</span>
             <span class="n">ids</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span>
@@ -914,8 +914,8 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">__setstate__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">state</span><span class="p">):</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">__setstate__</span><span class="p">(</span><span class="n">state</span><span class="p">)</span>
         <span class="k">for</span> <span class="n">split</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">splits</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
-            <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">split</span><span class="p">[</span><span class="s2">&quot;split&quot;</span><span class="p">],</span> <span class="s2">&quot;setDataSet&quot;</span><span class="p">):</span>
-                <span class="n">split</span><span class="p">[</span><span class="s2">&quot;split&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">setDataSet</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span></div>
+            <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">split</span><span class="p">[</span><span class="s2">"split"</span><span class="p">],</span> <span class="s2">"setDataSet"</span><span class="p">):</span>
+                <span class="n">split</span><span class="p">[</span><span class="s2">"split"</span><span class="p">]</span><span class="o">.</span><span class="n">setDataSet</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span></div>
 
 </pre></div>
 

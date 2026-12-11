@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>qsprpred.data.chem.identifiers &mdash; QSPRpred 4.0.0a3 documentation</title>
+  <title>qsprpred.data.chem.identifiers &mdash; QSPRpred 3.3.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=19f00094" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=95c83b7e" />
@@ -16,7 +16,7 @@
   
         <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
         <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-        <script src="../../../../_static/documentation_options.js?v=665135b5"></script>
+        <script src="../../../../_static/documentation_options.js?v=3eb8911e"></script>
         <script src="../../../../_static/doctools.js?v=9a2dae69"></script>
         <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
         <script>
@@ -53,7 +53,7 @@
             QSPRpred
           </a>
               <div class="version">
-                v4.0.0a3
+                v3.3.0
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
@@ -105,46 +105,46 @@
 <div class="viewcode-block" id="ChemIdentifier">
 <a class="viewcode-back" href="../../../../api/qsprpred.data.chem.html#qsprpred.data.chem.identifiers.ChemIdentifier">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">ChemIdentifier</span><span class="p">(</span><span class="n">ABC</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Interface for identifiers of molecules. This should be a simple callable</span>
+<span class="w">    </span><span class="sd">"""Interface for identifiers of molecules. This should be a simple callable</span>
 <span class="sd">    that given a SMILES string returns a unique identifier.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="nd">@abstractmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">smiles</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Get the identifier of the molecule represented by the given SMILES.</span>
+<span class="w">        </span><span class="sd">"""Get the identifier of the molecule represented by the given SMILES.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            smiles (str): input SMILES</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            str: calculated identifier</span>
-<span class="sd">        &quot;&quot;&quot;</span></div>
+<span class="sd">        """</span></div>
 
 
 
 <div class="viewcode-block" id="Identifiable">
 <a class="viewcode-back" href="../../../../api/qsprpred.data.chem.html#qsprpred.data.chem.identifiers.Identifiable">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Identifiable</span><span class="p">(</span><span class="n">ABC</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Interface for objects that use a `ChemIdentifier` to identify duplicate</span>
+<span class="w">    </span><span class="sd">"""Interface for objects that use a `ChemIdentifier` to identify duplicate</span>
 <span class="sd">    molecules.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="nd">@property</span>
     <span class="nd">@abstractmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">identifier</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ChemIdentifier</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Get the identifier used by this instance.</span>
+<span class="w">        </span><span class="sd">"""Get the identifier used by this instance.</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            ChemIdentifier: The identifier used by this instance.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
 <div class="viewcode-block" id="Identifiable.applyIdentifier">
 <a class="viewcode-back" href="../../../../api/qsprpred.data.chem.html#qsprpred.data.chem.identifiers.Identifiable.applyIdentifier">[docs]</a>
     <span class="nd">@abstractmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">applyIdentifier</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">identifier</span><span class="p">:</span> <span class="n">ChemIdentifier</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Apply an identifier to the SMILES in this instance (i.e. remove duplicates).</span>
+<span class="w">        </span><span class="sd">"""Apply an identifier to the SMILES in this instance (i.e. remove duplicates).</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            identifier (ChemIdentifier): The identifier to apply.</span>
-<span class="sd">        &quot;&quot;&quot;</span></div>
+<span class="sd">        """</span></div>
 </div>
 
 
@@ -152,16 +152,16 @@
 <div class="viewcode-block" id="InchiIdentifier">
 <a class="viewcode-back" href="../../../../api/qsprpred.data.chem.html#qsprpred.data.chem.identifiers.InchiIdentifier">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">InchiIdentifier</span><span class="p">(</span><span class="n">ChemIdentifier</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Class for InChI identifiers of molecules.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Class for InChI identifiers of molecules."""</span>
     <span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">smiles</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Get the InChIKey of the molecule represented by the given SMILES.</span>
+<span class="w">        </span><span class="sd">"""Get the InChIKey of the molecule represented by the given SMILES.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            smiles (str): input SMILES</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            str: calculated InChIKey</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="n">Chem</span><span class="o">.</span><span class="n">MolToInchiKey</span><span class="p">(</span><span class="n">Chem</span><span class="o">.</span><span class="n">MolFromSmiles</span><span class="p">(</span><span class="n">smiles</span><span class="p">))</span></div>
 
 
@@ -169,30 +169,30 @@
 <div class="viewcode-block" id="IndexIdentifier">
 <a class="viewcode-back" href="../../../../api/qsprpred.data.chem.html#qsprpred.data.chem.identifiers.IndexIdentifier">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">IndexIdentifier</span><span class="p">(</span><span class="n">ChemIdentifier</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Implementation of a `ChemIdentifier` that returns an index as the identifier.</span>
+<span class="w">    </span><span class="sd">"""Implementation of a `ChemIdentifier` that returns an index as the identifier.</span>
 
 <span class="sd">    Attributes:</span>
 <span class="sd">        index (int): The current index.</span>
 <span class="sd">        zfill (int): The number of digits to zero-fill the index</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">zfill</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">5</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Initialize the index identifier.</span>
+<span class="w">        </span><span class="sd">"""Initialize the index identifier.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            zfill (int): The number of digits to zero-fill the index</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">index</span> <span class="o">=</span> <span class="mi">0</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">zfill</span> <span class="o">=</span> <span class="n">zfill</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">smiles</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Get the index as the molecule identifier.</span>
+<span class="w">        </span><span class="sd">"""Get the index as the molecule identifier.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            smiles (str): input SMILES</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            str: calculated identifier</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">index</span> <span class="o">+=</span> <span class="mi">1</span>
         <span class="k">return</span> <span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">index</span><span class="p">)</span><span class="o">.</span><span class="n">zfill</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">zfill</span><span class="p">)</span></div>
 

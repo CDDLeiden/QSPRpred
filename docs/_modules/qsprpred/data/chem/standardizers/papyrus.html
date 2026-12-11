@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>qsprpred.data.chem.standardizers.papyrus &mdash; QSPRpred 4.0.0a3 documentation</title>
+  <title>qsprpred.data.chem.standardizers.papyrus &mdash; QSPRpred 3.3.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=19f00094" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/sphinx-design.min.css?v=95c83b7e" />
@@ -16,7 +16,7 @@
   
         <script src="../../../../../_static/jquery.js?v=5d32c60e"></script>
         <script src="../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-        <script src="../../../../../_static/documentation_options.js?v=665135b5"></script>
+        <script src="../../../../../_static/documentation_options.js?v=3eb8911e"></script>
         <script src="../../../../../_static/doctools.js?v=9a2dae69"></script>
         <script src="../../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
         <script>
@@ -53,7 +53,7 @@
             QSPRpred
           </a>
               <div class="version">
-                v4.0.0a3
+                v3.3.0
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../../../../search.html" method="get">
@@ -110,7 +110,7 @@
 <div class="viewcode-block" id="PapyrusStandardizer">
 <a class="viewcode-back" href="../../../../../api/qsprpred.data.chem.standardizers.html#qsprpred.data.chem.standardizers.papyrus.PapyrusStandardizer">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">PapyrusStandardizer</span><span class="p">(</span><span class="n">ChemStandardizer</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Papyrus standardizer</span>
+<span class="w">    </span><span class="sd">"""Papyrus standardizer</span>
 
 <span class="sd">    Uses Papyrus (&gt;v05.6) standardization protecol to standardize SMILES.</span>
 
@@ -120,12 +120,12 @@
 
 <span class="sd">    Attributes:</span>
 <span class="sd">        settings (dict): Settings of the standardizer</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">keep_stereo</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
         <span class="n">canonize</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
-        <span class="n">mixture_handling</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">&quot;keep_largest&quot;</span><span class="p">,</span> <span class="s2">&quot;filter&quot;</span><span class="p">,</span> <span class="s2">&quot;keep&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;keep_largest&quot;</span><span class="p">,</span>
+        <span class="n">mixture_handling</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"keep_largest"</span><span class="p">,</span> <span class="s2">"filter"</span><span class="p">,</span> <span class="s2">"keep"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"keep_largest"</span><span class="p">,</span>
         <span class="n">remove_additional_salts</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
         <span class="n">remove_additional_metals</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
         <span class="n">filter_inorganic</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
@@ -139,13 +139,13 @@
         <span class="n">extra_salts</span><span class="p">:</span> <span class="nb">list</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">uncharge</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
     <span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Initialize Papyrus standardizer</span>
+<span class="w">        </span><span class="sd">"""Initialize Papyrus standardizer</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            keep_stereo (bool, optional): Keep stereochemistry.</span>
 <span class="sd">            canonize (bool, optional): Canonicalize SMILES.</span>
-<span class="sd">            mixture_handling (Literal[&quot;keep_largest&quot;, &quot;filter&quot;, &quot;keep&quot;], optional):</span>
-<span class="sd">                How to handle mixtures. Defaults to &quot;keep_largest&quot;.</span>
+<span class="sd">            mixture_handling (Literal["keep_largest", "filter", "keep"], optional):</span>
+<span class="sd">                How to handle mixtures. Defaults to "keep_largest".</span>
 <span class="sd">            remove_additional_salts (bool, optional):</span>
 <span class="sd">                Removes a custom set of fragments if present in the molecule object.</span>
 <span class="sd">            remove_additional_metals (bool, optional):</span>
@@ -171,40 +171,40 @@
 <span class="sd">                Extra salts to consider in addition to the default set</span>
 <span class="sd">                (Papyrus_standardizer.SALTS).</span>
 <span class="sd">            uncharge (bool, optional): Uncharge molecules.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">_settings</span> <span class="o">=</span> <span class="p">{</span>
-            <span class="s2">&quot;keep_stereo&quot;</span><span class="p">:</span> <span class="n">keep_stereo</span><span class="p">,</span>
-            <span class="s2">&quot;canonize&quot;</span><span class="p">:</span> <span class="n">canonize</span><span class="p">,</span>
-            <span class="s2">&quot;remove_additional_salts&quot;</span><span class="p">:</span> <span class="n">remove_additional_salts</span><span class="p">,</span>
-            <span class="s2">&quot;remove_additional_metals&quot;</span><span class="p">:</span> <span class="n">remove_additional_metals</span><span class="p">,</span>
-            <span class="s2">&quot;filter_inorganic&quot;</span><span class="p">:</span> <span class="n">filter_inorganic</span><span class="p">,</span>
-            <span class="s2">&quot;filter_non_small_molecule&quot;</span><span class="p">:</span> <span class="n">filter_non_small_molecule</span><span class="p">,</span>
-            <span class="s2">&quot;canonicalize_tautomer&quot;</span><span class="p">:</span> <span class="n">canonicalize_tautomer</span><span class="p">,</span>
-            <span class="s2">&quot;small_molecule_min_mw&quot;</span><span class="p">:</span> <span class="n">small_molecule_min_mw</span><span class="p">,</span>
-            <span class="s2">&quot;small_molecule_max_mw&quot;</span><span class="p">:</span> <span class="n">small_molecule_max_mw</span><span class="p">,</span>
-            <span class="s2">&quot;tautomer_allow_stereo_removal&quot;</span><span class="p">:</span> <span class="ow">not</span> <span class="n">keep_stereo</span><span class="p">,</span>
-            <span class="s2">&quot;tautomer_max_tautomers&quot;</span><span class="p">:</span> <span class="n">tautomer_max_tautomers</span><span class="p">,</span>
-            <span class="s2">&quot;extra_organic_atoms&quot;</span><span class="p">:</span>
+            <span class="s2">"keep_stereo"</span><span class="p">:</span> <span class="n">keep_stereo</span><span class="p">,</span>
+            <span class="s2">"canonize"</span><span class="p">:</span> <span class="n">canonize</span><span class="p">,</span>
+            <span class="s2">"remove_additional_salts"</span><span class="p">:</span> <span class="n">remove_additional_salts</span><span class="p">,</span>
+            <span class="s2">"remove_additional_metals"</span><span class="p">:</span> <span class="n">remove_additional_metals</span><span class="p">,</span>
+            <span class="s2">"filter_inorganic"</span><span class="p">:</span> <span class="n">filter_inorganic</span><span class="p">,</span>
+            <span class="s2">"filter_non_small_molecule"</span><span class="p">:</span> <span class="n">filter_non_small_molecule</span><span class="p">,</span>
+            <span class="s2">"canonicalize_tautomer"</span><span class="p">:</span> <span class="n">canonicalize_tautomer</span><span class="p">,</span>
+            <span class="s2">"small_molecule_min_mw"</span><span class="p">:</span> <span class="n">small_molecule_min_mw</span><span class="p">,</span>
+            <span class="s2">"small_molecule_max_mw"</span><span class="p">:</span> <span class="n">small_molecule_max_mw</span><span class="p">,</span>
+            <span class="s2">"tautomer_allow_stereo_removal"</span><span class="p">:</span> <span class="ow">not</span> <span class="n">keep_stereo</span><span class="p">,</span>
+            <span class="s2">"tautomer_max_tautomers"</span><span class="p">:</span> <span class="n">tautomer_max_tautomers</span><span class="p">,</span>
+            <span class="s2">"extra_organic_atoms"</span><span class="p">:</span>
                 <span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">extra_organic_atoms</span><span class="p">)</span> <span class="k">if</span> <span class="n">extra_organic_atoms</span> <span class="k">else</span> <span class="p">[]),</span>
-            <span class="s2">&quot;extra_metals&quot;</span><span class="p">:</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">extra_metals</span><span class="p">)</span> <span class="k">if</span> <span class="n">extra_metals</span> <span class="k">else</span> <span class="p">[],</span>
-            <span class="s2">&quot;extra_salts&quot;</span><span class="p">:</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">extra_salts</span><span class="p">)</span> <span class="k">if</span> <span class="n">extra_salts</span> <span class="k">else</span> <span class="p">[],</span>
-            <span class="s2">&quot;mixture_handling&quot;</span><span class="p">:</span> <span class="n">mixture_handling</span><span class="p">,</span>
-            <span class="s2">&quot;uncharge&quot;</span><span class="p">:</span> <span class="n">uncharge</span><span class="p">,</span>
+            <span class="s2">"extra_metals"</span><span class="p">:</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">extra_metals</span><span class="p">)</span> <span class="k">if</span> <span class="n">extra_metals</span> <span class="k">else</span> <span class="p">[],</span>
+            <span class="s2">"extra_salts"</span><span class="p">:</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">extra_salts</span><span class="p">)</span> <span class="k">if</span> <span class="n">extra_salts</span> <span class="k">else</span> <span class="p">[],</span>
+            <span class="s2">"mixture_handling"</span><span class="p">:</span> <span class="n">mixture_handling</span><span class="p">,</span>
+            <span class="s2">"uncharge"</span><span class="p">:</span> <span class="n">uncharge</span><span class="p">,</span>
         <span class="p">}</span>
-        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_settings</span><span class="p">[</span><span class="s2">&quot;extra_organic_atoms&quot;</span><span class="p">]:</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_settings</span><span class="p">[</span><span class="s2">"extra_organic_atoms"</span><span class="p">]:</span>
             <span class="n">Papyrus_standardizer</span><span class="o">.</span><span class="n">ORGANIC_ATOMS</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span>
-                <span class="bp">self</span><span class="o">.</span><span class="n">_settings</span><span class="p">[</span><span class="s2">&quot;extra_organic_atoms&quot;</span><span class="p">]</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_settings</span><span class="p">[</span><span class="s2">"extra_organic_atoms"</span><span class="p">]</span>
             <span class="p">)</span>
-        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_settings</span><span class="p">[</span><span class="s2">&quot;extra_metals&quot;</span><span class="p">]:</span>
-            <span class="n">Papyrus_standardizer</span><span class="o">.</span><span class="n">METALS</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_settings</span><span class="p">[</span><span class="s2">&quot;extra_metals&quot;</span><span class="p">])</span>
-        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_settings</span><span class="p">[</span><span class="s2">&quot;extra_salts&quot;</span><span class="p">]:</span>
-            <span class="n">Papyrus_standardizer</span><span class="o">.</span><span class="n">SALTS</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_settings</span><span class="p">[</span><span class="s2">&quot;extra_salts&quot;</span><span class="p">])</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_settings</span><span class="p">[</span><span class="s2">"extra_metals"</span><span class="p">]:</span>
+            <span class="n">Papyrus_standardizer</span><span class="o">.</span><span class="n">METALS</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_settings</span><span class="p">[</span><span class="s2">"extra_metals"</span><span class="p">])</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_settings</span><span class="p">[</span><span class="s2">"extra_salts"</span><span class="p">]:</span>
+            <span class="n">Papyrus_standardizer</span><span class="o">.</span><span class="n">SALTS</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_settings</span><span class="p">[</span><span class="s2">"extra_salts"</span><span class="p">])</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_fix_errors</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span> <span class="n">mol</span><span class="p">:</span> <span class="n">Chem</span><span class="o">.</span><span class="n">Mol</span><span class="p">,</span> <span class="n">error</span><span class="p">:</span> <span class="n">StandardizationResult</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Chem</span><span class="o">.</span><span class="n">Mol</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Attempts to fix mixture molecules by keeping the largest fragment.</span>
+<span class="w">        </span><span class="sd">"""Attempts to fix mixture molecules by keeping the largest fragment.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            mol (Chem.Mol): RDKit molecule object</span>
@@ -212,10 +212,10 @@
 
 <span class="sd">        Returns:</span>
 <span class="sd">            Chem.Mol | None: Fixed molecule or None if molecule cannot be fixed</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">if</span> <span class="p">(</span>
             <span class="n">error</span> <span class="o">==</span> <span class="n">StandardizationResult</span><span class="o">.</span><span class="n">MIXTURE_MOLECULE</span> <span class="ow">and</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">_settings</span><span class="p">[</span><span class="s2">&quot;mixture_handling&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="s2">&quot;keep_largest&quot;</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_settings</span><span class="p">[</span><span class="s2">"mixture_handling"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"keep_largest"</span>
         <span class="p">):</span>
             <span class="n">mol</span> <span class="o">=</span> <span class="n">FragmentParent</span><span class="p">(</span><span class="n">mol</span><span class="p">)</span>
             <span class="k">return</span> <span class="n">mol</span>
@@ -224,7 +224,7 @@
 <div class="viewcode-block" id="PapyrusStandardizer.convertSMILES">
 <a class="viewcode-back" href="../../../../../api/qsprpred.data.chem.standardizers.html#qsprpred.data.chem.standardizers.papyrus.PapyrusStandardizer.convertSMILES">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">convertSMILES</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">smiles</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">verbose</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Standardize SMILES using Papyrus standardization protocol.</span>
+<span class="w">        </span><span class="sd">"""Standardize SMILES using Papyrus standardization protocol.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            smiles (str): SMILES to be standardized</span>
@@ -234,48 +234,48 @@
 <span class="sd">            tuple[str | None, str]:</span>
 <span class="sd">                a tuple where the first element is the standardized SMILES and the</span>
 <span class="sd">                second element is the original SMILES</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">mol</span> <span class="o">=</span> <span class="n">Chem</span><span class="o">.</span><span class="n">MolFromSmiles</span><span class="p">(</span><span class="n">smiles</span><span class="p">,</span> <span class="n">sanitize</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
         <span class="n">out</span> <span class="o">=</span> <span class="n">Papyrus_standardizer</span><span class="o">.</span><span class="n">standardize</span><span class="p">(</span>
             <span class="n">mol</span><span class="p">,</span>
             <span class="n">return_type</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-            <span class="n">remove_additional_salts</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_settings</span><span class="p">[</span><span class="s2">&quot;remove_additional_salts&quot;</span><span class="p">],</span>
-            <span class="n">remove_additional_metals</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_settings</span><span class="p">[</span><span class="s2">&quot;remove_additional_metals&quot;</span><span class="p">],</span>
+            <span class="n">remove_additional_salts</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_settings</span><span class="p">[</span><span class="s2">"remove_additional_salts"</span><span class="p">],</span>
+            <span class="n">remove_additional_metals</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_settings</span><span class="p">[</span><span class="s2">"remove_additional_metals"</span><span class="p">],</span>
             <span class="n">filter_mixtures</span><span class="o">=</span><span class="p">(</span>
-                <span class="kc">False</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_settings</span><span class="p">[</span><span class="s2">&quot;mixture_handling&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="s2">&quot;keep&quot;</span> <span class="k">else</span> <span class="kc">True</span>
+                <span class="kc">False</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_settings</span><span class="p">[</span><span class="s2">"mixture_handling"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"keep"</span> <span class="k">else</span> <span class="kc">True</span>
             <span class="p">),</span>
-            <span class="n">filter_inorganic</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_settings</span><span class="p">[</span><span class="s2">&quot;filter_inorganic&quot;</span><span class="p">],</span>
-            <span class="n">filter_non_small_molecule</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_settings</span><span class="p">[</span><span class="s2">&quot;filter_non_small_molecule&quot;</span><span class="p">],</span>
-            <span class="n">small_molecule_min_mw</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_settings</span><span class="p">[</span><span class="s2">&quot;small_molecule_min_mw&quot;</span><span class="p">],</span>
-            <span class="n">small_molecule_max_mw</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_settings</span><span class="p">[</span><span class="s2">&quot;small_molecule_max_mw&quot;</span><span class="p">],</span>
-            <span class="n">canonicalize_tautomer</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_settings</span><span class="p">[</span><span class="s2">&quot;canonicalize_tautomer&quot;</span><span class="p">],</span>
-            <span class="n">tautomer_max_tautomers</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_settings</span><span class="p">[</span><span class="s2">&quot;tautomer_max_tautomers&quot;</span><span class="p">],</span>
+            <span class="n">filter_inorganic</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_settings</span><span class="p">[</span><span class="s2">"filter_inorganic"</span><span class="p">],</span>
+            <span class="n">filter_non_small_molecule</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_settings</span><span class="p">[</span><span class="s2">"filter_non_small_molecule"</span><span class="p">],</span>
+            <span class="n">small_molecule_min_mw</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_settings</span><span class="p">[</span><span class="s2">"small_molecule_min_mw"</span><span class="p">],</span>
+            <span class="n">small_molecule_max_mw</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_settings</span><span class="p">[</span><span class="s2">"small_molecule_max_mw"</span><span class="p">],</span>
+            <span class="n">canonicalize_tautomer</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_settings</span><span class="p">[</span><span class="s2">"canonicalize_tautomer"</span><span class="p">],</span>
+            <span class="n">tautomer_max_tautomers</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_settings</span><span class="p">[</span><span class="s2">"tautomer_max_tautomers"</span><span class="p">],</span>
             <span class="n">tautomer_allow_stereo_removal</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span>
-            <span class="n">_settings</span><span class="p">[</span><span class="s2">&quot;tautomer_allow_stereo_removal&quot;</span><span class="p">],</span>
-            <span class="n">uncharge</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_settings</span><span class="p">[</span><span class="s2">&quot;uncharge&quot;</span><span class="p">],</span>
+            <span class="n">_settings</span><span class="p">[</span><span class="s2">"tautomer_allow_stereo_removal"</span><span class="p">],</span>
+            <span class="n">uncharge</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_settings</span><span class="p">[</span><span class="s2">"uncharge"</span><span class="p">],</span>
         <span class="p">)</span>
         <span class="n">results</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">out</span><span class="p">[</span><span class="mi">1</span><span class="p">:])</span>
         <span class="k">if</span> <span class="n">StandardizationResult</span><span class="o">.</span><span class="n">CORRECT_MOLECULE</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">results</span><span class="p">:</span>
             <span class="n">mol</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_fix_errors</span><span class="p">(</span><span class="n">mol</span><span class="p">,</span> <span class="n">results</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
             <span class="k">if</span> <span class="ow">not</span> <span class="n">mol</span><span class="p">:</span>
                 <span class="k">if</span> <span class="n">verbose</span><span class="p">:</span>
-                    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;SMILES rejected&quot;</span><span class="p">,</span> <span class="n">smiles</span><span class="p">)</span>
-                    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\t</span><span class="s2">Cause:&quot;</span><span class="p">,</span> <span class="n">results</span><span class="p">)</span>
+                    <span class="nb">print</span><span class="p">(</span><span class="s2">"SMILES rejected"</span><span class="p">,</span> <span class="n">smiles</span><span class="p">)</span>
+                    <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\t</span><span class="s2">Cause:"</span><span class="p">,</span> <span class="n">results</span><span class="p">)</span>
                 <span class="k">return</span> <span class="kc">None</span>
             <span class="k">else</span><span class="p">:</span>
                 <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">convertSMILES</span><span class="p">(</span>
                     <span class="n">Chem</span><span class="o">.</span><span class="n">MolToSmiles</span><span class="p">(</span>
                         <span class="n">mol</span><span class="p">,</span>
-                        <span class="n">isomericSmiles</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_settings</span><span class="p">[</span><span class="s2">&quot;keep_stereo&quot;</span><span class="p">],</span>
-                        <span class="n">canonical</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_settings</span><span class="p">[</span><span class="s2">&quot;canonize&quot;</span><span class="p">],</span>
+                        <span class="n">isomericSmiles</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_settings</span><span class="p">[</span><span class="s2">"keep_stereo"</span><span class="p">],</span>
+                        <span class="n">canonical</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_settings</span><span class="p">[</span><span class="s2">"canonize"</span><span class="p">],</span>
                     <span class="p">)</span>
                 <span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="k">return</span> <span class="p">(</span>
                 <span class="n">Chem</span><span class="o">.</span><span class="n">MolToSmiles</span><span class="p">(</span>
                     <span class="n">out</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span>
-                    <span class="n">canonical</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_settings</span><span class="p">[</span><span class="s2">&quot;canonize&quot;</span><span class="p">],</span>
-                    <span class="n">isomericSmiles</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_settings</span><span class="p">[</span><span class="s2">&quot;keep_stereo&quot;</span><span class="p">],</span>
+                    <span class="n">canonical</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_settings</span><span class="p">[</span><span class="s2">"canonize"</span><span class="p">],</span>
+                    <span class="n">isomericSmiles</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_settings</span><span class="p">[</span><span class="s2">"keep_stereo"</span><span class="p">],</span>
                 <span class="p">)</span> <span class="k">if</span> <span class="n">out</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">else</span> <span class="kc">None</span>
             <span class="p">)</span></div>
 
@@ -287,32 +287,32 @@
 <div class="viewcode-block" id="PapyrusStandardizer.getID">
 <a class="viewcode-back" href="../../../../../api/qsprpred.data.chem.standardizers.html#qsprpred.data.chem.standardizers.papyrus.PapyrusStandardizer.getID">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">getID</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Get the ID of the standardizer.</span>
+<span class="w">        </span><span class="sd">"""Get the ID of the standardizer.</span>
 
 <span class="sd">        In this case, the ID is based on the settings of the standardizer.</span>
-<span class="sd">        It starts with &#39;PapyrusStandardizer&#39; followed by a tilde and</span>
+<span class="sd">        It starts with 'PapyrusStandardizer' followed by a tilde and</span>
 <span class="sd">        the settings concatenated with a colon.</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            str: ID of the standardizer</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">sorted_keys</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_settings</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span>
-        <span class="k">return</span> <span class="s2">&quot;PapyrusStandardizer~&quot;</span> <span class="o">+</span> <span class="s2">&quot;:&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span>
-            <span class="p">[</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2">=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_settings</span><span class="p">[</span><span class="n">key</span><span class="p">]</span><span class="si">!s}</span><span class="s2">&quot;</span> <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">sorted_keys</span><span class="p">]</span>
+        <span class="k">return</span> <span class="s2">"PapyrusStandardizer~"</span> <span class="o">+</span> <span class="s2">":"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span>
+            <span class="p">[</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2">=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_settings</span><span class="p">[</span><span class="n">key</span><span class="p">]</span><span class="si">!s}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">sorted_keys</span><span class="p">]</span>
         <span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="PapyrusStandardizer.fromSettings">
 <a class="viewcode-back" href="../../../../../api/qsprpred.data.chem.standardizers.html#qsprpred.data.chem.standardizers.papyrus.PapyrusStandardizer.fromSettings">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">fromSettings</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">settings</span><span class="p">:</span> <span class="nb">dict</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">&quot;PapyrusStandardizer&quot;</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Create a Papyrus standardizer from settings.</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">fromSettings</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">settings</span><span class="p">:</span> <span class="nb">dict</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">"PapyrusStandardizer"</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Create a Papyrus standardizer from settings.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            settings (dict): settings of the standardizer</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            PapyrusStandardizer: a Papyrus standardizer</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="n">PapyrusStandardizer</span><span class="p">(</span><span class="o">**</span><span class="n">settings</span><span class="p">)</span></div>
 </div>
 

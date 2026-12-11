@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>qsprpred.data.chem.standardizers.chembl &mdash; QSPRpred 4.0.0a3 documentation</title>
+  <title>qsprpred.data.chem.standardizers.chembl &mdash; QSPRpred 3.3.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=19f00094" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/sphinx-design.min.css?v=95c83b7e" />
@@ -16,7 +16,7 @@
   
         <script src="../../../../../_static/jquery.js?v=5d32c60e"></script>
         <script src="../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-        <script src="../../../../../_static/documentation_options.js?v=665135b5"></script>
+        <script src="../../../../../_static/documentation_options.js?v=3eb8911e"></script>
         <script src="../../../../../_static/doctools.js?v=9a2dae69"></script>
         <script src="../../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
         <script>
@@ -53,7 +53,7 @@
             QSPRpred
           </a>
               <div class="version">
-                v4.0.0a3
+                v3.3.0
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../../../../search.html" method="get">
@@ -110,7 +110,7 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">chembl_smi_standardizer</span><span class="p">(</span>
     <span class="n">smi</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">isomeric_smiles</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span> <span class="n">sanitize</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Standardize SMILES using ChEMBL standardizer.</span>
+<span class="w">    </span><span class="sd">"""Standardize SMILES using ChEMBL standardizer.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        smi (str): SMILES string to be standardized.</span>
@@ -120,11 +120,11 @@
 
 <span class="sd">    Returns:</span>
 <span class="sd">        (str): standardized SMILES string or `None` if standardization failed.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">try</span><span class="p">:</span>
         <span class="n">mol</span> <span class="o">=</span> <span class="n">Chem</span><span class="o">.</span><span class="n">MolFromSmiles</span><span class="p">(</span><span class="n">smi</span><span class="p">)</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">mol</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Failed to parse SMILES: </span><span class="si">{</span><span class="n">smi</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Failed to parse SMILES: </span><span class="si">{</span><span class="n">smi</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
         <span class="n">standard_mol</span> <span class="o">=</span> <span class="n">chembl_stand</span><span class="o">.</span><span class="n">standardize_mol</span><span class="p">(</span><span class="n">mol</span><span class="p">,</span> <span class="n">sanitize</span><span class="o">=</span><span class="n">sanitize</span><span class="p">)</span>
         <span class="n">standard_smiles</span> <span class="o">=</span> <span class="n">Chem</span><span class="o">.</span><span class="n">MolToSmiles</span><span class="p">(</span>
             <span class="n">standard_mol</span><span class="p">,</span>
@@ -134,7 +134,7 @@
         <span class="p">)</span>
         <span class="k">return</span> <span class="n">standard_smiles</span>
     <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">exp</span><span class="p">:</span>  <span class="c1"># E722</span>
-        <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Could not standardize SMILES: </span><span class="si">{</span><span class="n">smi</span><span class="si">}</span><span class="s2"> due to: </span><span class="si">{</span><span class="n">exp</span><span class="si">}</span><span class="s2">.&quot;</span><span class="p">)</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Could not standardize SMILES: </span><span class="si">{</span><span class="n">smi</span><span class="si">}</span><span class="s2"> due to: </span><span class="si">{</span><span class="n">exp</span><span class="si">}</span><span class="s2">."</span><span class="p">)</span>
         <span class="k">return</span> <span class="kc">None</span></div>
 
 
@@ -142,37 +142,37 @@
 <div class="viewcode-block" id="ChemblStandardizer">
 <a class="viewcode-back" href="../../../../../api/qsprpred.data.chem.standardizers.html#qsprpred.data.chem.standardizers.chembl.ChemblStandardizer">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">ChemblStandardizer</span><span class="p">(</span><span class="n">ChemStandardizer</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Standardizer using the ChEMBL standardizer.</span>
+<span class="w">    </span><span class="sd">"""Standardizer using the ChEMBL standardizer.</span>
 
 <span class="sd">    Attributes:</span>
 <span class="sd">        isomericSmiles (bool): return the isomeric smiles.</span>
 <span class="sd">        sanitize (bool): sanitize SMILES before standardization.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">isomeric_smiles</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
         <span class="n">sanitize</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
     <span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Initialize the ChEMBL standardizer.</span>
+<span class="w">        </span><span class="sd">"""Initialize the ChEMBL standardizer.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            isomeric_smiles (bool): return the isomeric smiles. Defaults to True.</span>
 <span class="sd">            sanitize (bool): sanitize SMILES before standardization. Defaults to True.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">isomericSmiles</span> <span class="o">=</span> <span class="n">isomeric_smiles</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">sanitize</span> <span class="o">=</span> <span class="n">sanitize</span>
 
 <div class="viewcode-block" id="ChemblStandardizer.convertSMILES">
 <a class="viewcode-back" href="../../../../../api/qsprpred.data.chem.standardizers.html#qsprpred.data.chem.standardizers.chembl.ChemblStandardizer.convertSMILES">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">convertSMILES</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">smiles</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Standardize SMILES using the ChEMBL standardizer.</span>
+<span class="w">        </span><span class="sd">"""Standardize SMILES using the ChEMBL standardizer.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            smiles (str): SMILES to be standardized</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            (str): standardized SMILES string or `None` if standardization failed.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="n">chembl_smi_standardizer</span><span class="p">(</span>
             <span class="n">smiles</span><span class="p">,</span> <span class="n">isomeric_smiles</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">isomericSmiles</span><span class="p">,</span> <span class="n">sanitize</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">sanitize</span>
         <span class="p">)</span></div>
@@ -181,43 +181,43 @@
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">settings</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
         <span class="k">return</span> <span class="p">{</span>
-            <span class="s2">&quot;isomeric_smiles&quot;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">isomericSmiles</span><span class="p">,</span>
-            <span class="s2">&quot;sanitize&quot;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">sanitize</span><span class="p">,</span>
+            <span class="s2">"isomeric_smiles"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">isomericSmiles</span><span class="p">,</span>
+            <span class="s2">"sanitize"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">sanitize</span><span class="p">,</span>
         <span class="p">}</span>
 
 <div class="viewcode-block" id="ChemblStandardizer.getID">
 <a class="viewcode-back" href="../../../../../api/qsprpred.data.chem.standardizers.html#qsprpred.data.chem.standardizers.chembl.ChemblStandardizer.getID">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">getID</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return the unique identifier of the standardizer.</span>
+<span class="w">        </span><span class="sd">"""Return the unique identifier of the standardizer.</span>
 
-<span class="sd">        In this case, the identifier starts with &quot;ChEMBLStandardizer&quot; followed by</span>
-<span class="sd">        the settings of the standardizer concatenated with &quot;~&quot;.</span>
+<span class="sd">        In this case, the identifier starts with "ChEMBLStandardizer" followed by</span>
+<span class="sd">        the settings of the standardizer concatenated with "~".</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            (str): unique identifier of the standardizer</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="p">(</span>
-            <span class="s2">&quot;ChEMBLStandardizer&quot;</span>
-            <span class="sa">f</span><span class="s2">&quot;~isomeric_smiles=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">isomericSmiles</span><span class="si">}</span><span class="s2">&quot;</span>
-            <span class="sa">f</span><span class="s2">&quot;~sanitize=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">sanitize</span><span class="si">}</span><span class="s2">&quot;</span>
+            <span class="s2">"ChEMBLStandardizer"</span>
+            <span class="sa">f</span><span class="s2">"~isomeric_smiles=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">isomericSmiles</span><span class="si">}</span><span class="s2">"</span>
+            <span class="sa">f</span><span class="s2">"~sanitize=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">sanitize</span><span class="si">}</span><span class="s2">"</span>
         <span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="ChemblStandardizer.fromSettings">
 <a class="viewcode-back" href="../../../../../api/qsprpred.data.chem.standardizers.html#qsprpred.data.chem.standardizers.chembl.ChemblStandardizer.fromSettings">[docs]</a>
     <span class="nd">@classmethod</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">fromSettings</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">settings</span><span class="p">:</span> <span class="nb">dict</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">&quot;ChemblStandardizer&quot;</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Create a standardizer from settings.</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">fromSettings</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">settings</span><span class="p">:</span> <span class="nb">dict</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">"ChemblStandardizer"</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Create a standardizer from settings.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            settings (dict): Settings of the standardizer</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            (ChemblStandardizer): The standardizer created from settings</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">cls</span><span class="p">(</span>
-            <span class="n">isomeric_smiles</span><span class="o">=</span><span class="n">settings</span><span class="p">[</span><span class="s2">&quot;isomeric_smiles&quot;</span><span class="p">],</span>
-            <span class="n">sanitize</span><span class="o">=</span><span class="n">settings</span><span class="p">[</span><span class="s2">&quot;sanitize&quot;</span><span class="p">],</span>
+            <span class="n">isomeric_smiles</span><span class="o">=</span><span class="n">settings</span><span class="p">[</span><span class="s2">"isomeric_smiles"</span><span class="p">],</span>
+            <span class="n">sanitize</span><span class="o">=</span><span class="n">settings</span><span class="p">[</span><span class="s2">"sanitize"</span><span class="p">],</span>
         <span class="p">)</span></div>
 </div>
 

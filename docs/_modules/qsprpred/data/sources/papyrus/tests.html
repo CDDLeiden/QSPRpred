@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>qsprpred.data.sources.papyrus.tests &mdash; QSPRpred 4.0.0a3 documentation</title>
+  <title>qsprpred.data.sources.papyrus.tests &mdash; QSPRpred 3.3.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=19f00094" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/sphinx-design.min.css?v=95c83b7e" />
@@ -16,7 +16,7 @@
   
         <script src="../../../../../_static/jquery.js?v=5d32c60e"></script>
         <script src="../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-        <script src="../../../../../_static/documentation_options.js?v=665135b5"></script>
+        <script src="../../../../../_static/documentation_options.js?v=3eb8911e"></script>
         <script src="../../../../../_static/doctools.js?v=9a2dae69"></script>
         <script src="../../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
         <script>
@@ -53,7 +53,7 @@
             QSPRpred
           </a>
               <div class="version">
-                v4.0.0a3
+                v3.3.0
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../../../../search.html" method="get">
@@ -118,11 +118,11 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">test_papyrus_source</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="n">data_dir</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">generatedDataPath</span>
         <span class="n">acc_keys</span> <span class="o">=</span> <span class="p">[</span>
-            <span class="s2">&quot;P29274&quot;</span><span class="p">,</span>  <span class="c1"># A2A</span>
+            <span class="s2">"P29274"</span><span class="p">,</span>  <span class="c1"># A2A</span>
         <span class="p">]</span>  <span class="c1"># Adenosine receptor A2A (https://www.uniprot.org/uniprotkb/P29274/entry)</span>
-        <span class="n">dataset_name</span> <span class="o">=</span> <span class="s2">&quot;A2A_LIGANDS&quot;</span>  <span class="c1"># name of the file to be generated</span>
-        <span class="n">quality</span> <span class="o">=</span> <span class="s2">&quot;high&quot;</span>  <span class="c1"># choose minimum quality from {&quot;high&quot;, &quot;medium&quot;, &quot;low&quot;}</span>
-        <span class="n">papyrus_version</span> <span class="o">=</span> <span class="s2">&quot;05.6&quot;</span>  <span class="c1"># Papyrus database version</span>
+        <span class="n">dataset_name</span> <span class="o">=</span> <span class="s2">"A2A_LIGANDS"</span>  <span class="c1"># name of the file to be generated</span>
+        <span class="n">quality</span> <span class="o">=</span> <span class="s2">"high"</span>  <span class="c1"># choose minimum quality from {"high", "medium", "low"}</span>
+        <span class="n">papyrus_version</span> <span class="o">=</span> <span class="s2">"05.6"</span>  <span class="c1"># Papyrus database version</span>
 
         <span class="n">papyrus</span> <span class="o">=</span> <span class="n">Papyrus</span><span class="p">(</span>
             <span class="n">data_dir</span><span class="o">=</span><span class="n">data_dir</span><span class="p">,</span>
