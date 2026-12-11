@@ -14,6 +14,7 @@ from qsprpred.models.assessment.methods import Assessor
 from ..data.processing.feature_filters import LowVarianceFilter
 from ..models.scikit_learn import SklearnModel
 from ..plotting.classification import ConfusionMatrixPlot, MetricsPlot, ROCPlot
+from ..plotting.grid_visualizers import smiles_to_grid
 from ..plotting.regression import CorrelationPlot, WilliamsPlot
 from ..tasks import TargetTasks
 from ..utils.testing.base import QSPRTestCase
@@ -285,3 +286,22 @@ class ConfusionMatrixPlotTest(PlottingTest):
             os.path.
             exists(f"{model.outPrefix}_CL_test_0_confusion_matrix.png")
         )
+
+
+class GridVisualizerTest(QSPRTestCase):
+    """Test drawing molecules in a grid."""
+
+    def testMaxMols(self):
+        """Test that large grids are capped at `max_mols` molecules."""
+        smiles = ["c1ccncc1"] * 1000
+
+        def draw(mols, *args, **kwargs):
+            return mols
+
+        self.assertEqual(len(smiles_to_grid(smiles, impl=draw)), 100)
+        self.assertEqual(len(smiles_to_grid(smiles, impl=draw, max_mols=10)), 10)
+        self.assertEqual(
+            len(smiles_to_grid(smiles, impl=draw, max_mols=None)), len(smiles)
+        )
+        # the default grid cannot render this many molecules without the cap
+        self.assertIsNotNone(smiles_to_grid(smiles))
