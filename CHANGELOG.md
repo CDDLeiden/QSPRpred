@@ -60,6 +60,9 @@ From v3.2.1 to v4.0.0
   [data splitting tutorial](./tutorials/basics/data/data_splitting.ipynb).
 - Option was added to `ManualSplit` that makes it possible to return multiple splits. 
   Is used when `splitprop` is list.
+- `DataFrameDescriptorSet` now accepts data sets in which several molecules share a
+  joining key, such as the targets in a proteochemometric data set, and gives them the
+  same descriptors. The keys of the descriptor data frame itself must still be unique.
 
 ## New Features
 
@@ -101,6 +104,10 @@ From v3.2.1 to v4.0.0
   single-task regression. Install its dependencies with the `randomnets` extra
   (`pip install qsprpred[randomnets]`) and the `randomnets` package itself from GitHub
   (`pip install git+https://github.com/EBjerrum/RandomNets.git`), as it is not on PyPI.
+- A new network `HiddenSizesFullyConnected`
+  (`qsprpred.extra.gpu.models.neural_network`) was added for use with `DNNModel`. It
+  takes the width of every hidden layer as a list through `hidden_sizes`, e.g.
+  `[4000, 2000, 1000]`, instead of the fixed two or three layers of `STFullyConnected`.
 
 ## Removed Features
 

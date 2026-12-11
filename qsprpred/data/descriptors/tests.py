@@ -1,10 +1,12 @@
 import numpy as np
+import pandas as pd
 from parameterized import parameterized
 from rdkit.Chem import Descriptors
 from sklearn.ensemble import RandomForestClassifier
 
 from .fingerprints import MorganFP
 from .sets import (
+    DataFrameDescriptorSet,
     DrugExPhyschem,
     PredictorDesc,
     RDKitDescs,
@@ -158,6 +160,20 @@ class TestDescriptorSets(DataSetsPathMixIn, QSPRTestCase):
         self.assertEqual(self.dataset.getDescriptors().shape, (len(self.dataset), 128))
         self.assertTrue(self.dataset.getDescriptors().any().any())
         self.assertTrue(self.dataset.getDescriptors().any().sum() > 1)
+
+    def testDataFrameRepeatedKeys(self):
+        """Test that molecules sharing a joining key get the same descriptors."""
+        df = pd.DataFrame({"TARGET": ["T1", "T2"], "d1": [1.0, 2.0], "d2": [3.0, 4.0]})
+        desc_set = DataFrameDescriptorSet(df, joining_cols=["TARGET"])
+        targets = ["T1", "T2", "T1", "T1", "T2"]
+        values = desc_set.getDescriptors([], {"TARGET": targets})
+        expected = np.array([[1.0, 3.0] if t == "T1" else [2.0, 4.0] for t in targets])
+        np.testing.assert_array_equal(values, expected)
+        # keys in the descriptor frame itself must still be unique
+        df_dup = pd.DataFrame({"TARGET": ["T1", "T1"], "d1": [1.0, 2.0]})
+        desc_set = DataFrameDescriptorSet(df_dup, joining_cols=["TARGET"])
+        with self.assertRaises(pd.errors.MergeError):
+            desc_set.getDescriptors([], {"TARGET": targets})
 
     def testTanimotoDistances(self):
         """Test the Tanimoto distances descriptor calculator, which calculates the

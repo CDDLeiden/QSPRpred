@@ -307,7 +307,8 @@ class DataFrameDescriptorSet(DescriptorSet):
             joining_cols:
                 list of columns to use as joining index,
                 properties of the same name must exist in the data set
-                this descriptor is added to
+                this descriptor is added to; several molecules in that data set
+                may share a key, but the keys in `df` must be unique
             suffix:
                 suffix to add to the descriptor name
             source_is_multi_index:
@@ -380,11 +381,13 @@ class DataFrameDescriptorSet(DescriptorSet):
             ret = pd.DataFrame(index=pd.Index(props[self.idProp], name=self.idProp))
         ret = ret.join(
             # join in our descriptors
-            # each molecule gets the correct descriptors from the data frame
+            # each molecule gets the correct descriptors from the data frame,
+            # rows that share a key (e.g. the same target in a PCM data set) get
+            # the same descriptors, but the keys of the descriptor frame must be unique
             self._df,
             how="left",
             on=index_cols,
-            validate="one_to_one",
+            validate="many_to_one",
         )
         # ret is in the same order as the input mols, so we can just return the values
         return ret[self.descriptors].values
