@@ -14,6 +14,22 @@ from papyrus_scripts.reader import read_papyrus
 from qsprpred.logs import logger
 
 
+def to_pandas(data) -> pd.DataFrame:
+    """Convert a data frame returned by `papyrus_scripts` to pandas.
+
+    Newer versions of `papyrus_scripts` return polars data frames.
+
+    Args:
+        data (pd.DataFrame | polars.DataFrame): data frame to convert
+
+    Returns:
+        pd.DataFrame: the data as a pandas data frame
+    """
+    if isinstance(data, pd.DataFrame):
+        return data
+    return data.to_pandas()
+
+
 def papyrus_filter(
     version: str,
     acc_key: list[str],
@@ -72,7 +88,7 @@ def papyrus_filter(
     logger.info("Initialized filters.")
 
     # filter data per chunk
-    filtered_data = consume_chunks(generator=filter3)
+    filtered_data = to_pandas(consume_chunks(generator=filter3))
     logger.info(f"Number of compounds:{filtered_data.shape[0]}")
 
     # filter out duplicate InChiKeys

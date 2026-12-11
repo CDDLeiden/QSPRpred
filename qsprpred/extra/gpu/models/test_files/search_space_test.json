@@ -7,5 +7,7 @@
          "neurons_hx" : ["int", 50, 200],
          "extra_layer": ["categorical", [true, false]]}, "bayes"],
 ["MoleculeModel", {"hidden_size": [50, 200]}, "grid"],
-["MoleculeModel", {"hidden_size": ["int", 50, 200]}, "bayes"]
+["MoleculeModel", {"hidden_size": ["int", 50, 200]}, "bayes"],
+["Randomnets", {"dim": [16, 32]}, "grid"],
+["Randomnets", {"dim": ["int", 16, 32]}, "bayes"]
 ]

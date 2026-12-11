@@ -96,6 +96,11 @@ From v3.2.1 to v4.0.0
   way conformers and protomers of compounds can be saved alongside canonical representations. Descriptors can also be
   calculated for these representations as well, but the currently available models do not support this kind of input,
   yet. Therefore, a custom `QSPRModel` needs to be derived or the existing ones adjusted.
+- A new model `Randomnets` (`qsprpred.extra.gpu.models.randomnets`) was added. It wraps
+  the [RandomNets](https://github.com/EBjerrum/RandomNets) implicit ensemble network for
+  single-task regression. Install its dependencies with the `randomnets` extra
+  (`pip install qsprpred[randomnets]`) and the `randomnets` package itself from GitHub
+  (`pip install git+https://github.com/EBjerrum/RandomNets.git`), as it is not on PyPI.
 
 ## Removed Features
 

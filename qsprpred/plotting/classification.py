@@ -1,5 +1,6 @@
 """Plotting functions for classification models."""
 
+import inspect
 import os.path
 from abc import ABC
 from copy import deepcopy
@@ -28,6 +29,10 @@ from ..models.assessment.metrics.classification import CalibrationError
 from ..models.model import QSPRModel
 from ..plotting.base_plot import ModelPlot
 from ..tasks import ModelTasks
+
+_ROC_FROM_PREDICTIONS_PARAMS = inspect.signature(
+    RocCurveDisplay.from_predictions
+).parameters
 
 
 class ClassifierPlot(ModelPlot, ABC):
@@ -313,13 +318,16 @@ class ROCPlot(ClassifierPlot):
             y_pred = y_pred[~missing]
             y_true = y_true[~missing]
             # do plotting
+            line_kwargs = {"alpha": 0.3, "lw": 1}
+            # scikit-learn >= 1.8 takes line options via `curve_kwargs` only
+            if "curve_kwargs" in _ROC_FROM_PREDICTIONS_PARAMS:
+                line_kwargs = {"curve_kwargs": line_kwargs}
             viz = RocCurveDisplay.from_predictions(
                 y_true,
                 y_pred,
                 name="ROC fold {}".format(fold + 1),
-                alpha=0.3,
-                lw=1,
                 ax=ax,
+                **line_kwargs,
             )
             interp_tpr = np.interp(mean_fpr, viz.fpr, viz.tpr)
             interp_tpr[0] = 0.0
