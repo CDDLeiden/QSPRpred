@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>qsprpred.models.assessment.metrics.base &mdash; QSPRpred 4.0.0a3.dev45+gdda37a341 documentation</title>
+  <title>qsprpred.models.assessment.metrics.base &mdash; QSPRpred 4.0.0a4.dev11+g21e769c4b documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=19f00094" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/sphinx-design.min.css?v=95c83b7e" />
@@ -16,7 +16,7 @@
   
         <script src="../../../../../_static/jquery.js?v=5d32c60e"></script>
         <script src="../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-        <script src="../../../../../_static/documentation_options.js?v=62314bab"></script>
+        <script src="../../../../../_static/documentation_options.js?v=93e96b13"></script>
         <script src="../../../../../_static/doctools.js?v=9a2dae69"></script>
         <script src="../../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
         <script>
@@ -53,7 +53,7 @@
             QSPRpred
           </a>
               <div class="version">
-                v4.0.0a3.dev45+gdda37a341
+                v4.0.0a4.dev11+g21e769c4b
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../../../../search.html" method="get">
@@ -105,16 +105,16 @@
 <div class="viewcode-block" id="Metric">
 <a class="viewcode-back" href="../../../../../api/qsprpred.models.assessment.metrics.html#qsprpred.models.assessment.metrics.base.Metric">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Metric</span><span class="p">(</span><span class="n">ABC</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Abstract class for scoring functions.</span>
+<span class="w">    </span><span class="sd">"""Abstract class for scoring functions.</span>
 
 <span class="sd">    Attributes:</span>
 <span class="sd">        name (str): Name of the scoring function.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="nd">@abstractmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span> <span class="n">y_true</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">y_pred</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="nb">list</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the score.</span>
+<span class="w">        </span><span class="sd">"""Calculate the score.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            y_true (np.ndarray): True values. Must be of shape (n_samples, n_targets)</span>
@@ -125,10 +125,10 @@
 
 <span class="sd">        Returns:</span>
 <span class="sd">            float: Score of the predictions.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return the name of the scorer.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Return the name of the scorer."""</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">name</span></div>
 
 </pre></div>

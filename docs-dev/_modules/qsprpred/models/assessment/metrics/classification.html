@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>qsprpred.models.assessment.metrics.classification &mdash; QSPRpred 4.0.0a3.dev45+gdda37a341 documentation</title>
+  <title>qsprpred.models.assessment.metrics.classification &mdash; QSPRpred 4.0.0a4.dev11+g21e769c4b documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=19f00094" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/sphinx-design.min.css?v=95c83b7e" />
@@ -16,7 +16,7 @@
   
         <script src="../../../../../_static/jquery.js?v=5d32c60e"></script>
         <script src="../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-        <script src="../../../../../_static/documentation_options.js?v=62314bab"></script>
+        <script src="../../../../../_static/documentation_options.js?v=93e96b13"></script>
         <script src="../../../../../_static/doctools.js?v=9a2dae69"></script>
         <script src="../../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
         <script>
@@ -53,7 +53,7 @@
             QSPRpred
           </a>
               <div class="version">
-                v4.0.0a3.dev45+gdda37a341
+                v4.0.0a4.dev11+g21e769c4b
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../../../../search.html" method="get">
@@ -111,7 +111,7 @@
 <div class="viewcode-block" id="CalibrationError">
 <a class="viewcode-back" href="../../../../../api/qsprpred.models.assessment.metrics.html#qsprpred.models.assessment.metrics.classification.CalibrationError">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">CalibrationError</span><span class="p">(</span><span class="n">Metric</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Compute the calibration error of a classifier.</span>
+<span class="w">    </span><span class="sd">"""Compute the calibration error of a classifier.</span>
 
 <span class="sd">    ECE is defined as the expected difference between the predicted probability</span>
 <span class="sd">    and the observed frequency in each bin. The lower the ECE, the more</span>
@@ -122,20 +122,20 @@
 
 <span class="sd">    Attributes:</span>
 <span class="sd">        name (str): Name of the scoring function (calibration_error).</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">n_bins</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">10</span><span class="p">,</span> <span class="n">norm</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;L1&quot;</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Initialize the calibration error scorer.</span>
+<span class="sd">    """</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">n_bins</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">10</span><span class="p">,</span> <span class="n">norm</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"L1"</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Initialize the calibration error scorer.</span>
 
-<span class="sd">        If `norm` is &#39;L1&#39;, the expected calibration error is returned (ECE).</span>
-<span class="sd">        If `norm` is &#39;L2&#39;, the root-mean-square calibration error is returned (RMSCE).</span>
-<span class="sd">        If `norm` is &#39;infinity&#39;, the maximum calibration error is returned (MCE).</span>
+<span class="sd">        If `norm` is 'L1', the expected calibration error is returned (ECE).</span>
+<span class="sd">        If `norm` is 'L2', the root-mean-square calibration error is returned (RMSCE).</span>
+<span class="sd">        If `norm` is 'infinity', the maximum calibration error is returned (MCE).</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            n_bins (int): Number of bins to use for calibration.</span>
 <span class="sd">                A bigger bin number requires more data. Defaults to 10.</span>
 <span class="sd">            norm (str): The norm to use for the calibration error.</span>
-<span class="sd">                Can be &#39;L1&#39; or &#39;L2&#39; or &#39;infinity&#39;. Defaults to &#39;L1&#39;.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">                Can be 'L1' or 'L2' or 'infinity'. Defaults to 'L1'.</span>
+<span class="sd">        """</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">n_bins</span> <span class="o">=</span> <span class="n">n_bins</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">norm</span> <span class="o">=</span> <span class="n">norm</span>
 
@@ -144,7 +144,7 @@
         <span class="n">y_true</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">,</span>
         <span class="n">y_pred</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">],</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Compute the calibration error of a classifier.</span>
+<span class="w">        </span><span class="sd">"""Compute the calibration error of a classifier.</span>
 
 <span class="sd">        Referece: Guo et al. (2017) On Calibration of Modern Neural Networks.</span>
 <span class="sd">        https://arxiv.org/abs/1706.04599</span>
@@ -157,18 +157,18 @@
 
 <span class="sd">        Returns:</span>
 <span class="sd">            float: The calibration error.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="c1"># Check if y_pred is a list of arrays of length 1</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">y_pred</span><span class="p">,</span> <span class="nb">list</span><span class="p">):</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;y_pred must be a list of 2D arrays.&quot;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"y_pred must be a list of 2D arrays."</span><span class="p">)</span>
         <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">y_pred</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Multi-task predictions are not supported.&quot;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Multi-task predictions are not supported."</span><span class="p">)</span>
 
         <span class="c1"># TODO: support multi-task predictions</span>
         <span class="c1"># Convert y_pred from list to a 2D array</span>
         <span class="n">y_pred</span> <span class="o">=</span> <span class="n">y_pred</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
 
-        <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">y_true</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_bins</span><span class="p">,</span> <span class="s2">&quot;Number of samples must be at least n_bins.&quot;</span>
+        <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">y_true</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_bins</span><span class="p">,</span> <span class="s2">"Number of samples must be at least n_bins."</span>
 
         <span class="c1"># Get the highest probability and the predicted class</span>
         <span class="n">y_pred_max</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">y_pred</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
@@ -191,49 +191,49 @@
             <span class="n">mean_prob</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">bin_y_pred_max</span><span class="p">)</span>
             <span class="n">accuracy</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">bin_y_true</span> <span class="o">==</span> <span class="n">bin_y_pred_class</span><span class="p">)</span>
             <span class="c1"># Compute the calibration error for the bin based on the norm</span>
-            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">norm</span> <span class="o">==</span> <span class="s2">&quot;L1&quot;</span><span class="p">:</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">norm</span> <span class="o">==</span> <span class="s2">"L1"</span><span class="p">:</span>
                 <span class="n">calibration_error</span> <span class="o">+=</span> <span class="p">(</span>
                     <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">mean_prob</span> <span class="o">-</span> <span class="n">accuracy</span><span class="p">)</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">bin_y_true</span><span class="p">)</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">y_true</span><span class="p">)</span>
                 <span class="p">)</span>
-            <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">norm</span> <span class="o">==</span> <span class="s2">&quot;L2&quot;</span><span class="p">:</span>
+            <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">norm</span> <span class="o">==</span> <span class="s2">"L2"</span><span class="p">:</span>
                 <span class="n">calibration_error</span> <span class="o">+=</span> <span class="p">(</span>
                     <span class="n">np</span><span class="o">.</span><span class="n">square</span><span class="p">(</span><span class="n">mean_prob</span> <span class="o">-</span> <span class="n">accuracy</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">bin_y_true</span><span class="p">)</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">y_true</span><span class="p">)</span>
                 <span class="p">)</span>
-            <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">norm</span> <span class="o">==</span> <span class="s2">&quot;infinity&quot;</span><span class="p">:</span>
+            <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">norm</span> <span class="o">==</span> <span class="s2">"infinity"</span><span class="p">:</span>
                 <span class="n">calibration_error</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">calibration_error</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">mean_prob</span> <span class="o">-</span> <span class="n">accuracy</span><span class="p">))</span>
             <span class="k">else</span><span class="p">:</span>
-                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Unknown norm </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">norm</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">norm</span> <span class="o">==</span> <span class="s2">&quot;L2&quot;</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Unknown norm </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">norm</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">norm</span> <span class="o">==</span> <span class="s2">"L2"</span><span class="p">:</span>
             <span class="n">calibration_error</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">calibration_error</span><span class="p">)</span>
 
         <span class="k">return</span> <span class="n">calibration_error</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return the name of the scorer.&quot;&quot;&quot;</span>
-        <span class="k">return</span> <span class="s2">&quot;calibration_error&quot;</span></div>
+<span class="w">        </span><span class="sd">"""Return the name of the scorer."""</span>
+        <span class="k">return</span> <span class="s2">"calibration_error"</span></div>
 
 
 
 <div class="viewcode-block" id="BEDROC">
 <a class="viewcode-back" href="../../../../../api/qsprpred.models.assessment.metrics.html#qsprpred.models.assessment.metrics.classification.BEDROC">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">BEDROC</span><span class="p">(</span><span class="n">Metric</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Calculate the Boltzmann-enhanced discrimination of ROC (BEDROC).</span>
+<span class="w">    </span><span class="sd">"""Calculate the Boltzmann-enhanced discrimination of ROC (BEDROC).</span>
 
 <span class="sd">    Reference: Truchon and Bayly, J. Chem. Inf. Model. 2007 47 (2), 488-508. DOI: 10.1021/ci600426e</span>
 
 <span class="sd">    Attributes:</span>
 <span class="sd">        name (str): Name of the scoring function (bedroc).</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">alpha</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">20</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Initialize the BEDROC scorer.</span>
+<span class="w">        </span><span class="sd">"""Initialize the BEDROC scorer.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            alpha (float): Weighting parameter (default: 20)</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">alpha</span> <span class="o">=</span> <span class="n">alpha</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">y_true</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">,</span> <span class="n">y_pred</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the BEDROC score.</span>
+<span class="w">        </span><span class="sd">"""Calculate the BEDROC score.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            y_true (np.array): Ground truth (correct) labels. 1d array.</span>
@@ -243,7 +243,7 @@
 
 <span class="sd">        Returns:</span>
 <span class="sd">            float: The BEDROC score.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">y_pred</span><span class="p">,</span> <span class="nb">list</span><span class="p">):</span>
             <span class="n">y_pred</span> <span class="o">=</span> <span class="n">y_pred</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
         <span class="k">return</span> <span class="n">CalcBEDROC</span><span class="p">(</span>
@@ -253,29 +253,29 @@
         <span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return the name of the scorer.&quot;&quot;&quot;</span>
-        <span class="k">return</span> <span class="s2">&quot;bedroc&quot;</span></div>
+<span class="w">        </span><span class="sd">"""Return the name of the scorer."""</span>
+        <span class="k">return</span> <span class="s2">"bedroc"</span></div>
 
 
 
 <div class="viewcode-block" id="EnrichmentFactor">
 <a class="viewcode-back" href="../../../../../api/qsprpred.models.assessment.metrics.html#qsprpred.models.assessment.metrics.classification.EnrichmentFactor">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">EnrichmentFactor</span><span class="p">(</span><span class="n">Metric</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Calculate the enrichment factor.</span>
+<span class="w">    </span><span class="sd">"""Calculate the enrichment factor.</span>
 
 <span class="sd">    Attributes:</span>
 <span class="sd">        name (str): Name of the scoring function (enrichment_factor).</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">chi</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.05</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Initialize the enrichment factor scorer.</span>
+<span class="w">        </span><span class="sd">"""Initialize the enrichment factor scorer.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            chi (float): Weighting parameter (default: 5%)</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">chi</span> <span class="o">=</span> <span class="n">chi</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">y_true</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">,</span> <span class="n">y_pred</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the enrichment factor.</span>
+<span class="w">        </span><span class="sd">"""Calculate the enrichment factor.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            y_true (np.array): Ground truth (correct) labels. 1d array.</span>
@@ -285,7 +285,7 @@
 
 <span class="sd">        Returns:</span>
 <span class="sd">            float: The enrichment factor.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">y_pred</span><span class="p">,</span> <span class="nb">list</span><span class="p">):</span>
             <span class="n">y_pred</span> <span class="o">=</span> <span class="n">y_pred</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
         <span class="k">return</span> <span class="n">CalcEnrichment</span><span class="p">(</span>
@@ -295,31 +295,31 @@
         <span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return the name of the scorer.&quot;&quot;&quot;</span>
-        <span class="k">return</span> <span class="s2">&quot;enrichment_factor&quot;</span></div>
+<span class="w">        </span><span class="sd">"""Return the name of the scorer."""</span>
+        <span class="k">return</span> <span class="s2">"enrichment_factor"</span></div>
 
 
 
 <div class="viewcode-block" id="RobustInitialEnhancement">
 <a class="viewcode-back" href="../../../../../api/qsprpred.models.assessment.metrics.html#qsprpred.models.assessment.metrics.classification.RobustInitialEnhancement">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">RobustInitialEnhancement</span><span class="p">(</span><span class="n">Metric</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Calculate the robust initial enhancement.</span>
+<span class="w">    </span><span class="sd">"""Calculate the robust initial enhancement.</span>
 
 <span class="sd">    Reference: Sheridan et al., J. Chem. Inf. Model. 2001 41 (5), 1395-1406. DOI: 10.1021/ci0100144</span>
 
 <span class="sd">    Attributes:</span>
 <span class="sd">        name (str): Name of the scoring function (robust_initial_enhancement).</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">alpha</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">100</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Initialize the robust initial enhancement scorer.</span>
+<span class="w">        </span><span class="sd">"""Initialize the robust initial enhancement scorer.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            alpha (float): Weighting parameter (default: 100)</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">alpha</span> <span class="o">=</span> <span class="n">alpha</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">y_true</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">,</span> <span class="n">y_pred</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the robust initial enhancement.</span>
+<span class="w">        </span><span class="sd">"""Calculate the robust initial enhancement.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            y_true (np.array): Ground truth (correct) labels. 1d array.</span>
@@ -329,7 +329,7 @@
 
 <span class="sd">        Returns:</span>
 <span class="sd">            float: The robust initial enhancement.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">y_pred</span><span class="p">,</span> <span class="nb">list</span><span class="p">):</span>
             <span class="n">y_pred</span> <span class="o">=</span> <span class="n">y_pred</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
         <span class="k">return</span> <span class="n">CalcRIE</span><span class="p">(</span>
@@ -339,8 +339,8 @@
         <span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return the name of the scorer.&quot;&quot;&quot;</span>
-        <span class="k">return</span> <span class="s2">&quot;robust_initial_enhancement&quot;</span></div>
+<span class="w">        </span><span class="sd">"""Return the name of the scorer."""</span>
+        <span class="k">return</span> <span class="s2">"robust_initial_enhancement"</span></div>
 
 
 
@@ -352,13 +352,13 @@
 <div class="viewcode-block" id="Prevalence">
 <a class="viewcode-back" href="../../../../../api/qsprpred.models.assessment.metrics.html#qsprpred.models.assessment.metrics.classification.Prevalence">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Prevalence</span><span class="p">(</span><span class="n">Metric</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Calculate the prevalence.</span>
+<span class="w">    </span><span class="sd">"""Calculate the prevalence.</span>
 
 <span class="sd">    Attributes:</span>
 <span class="sd">        name (str): Name of the scoring function (prevalence).</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">y_true</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">,</span> <span class="n">y_pred</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the prevalence.</span>
+<span class="w">        </span><span class="sd">"""Calculate the prevalence.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            y_true (np.array): Ground truth (correct) labels. 1d array.</span>
@@ -367,25 +367,25 @@
 <span class="sd">        Returns:</span>
 <span class="sd">            float: The prevalence.</span>
 
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="nb">sum</span><span class="p">(</span><span class="n">y_true</span><span class="p">)</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">y_true</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return the name of the scorer.&quot;&quot;&quot;</span>
-        <span class="k">return</span> <span class="s2">&quot;prevalence&quot;</span></div>
+<span class="w">        </span><span class="sd">"""Return the name of the scorer."""</span>
+        <span class="k">return</span> <span class="s2">"prevalence"</span></div>
 
 
 
 <div class="viewcode-block" id="Sensitivity">
 <a class="viewcode-back" href="../../../../../api/qsprpred.models.assessment.metrics.html#qsprpred.models.assessment.metrics.classification.Sensitivity">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Sensitivity</span><span class="p">(</span><span class="n">Metric</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Calculate sensitivity (true positive rate).</span>
+<span class="w">    </span><span class="sd">"""Calculate sensitivity (true positive rate).</span>
 
 <span class="sd">    Attributes:</span>
 <span class="sd">        name (str): Name of the scoring function (sensitivity).</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">y_true</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">,</span> <span class="n">y_pred</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the sensitivity (recall).</span>
+<span class="w">        </span><span class="sd">"""Calculate the sensitivity (recall).</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            y_true (np.array): Ground truth (correct) labels. 1d array.</span>
@@ -394,26 +394,26 @@
 <span class="sd">        Returns:</span>
 <span class="sd">            float: The sensitivity.</span>
 
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">_</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">fn</span><span class="p">,</span> <span class="n">tp</span> <span class="o">=</span> <span class="n">sklearn</span><span class="o">.</span><span class="n">metrics</span><span class="o">.</span><span class="n">confusion_matrix</span><span class="p">(</span><span class="n">y_true</span><span class="p">,</span> <span class="n">y_pred</span><span class="p">)</span><span class="o">.</span><span class="n">ravel</span><span class="p">()</span>
         <span class="k">return</span> <span class="n">tp</span> <span class="o">/</span> <span class="p">(</span><span class="n">tp</span> <span class="o">+</span> <span class="n">fn</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return the name of the scorer.&quot;&quot;&quot;</span>
-        <span class="k">return</span> <span class="s2">&quot;sensitivity&quot;</span></div>
+<span class="w">        </span><span class="sd">"""Return the name of the scorer."""</span>
+        <span class="k">return</span> <span class="s2">"sensitivity"</span></div>
 
 
 
 <div class="viewcode-block" id="Specificity">
 <a class="viewcode-back" href="../../../../../api/qsprpred.models.assessment.metrics.html#qsprpred.models.assessment.metrics.classification.Specificity">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Specificity</span><span class="p">(</span><span class="n">Metric</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Calculate specificity (true negative rate).</span>
+<span class="w">    </span><span class="sd">"""Calculate specificity (true negative rate).</span>
 
 <span class="sd">    Attributes:</span>
 <span class="sd">        name (str): Name of the scoring function (specificity).</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">y_true</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">,</span> <span class="n">y_pred</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the specificity (selectivity).</span>
+<span class="w">        </span><span class="sd">"""Calculate the specificity (selectivity).</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            y_true (np.array): Ground truth (correct) labels. 1d array.</span>
@@ -422,26 +422,26 @@
 <span class="sd">        Returns:</span>
 <span class="sd">            float: The specificity.</span>
 
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">tn</span><span class="p">,</span> <span class="n">fp</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">sklearn</span><span class="o">.</span><span class="n">metrics</span><span class="o">.</span><span class="n">confusion_matrix</span><span class="p">(</span><span class="n">y_true</span><span class="p">,</span> <span class="n">y_pred</span><span class="p">)</span><span class="o">.</span><span class="n">ravel</span><span class="p">()</span>
         <span class="k">return</span> <span class="n">tn</span> <span class="o">/</span> <span class="p">(</span><span class="n">tn</span> <span class="o">+</span> <span class="n">fp</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return the name of the scorer.&quot;&quot;&quot;</span>
-        <span class="k">return</span> <span class="s2">&quot;specificity&quot;</span></div>
+<span class="w">        </span><span class="sd">"""Return the name of the scorer."""</span>
+        <span class="k">return</span> <span class="s2">"specificity"</span></div>
 
 
 
 <div class="viewcode-block" id="PositivePredictivity">
 <a class="viewcode-back" href="../../../../../api/qsprpred.models.assessment.metrics.html#qsprpred.models.assessment.metrics.classification.PositivePredictivity">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">PositivePredictivity</span><span class="p">(</span><span class="n">Metric</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Calculate the Positive predictivity.</span>
+<span class="w">    </span><span class="sd">"""Calculate the Positive predictivity.</span>
 
 <span class="sd">    Attributes:</span>
 <span class="sd">        name (str): Name of the scoring function (Positive_predictivity).</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">y_true</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">,</span> <span class="n">y_pred</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the Positive predictivity.</span>
+<span class="w">        </span><span class="sd">"""Calculate the Positive predictivity.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            y_true (np.array): Ground truth (correct) labels. 1d array.</span>
@@ -450,26 +450,26 @@
 <span class="sd">        Returns:</span>
 <span class="sd">            float: The Positive predictivity.</span>
 
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">_</span><span class="p">,</span> <span class="n">fp</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">tp</span> <span class="o">=</span> <span class="n">sklearn</span><span class="o">.</span><span class="n">metrics</span><span class="o">.</span><span class="n">confusion_matrix</span><span class="p">(</span><span class="n">y_true</span><span class="p">,</span> <span class="n">y_pred</span><span class="p">)</span><span class="o">.</span><span class="n">ravel</span><span class="p">()</span>
         <span class="k">return</span> <span class="n">tp</span> <span class="o">/</span> <span class="p">(</span><span class="n">tp</span> <span class="o">+</span> <span class="n">fp</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return the name of the scorer.&quot;&quot;&quot;</span>
-        <span class="k">return</span> <span class="s2">&quot;Positive_predictivity&quot;</span></div>
+<span class="w">        </span><span class="sd">"""Return the name of the scorer."""</span>
+        <span class="k">return</span> <span class="s2">"Positive_predictivity"</span></div>
 
 
 
 <div class="viewcode-block" id="NegativePredictivity">
 <a class="viewcode-back" href="../../../../../api/qsprpred.models.assessment.metrics.html#qsprpred.models.assessment.metrics.classification.NegativePredictivity">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">NegativePredictivity</span><span class="p">(</span><span class="n">Metric</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Calculate the negative predictivity.</span>
+<span class="w">    </span><span class="sd">"""Calculate the negative predictivity.</span>
 
 <span class="sd">    Attributes:</span>
 <span class="sd">        name (str): Name of the scoring function (negative_predictivity).</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">y_true</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">,</span> <span class="n">y_pred</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the negative predictivity.</span>
+<span class="w">        </span><span class="sd">"""Calculate the negative predictivity.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            y_true (np.array): Ground truth (correct) labels. 1d array.</span>
@@ -478,26 +478,26 @@
 <span class="sd">        Returns:</span>
 <span class="sd">            float: The negative predictivity.</span>
 
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">tn</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">fn</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">sklearn</span><span class="o">.</span><span class="n">metrics</span><span class="o">.</span><span class="n">confusion_matrix</span><span class="p">(</span><span class="n">y_true</span><span class="p">,</span> <span class="n">y_pred</span><span class="p">)</span><span class="o">.</span><span class="n">ravel</span><span class="p">()</span>
         <span class="k">return</span> <span class="n">tn</span> <span class="o">/</span> <span class="p">(</span><span class="n">tn</span> <span class="o">+</span> <span class="n">fn</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return the name of the scorer.&quot;&quot;&quot;</span>
-        <span class="k">return</span> <span class="s2">&quot;negative_predictivity&quot;</span></div>
+<span class="w">        </span><span class="sd">"""Return the name of the scorer."""</span>
+        <span class="k">return</span> <span class="s2">"negative_predictivity"</span></div>
 
 
 
 <div class="viewcode-block" id="CohenKappa">
 <a class="viewcode-back" href="../../../../../api/qsprpred.models.assessment.metrics.html#qsprpred.models.assessment.metrics.classification.CohenKappa">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">CohenKappa</span><span class="p">(</span><span class="n">Metric</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Calculate the Cohen&#39;s kappa coefficient.</span>
+<span class="w">    </span><span class="sd">"""Calculate the Cohen's kappa coefficient.</span>
 
 <span class="sd">    Attributes:</span>
 <span class="sd">        name (str): Name of the scoring function (cohen_kappa).</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">y_true</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">,</span> <span class="n">y_pred</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the Cohen kappa coefficient.</span>
+<span class="w">        </span><span class="sd">"""Calculate the Cohen kappa coefficient.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            y_true (np.array): Ground truth (correct) labels. 1d array.</span>
@@ -506,30 +506,30 @@
 <span class="sd">        Returns:</span>
 <span class="sd">            float: The Cohen kappa coefficient.</span>
 
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">tn</span><span class="p">,</span> <span class="n">fp</span><span class="p">,</span> <span class="n">fn</span><span class="p">,</span> <span class="n">tp</span> <span class="o">=</span> <span class="n">sklearn</span><span class="o">.</span><span class="n">metrics</span><span class="o">.</span><span class="n">confusion_matrix</span><span class="p">(</span><span class="n">y_true</span><span class="p">,</span> <span class="n">y_pred</span><span class="p">)</span><span class="o">.</span><span class="n">ravel</span><span class="p">()</span>
         <span class="k">return</span> <span class="p">(</span><span class="mi">2</span> <span class="o">*</span>
                 <span class="p">(</span><span class="n">tp</span> <span class="o">*</span> <span class="n">tn</span> <span class="o">-</span> <span class="n">fp</span> <span class="o">*</span> <span class="n">fn</span><span class="p">))</span> <span class="o">/</span> <span class="p">((</span><span class="n">tp</span> <span class="o">+</span> <span class="n">fp</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="n">tn</span> <span class="o">+</span> <span class="n">fp</span><span class="p">)</span> <span class="o">+</span> <span class="p">(</span><span class="n">tp</span> <span class="o">+</span> <span class="n">fn</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="n">tn</span> <span class="o">+</span> <span class="n">fn</span><span class="p">))</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return the name of the scorer.&quot;&quot;&quot;</span>
-        <span class="k">return</span> <span class="s2">&quot;cohen_kappa&quot;</span></div>
+<span class="w">        </span><span class="sd">"""Return the name of the scorer."""</span>
+        <span class="k">return</span> <span class="s2">"cohen_kappa"</span></div>
 
 
 
 <div class="viewcode-block" id="BalancedPositivePredictivity">
 <a class="viewcode-back" href="../../../../../api/qsprpred.models.assessment.metrics.html#qsprpred.models.assessment.metrics.classification.BalancedPositivePredictivity">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">BalancedPositivePredictivity</span><span class="p">(</span><span class="n">Metric</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Calculate the balanced positive predictivity.</span>
+<span class="w">    </span><span class="sd">"""Calculate the balanced positive predictivity.</span>
 
 <span class="sd">    Guesné, S.J.J., Hanser, T., Werner, S. et al. Mind your prevalence!.</span>
 <span class="sd">    J Cheminform 16, 43 (2024). https://doi.org/10.1186/s13321-024-00837-w</span>
 
 <span class="sd">    Attributes:</span>
 <span class="sd">        name (str): Name of the scoring function (balanced_positive_predictivity).</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">y_true</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">,</span> <span class="n">y_pred</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the balanced positive predictivity.</span>
+<span class="w">        </span><span class="sd">"""Calculate the balanced positive predictivity.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            y_true (np.array): Ground truth (correct) labels. 1d array.</span>
@@ -538,29 +538,29 @@
 <span class="sd">        Returns:</span>
 <span class="sd">            float: The balanced positive predictivity.</span>
 
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">_</span><span class="p">,</span> <span class="n">sen</span><span class="p">,</span> <span class="n">spe</span> <span class="o">=</span> <span class="n">derived_confusion_matrix</span><span class="p">(</span><span class="n">y_true</span><span class="p">,</span> <span class="n">y_pred</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">sen</span> <span class="o">/</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">sen</span> <span class="o">-</span> <span class="n">spe</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return the name of the scorer.&quot;&quot;&quot;</span>
-        <span class="k">return</span> <span class="s2">&quot;balanced_positive_predictivity&quot;</span></div>
+<span class="w">        </span><span class="sd">"""Return the name of the scorer."""</span>
+        <span class="k">return</span> <span class="s2">"balanced_positive_predictivity"</span></div>
 
 
 
 <div class="viewcode-block" id="BalancedNegativePredictivity">
 <a class="viewcode-back" href="../../../../../api/qsprpred.models.assessment.metrics.html#qsprpred.models.assessment.metrics.classification.BalancedNegativePredictivity">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">BalancedNegativePredictivity</span><span class="p">(</span><span class="n">Metric</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Calculate the balanced negative predictivity.</span>
+<span class="w">    </span><span class="sd">"""Calculate the balanced negative predictivity.</span>
 
 <span class="sd">    Guesné, S.J.J., Hanser, T., Werner, S. et al. Mind your prevalence!.</span>
 <span class="sd">    J Cheminform 16, 43 (2024). https://doi.org/10.1186/s13321-024-00837-w</span>
 
 <span class="sd">    Attributes:</span>
 <span class="sd">        name (str): Name of the scoring function (balanced_negative_predictivity).</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">y_true</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">,</span> <span class="n">y_pred</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the balanced negative predictivity.</span>
+<span class="w">        </span><span class="sd">"""Calculate the balanced negative predictivity.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            y_true (np.array): Ground truth (correct) labels. 1d array.</span>
@@ -569,29 +569,29 @@
 <span class="sd">        Returns:</span>
 <span class="sd">            float: The balanced negative predictivity.</span>
 
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">_</span><span class="p">,</span> <span class="n">sen</span><span class="p">,</span> <span class="n">spe</span> <span class="o">=</span> <span class="n">derived_confusion_matrix</span><span class="p">(</span><span class="n">y_true</span><span class="p">,</span> <span class="n">y_pred</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">spe</span> <span class="o">/</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">sen</span> <span class="o">+</span> <span class="n">spe</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return the name of the scorer.&quot;&quot;&quot;</span>
-        <span class="k">return</span> <span class="s2">&quot;balanced_negative_predictivity&quot;</span></div>
+<span class="w">        </span><span class="sd">"""Return the name of the scorer."""</span>
+        <span class="k">return</span> <span class="s2">"balanced_negative_predictivity"</span></div>
 
 
 
 <div class="viewcode-block" id="BalancedMatthewsCorrcoeff">
 <a class="viewcode-back" href="../../../../../api/qsprpred.models.assessment.metrics.html#qsprpred.models.assessment.metrics.classification.BalancedMatthewsCorrcoeff">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">BalancedMatthewsCorrcoeff</span><span class="p">(</span><span class="n">Metric</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Calculate the balanced Matthews correlation coefficient.</span>
+<span class="w">    </span><span class="sd">"""Calculate the balanced Matthews correlation coefficient.</span>
 
 <span class="sd">    Guesné, S.J.J., Hanser, T., Werner, S. et al. Mind your prevalence!.</span>
 <span class="sd">    J Cheminform 16, 43 (2024). https://doi.org/10.1186/s13321-024-00837-w</span>
 
 <span class="sd">    Attributes:</span>
 <span class="sd">        name (str): Name of the scoring function (balanced_matthews_corrcoeff).</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">y_true</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">,</span> <span class="n">y_pred</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the balanced Matthews correlation coefficient.</span>
+<span class="w">        </span><span class="sd">"""Calculate the balanced Matthews correlation coefficient.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            y_true (np.array): Ground truth (correct) labels. 1d array.</span>
@@ -600,29 +600,29 @@
 <span class="sd">        Returns:</span>
 <span class="sd">            float: The correlation coefficient.</span>
 
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">_</span><span class="p">,</span> <span class="n">sen</span><span class="p">,</span> <span class="n">spe</span> <span class="o">=</span> <span class="n">derived_confusion_matrix</span><span class="p">(</span><span class="n">y_true</span><span class="p">,</span> <span class="n">y_pred</span><span class="p">)</span>
         <span class="k">return</span> <span class="p">(</span><span class="n">sen</span> <span class="o">+</span> <span class="n">spe</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="p">(</span><span class="n">sen</span> <span class="o">-</span> <span class="n">spe</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return the name of the scorer.&quot;&quot;&quot;</span>
-        <span class="k">return</span> <span class="s2">&quot;balanced_matthews_corrcoeff&quot;</span></div>
+<span class="w">        </span><span class="sd">"""Return the name of the scorer."""</span>
+        <span class="k">return</span> <span class="s2">"balanced_matthews_corrcoeff"</span></div>
 
 
 
 <div class="viewcode-block" id="BalancedCohenKappa">
 <a class="viewcode-back" href="../../../../../api/qsprpred.models.assessment.metrics.html#qsprpred.models.assessment.metrics.classification.BalancedCohenKappa">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">BalancedCohenKappa</span><span class="p">(</span><span class="n">Metric</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Calculate the balanced Cohen kappa coefficient.</span>
+<span class="w">    </span><span class="sd">"""Calculate the balanced Cohen kappa coefficient.</span>
 
 <span class="sd">    Guesné, S.J.J., Hanser, T., Werner, S. et al. Mind your prevalence!.</span>
 <span class="sd">    J Cheminform 16, 43 (2024). https://doi.org/10.1186/s13321-024-00837-w</span>
 
 <span class="sd">    Attributes:</span>
 <span class="sd">        name (str): Name of the scoring function (balanced_cohen_kappa).</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">y_true</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">,</span> <span class="n">y_pred</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the balanced Cohen kappa coefficient.</span>
+<span class="w">        </span><span class="sd">"""Calculate the balanced Cohen kappa coefficient.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            y_true (np.array): Ground truth (correct) labels. 1d array.</span>
@@ -631,13 +631,13 @@
 <span class="sd">        Returns:</span>
 <span class="sd">            float: The balanced Cohen kappa coefficient.</span>
 
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">_</span><span class="p">,</span> <span class="n">sen</span><span class="p">,</span> <span class="n">spe</span> <span class="o">=</span> <span class="n">derived_confusion_matrix</span><span class="p">(</span><span class="n">y_true</span><span class="p">,</span> <span class="n">y_pred</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">sen</span> <span class="o">+</span> <span class="n">spe</span> <span class="o">-</span> <span class="mi">1</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return the name of the scorer.&quot;&quot;&quot;</span>
-        <span class="k">return</span> <span class="s2">&quot;balanced_cohen_kappa&quot;</span></div>
+<span class="w">        </span><span class="sd">"""Return the name of the scorer."""</span>
+        <span class="k">return</span> <span class="s2">"balanced_cohen_kappa"</span></div>
 
 
 
@@ -645,7 +645,7 @@
 <a class="viewcode-back" href="../../../../../api/qsprpred.models.assessment.metrics.html#qsprpred.models.assessment.metrics.classification.derived_confusion_matrix">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">derived_confusion_matrix</span><span class="p">(</span><span class="n">y_true</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">,</span>
                              <span class="n">y_pred</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Calculate the derived confusion matrix.</span>
+<span class="w">    </span><span class="sd">"""Calculate the derived confusion matrix.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        y_true (np.array): Ground truth (correct) labels. 1d array.</span>
@@ -654,7 +654,7 @@
 <span class="sd">    Returns:</span>
 <span class="sd">        tuple[int, int, int]: The derived confusion matrix.</span>
 <span class="sd">                              Prevalence, sensitivity and specificity.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">tn</span><span class="p">,</span> <span class="n">fp</span><span class="p">,</span> <span class="n">fn</span><span class="p">,</span> <span class="n">tp</span> <span class="o">=</span> <span class="n">sklearn</span><span class="o">.</span><span class="n">metrics</span><span class="o">.</span><span class="n">confusion_matrix</span><span class="p">(</span><span class="n">y_true</span><span class="p">,</span> <span class="n">y_pred</span><span class="p">)</span><span class="o">.</span><span class="n">ravel</span><span class="p">()</span>
     <span class="n">pre</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">y_true</span><span class="p">)</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">y_true</span><span class="p">)</span>
     <span class="n">sen</span> <span class="o">=</span> <span class="n">tp</span> <span class="o">/</span> <span class="p">(</span><span class="n">tp</span> <span class="o">+</span> <span class="n">fn</span><span class="p">)</span>

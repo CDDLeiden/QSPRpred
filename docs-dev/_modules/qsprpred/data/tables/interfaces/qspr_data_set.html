@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>qsprpred.data.tables.interfaces.qspr_data_set &mdash; QSPRpred 4.0.0a3.dev45+gdda37a341 documentation</title>
+  <title>qsprpred.data.tables.interfaces.qspr_data_set &mdash; QSPRpred 4.0.0a4.dev11+g21e769c4b documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=19f00094" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/sphinx-design.min.css?v=95c83b7e" />
@@ -16,7 +16,7 @@
   
         <script src="../../../../../_static/jquery.js?v=5d32c60e"></script>
         <script src="../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-        <script src="../../../../../_static/documentation_options.js?v=62314bab"></script>
+        <script src="../../../../../_static/documentation_options.js?v=93e96b13"></script>
         <script src="../../../../../_static/doctools.js?v=9a2dae69"></script>
         <script src="../../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
         <script>
@@ -53,7 +53,7 @@
             QSPRpred
           </a>
               <div class="version">
-                v4.0.0a3.dev45+gdda37a341
+                v4.0.0a4.dev11+g21e769c4b
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../../../../search.html" method="get">
@@ -107,7 +107,7 @@
 <div class="viewcode-block" id="QSPRDataSet">
 <a class="viewcode-back" href="../../../../../api/qsprpred.data.tables.interfaces.html#qsprpred.data.tables.interfaces.qspr_data_set.QSPRDataSet">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">QSPRDataSet</span><span class="p">(</span><span class="n">MoleculeDataSet</span><span class="p">,</span> <span class="n">ABC</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Interface for storing and managing QSPR-specific data sets.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Interface for storing and managing QSPR-specific data sets."""</span>
 <div class="viewcode-block" id="QSPRDataSet.setTargetProperties">
 <a class="viewcode-back" href="../../../../../api/qsprpred.data.tables.interfaces.html#qsprpred.data.tables.interfaces.qspr_data_set.QSPRDataSet.setTargetProperties">[docs]</a>
     <span class="nd">@abstractmethod</span>
@@ -116,55 +116,55 @@
         <span class="n">target_props</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">TargetSpec</span> <span class="o">|</span> <span class="nb">dict</span><span class="p">],</span>
         <span class="n">drop_empty</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
     <span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Set the target properties for the dataset.</span>
+<span class="w">        </span><span class="sd">"""Set the target properties for the dataset.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            target_props (list[TargetSpec | dict]): The target properties to add.</span>
 <span class="sd">            drop_empty (bool): If True, drop rows with missing target properties.</span>
-<span class="sd">        &quot;&quot;&quot;</span></div>
+<span class="sd">        """</span></div>
 
 
 <div class="viewcode-block" id="QSPRDataSet.makeRegression">
 <a class="viewcode-back" href="../../../../../api/qsprpred.data.tables.interfaces.html#qsprpred.data.tables.interfaces.qspr_data_set.QSPRDataSet.makeRegression">[docs]</a>
     <span class="nd">@abstractmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">makeRegression</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">target_property</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Make this a regression dataset for the given target property.</span>
+<span class="w">        </span><span class="sd">"""Make this a regression dataset for the given target property.</span>
 <span class="sd">           This is only possible if the target property was previously converted</span>
 <span class="sd">           to classification.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            target_property (str): The name of the target property.</span>
-<span class="sd">        &quot;&quot;&quot;</span></div>
+<span class="sd">        """</span></div>
 
 
 <div class="viewcode-block" id="QSPRDataSet.makeClassification">
 <a class="viewcode-back" href="../../../../../api/qsprpred.data.tables.interfaces.html#qsprpred.data.tables.interfaces.qspr_data_set.QSPRDataSet.makeClassification">[docs]</a>
     <span class="nd">@abstractmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">makeClassification</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">target_property</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">threshold</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">]):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Make this a classification dataset for the given target property.</span>
+<span class="w">        </span><span class="sd">"""Make this a classification dataset for the given target property.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            target_property (str): The name of the target property.</span>
 <span class="sd">            threshold (float | list[float]): The threshold for the classification.</span>
-<span class="sd">        &quot;&quot;&quot;</span></div>
+<span class="sd">        """</span></div>
 
 
 <div class="viewcode-block" id="QSPRDataSet.restoreTargetProperty">
 <a class="viewcode-back" href="../../../../../api/qsprpred.data.tables.interfaces.html#qsprpred.data.tables.interfaces.qspr_data_set.QSPRDataSet.restoreTargetProperty">[docs]</a>
     <span class="nd">@abstractmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">restoreTargetProperty</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">prop</span><span class="p">:</span> <span class="n">TargetSpec</span> <span class="o">|</span> <span class="nb">str</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Restore a target property to the original state.</span>
+<span class="w">        </span><span class="sd">"""Restore a target property to the original state.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            prop (TargetSpec | str): The target property to restore.</span>
-<span class="sd">        &quot;&quot;&quot;</span></div>
+<span class="sd">        """</span></div>
 
 
 <div class="viewcode-block" id="QSPRDataSet.addTargetProperty">
 <a class="viewcode-back" href="../../../../../api/qsprpred.data.tables.interfaces.html#qsprpred.data.tables.interfaces.qspr_data_set.QSPRDataSet.addTargetProperty">[docs]</a>
     <span class="nd">@abstractmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">addTargetProperty</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">prop</span><span class="p">:</span> <span class="n">TargetSpec</span> <span class="o">|</span> <span class="nb">dict</span><span class="p">,</span> <span class="n">drop_empty</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Add a target property to the dataset.</span>
+<span class="w">        </span><span class="sd">"""Add a target property to the dataset.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            prop (TargetSpec):</span>
@@ -172,41 +172,41 @@
 <span class="sd">            drop_empty (bool):</span>
 <span class="sd">                whether to drop rows with empty target property values. Defaults to</span>
 <span class="sd">                `True`.</span>
-<span class="sd">        &quot;&quot;&quot;</span></div>
+<span class="sd">        """</span></div>
 
 
     <span class="nd">@property</span>
     <span class="nd">@abstractmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">isMultiTask</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Indicates if the dataset is a multi-task dataset.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Indicates if the dataset is a multi-task dataset."""</span>
 
 <div class="viewcode-block" id="QSPRDataSet.unsetTargetProperty">
 <a class="viewcode-back" href="../../../../../api/qsprpred.data.tables.interfaces.html#qsprpred.data.tables.interfaces.qspr_data_set.QSPRDataSet.unsetTargetProperty">[docs]</a>
     <span class="nd">@abstractmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">unsetTargetProperty</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">TargetSpec</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Unset the target property with the given name.</span>
+<span class="w">        </span><span class="sd">"""Unset the target property with the given name.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            (str | TargetSpec): name of the target property to unset</span>
-<span class="sd">        &quot;&quot;&quot;</span></div>
+<span class="sd">        """</span></div>
 
 
     <span class="nd">@property</span>
     <span class="nd">@abstractmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">targetProperties</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">TargetSpec</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Get the target properties of the dataset.</span>
+<span class="w">        </span><span class="sd">"""Get the target properties of the dataset.</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            (list): list of target properties</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
 <div class="viewcode-block" id="QSPRDataSet.getTargetPropertiesNames">
 <a class="viewcode-back" href="../../../../../api/qsprpred.data.tables.interfaces.html#qsprpred.data.tables.interfaces.qspr_data_set.QSPRDataSet.getTargetPropertiesNames">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">getTargetPropertiesNames</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Get the names of the target properties.</span>
+<span class="w">        </span><span class="sd">"""Get the names of the target properties.</span>
 <span class="sd">        Returns:</span>
 <span class="sd">            (list[str]): list of target property names</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="n">TargetSpec</span><span class="o">.</span><span class="n">getNames</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">targetProperties</span><span class="p">)</span></div>
 </div>
 

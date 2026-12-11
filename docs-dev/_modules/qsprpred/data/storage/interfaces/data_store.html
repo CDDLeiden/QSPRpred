@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>qsprpred.data.storage.interfaces.data_store &mdash; QSPRpred 4.0.0a3.dev45+gdda37a341 documentation</title>
+  <title>qsprpred.data.storage.interfaces.data_store &mdash; QSPRpred 4.0.0a4.dev11+g21e769c4b documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=19f00094" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/sphinx-design.min.css?v=95c83b7e" />
@@ -16,7 +16,7 @@
   
         <script src="../../../../../_static/jquery.js?v=5d32c60e"></script>
         <script src="../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-        <script src="../../../../../_static/documentation_options.js?v=62314bab"></script>
+        <script src="../../../../../_static/documentation_options.js?v=93e96b13"></script>
         <script src="../../../../../_static/doctools.js?v=9a2dae69"></script>
         <script src="../../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
         <script>
@@ -53,7 +53,7 @@
             QSPRpred
           </a>
               <div class="version">
-                v4.0.0a3.dev45+gdda37a341
+                v4.0.0a4.dev11+g21e769c4b
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../../../../search.html" method="get">
@@ -105,47 +105,47 @@
 <div class="viewcode-block" id="DataStorage">
 <a class="viewcode-back" href="../../../../../api/qsprpred.data.storage.interfaces.html#qsprpred.data.storage.interfaces.chem_store.DataStorage">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">DataStorage</span><span class="p">(</span><span class="n">JSONSerializable</span><span class="p">,</span> <span class="n">ABC</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Abstract base class defining an API to interact with persistent data storage.</span>
+<span class="w">    </span><span class="sd">"""Abstract base class defining an API to interact with persistent data storage.</span>
 <span class="sd">    This does not mean that the data is all stored locally, but only database or</span>
 <span class="sd">    REST API connection details can be saved into this file as well. It assumes</span>
 <span class="sd">    existence of `metaFile` attribute that points to a metadata file that describes</span>
 <span class="sd">    this instance and it should be possible to initialize it from this file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 <div class="viewcode-block" id="DataStorage.save">
 <a class="viewcode-back" href="../../../../../api/qsprpred.data.storage.interfaces.html#qsprpred.data.storage.interfaces.chem_store.DataStorage.save">[docs]</a>
     <span class="nd">@abstractmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">save</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Save current state to storage and return the path to the serialized file.</span>
+<span class="w">        </span><span class="sd">"""Save current state to storage and return the path to the serialized file.</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            str: The path to the serialized file.</span>
-<span class="sd">        &quot;&quot;&quot;</span></div>
+<span class="sd">        """</span></div>
 
 
 <div class="viewcode-block" id="DataStorage.reload">
 <a class="viewcode-back" href="../../../../../api/qsprpred.data.storage.interfaces.html#qsprpred.data.storage.interfaces.chem_store.DataStorage.reload">[docs]</a>
     <span class="nd">@abstractmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">reload</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Reset the current state by reloading from storage.&quot;&quot;&quot;</span></div>
+<span class="w">        </span><span class="sd">"""Reset the current state by reloading from storage."""</span></div>
 
 
 <div class="viewcode-block" id="DataStorage.clear">
 <a class="viewcode-back" href="../../../../../api/qsprpred.data.storage.interfaces.html#qsprpred.data.storage.interfaces.chem_store.DataStorage.clear">[docs]</a>
     <span class="nd">@abstractmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">clear</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Delete entries in the persistent storage.&quot;&quot;&quot;</span></div>
+<span class="w">        </span><span class="sd">"""Delete entries in the persistent storage."""</span></div>
 
 
     <span class="nd">@property</span>
     <span class="nd">@abstractmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">metaFile</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Get the absolute path to the metadata file that describes how the</span>
+<span class="w">        </span><span class="sd">"""Get the absolute path to the metadata file that describes how the</span>
 <span class="sd">        persisted data can be accessed. This can be used to load the object</span>
 <span class="sd">        back from storage using the `fromFile` class method.</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            str: The absolute path to the metadata file.</span>
-<span class="sd">        &quot;&quot;&quot;</span></div>
+<span class="sd">        """</span></div>
 
 </pre></div>
 

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>qsprpred.data.storage.interfaces.mol_processable &mdash; QSPRpred 4.0.0a3.dev45+gdda37a341 documentation</title>
+  <title>qsprpred.data.storage.interfaces.mol_processable &mdash; QSPRpred 4.0.0a4.dev11+g21e769c4b documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=19f00094" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/sphinx-design.min.css?v=95c83b7e" />
@@ -16,7 +16,7 @@
   
         <script src="../../../../../_static/jquery.js?v=5d32c60e"></script>
         <script src="../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-        <script src="../../../../../_static/documentation_options.js?v=62314bab"></script>
+        <script src="../../../../../_static/documentation_options.js?v=93e96b13"></script>
         <script src="../../../../../_static/doctools.js?v=9a2dae69"></script>
         <script src="../../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
         <script>
@@ -53,7 +53,7 @@
             QSPRpred
           </a>
               <div class="version">
-                v4.0.0a3.dev45+gdda37a341
+                v4.0.0a4.dev11+g21e769c4b
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../../../../search.html" method="get">
@@ -106,7 +106,7 @@
 <div class="viewcode-block" id="MolProcessable">
 <a class="viewcode-back" href="../../../../../api/qsprpred.data.storage.interfaces.html#qsprpred.data.storage.interfaces.chem_store.MolProcessable">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">MolProcessable</span><span class="p">(</span><span class="n">ABC</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Interface for processing molecules.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Interface for processing molecules."""</span>
 <div class="viewcode-block" id="MolProcessable.processMols">
 <a class="viewcode-back" href="../../../../../api/qsprpred.data.storage.interfaces.html#qsprpred.data.storage.interfaces.chem_store.MolProcessable.processMols">[docs]</a>
     <span class="nd">@abstractmethod</span>
@@ -115,10 +115,10 @@
         <span class="n">processor</span><span class="p">:</span> <span class="n">MolProcessor</span><span class="p">,</span>
         <span class="n">proc_args</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Any</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">proc_kwargs</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-        <span class="n">mol_type</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">&quot;smiles&quot;</span><span class="p">,</span> <span class="s2">&quot;mol&quot;</span><span class="p">,</span> <span class="s2">&quot;rdkit&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;mol&quot;</span><span class="p">,</span>
+        <span class="n">mol_type</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"smiles"</span><span class="p">,</span> <span class="s2">"mol"</span><span class="p">,</span> <span class="s2">"rdkit"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"mol"</span><span class="p">,</span>
         <span class="n">add_props</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Generator</span><span class="p">[</span><span class="n">Any</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Process the molecules in this instance with a given `MolProcessor`.</span>
+<span class="w">        </span><span class="sd">"""Process the molecules in this instance with a given `MolProcessor`.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            processor (MolProcessor):</span>
@@ -134,7 +134,7 @@
 
 <span class="sd">        Returns:</span>
 <span class="sd">            Generator: A generator that yields the processed molecules.</span>
-<span class="sd">        &quot;&quot;&quot;</span></div>
+<span class="sd">        """</span></div>
 </div>
 
 </pre></div>

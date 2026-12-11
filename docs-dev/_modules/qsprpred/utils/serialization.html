@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>qsprpred.utils.serialization &mdash; QSPRpred 4.0.0a3.dev45+gdda37a341 documentation</title>
+  <title>qsprpred.utils.serialization &mdash; QSPRpred 4.0.0a4.dev11+g21e769c4b documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=19f00094" />
       <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
@@ -16,7 +16,7 @@
   
         <script src="../../../_static/jquery.js?v=5d32c60e"></script>
         <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-        <script src="../../../_static/documentation_options.js?v=62314bab"></script>
+        <script src="../../../_static/documentation_options.js?v=93e96b13"></script>
         <script src="../../../_static/doctools.js?v=9a2dae69"></script>
         <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
         <script>
@@ -53,7 +53,7 @@
             QSPRpred
           </a>
               <div class="version">
-                v4.0.0a3.dev45+gdda37a341
+                v4.0.0a4.dev11+g21e769c4b
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
@@ -112,20 +112,20 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">..logs</span><span class="w"> </span><span class="kn">import</span> <span class="n">logger</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..utils.inspect</span><span class="w"> </span><span class="kn">import</span> <span class="n">dynamic_import</span>
 
-<span class="n">jsonpickle</span><span class="o">.</span><span class="n">set_encoder_options</span><span class="p">(</span><span class="s2">&quot;json&quot;</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
+<span class="n">jsonpickle</span><span class="o">.</span><span class="n">set_encoder_options</span><span class="p">(</span><span class="s2">"json"</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
 <span class="n">jsonpickle_numpy</span><span class="o">.</span><span class="n">register_handlers</span><span class="p">()</span>
 
 
 <div class="viewcode-block" id="FileSerializable">
 <a class="viewcode-back" href="../../../api/qsprpred.utils.html#qsprpred.utils.serialization.FileSerializable">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">FileSerializable</span><span class="p">(</span><span class="n">ABC</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">    A class that can be serialized to a file and reconstructed from a file.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    A class that can be serialized to a file and reconstructed from a file."""</span>
 <div class="viewcode-block" id="FileSerializable.toFile">
 <a class="viewcode-back" href="../../../api/qsprpred.utils.html#qsprpred.utils.serialization.FileSerializable.toFile">[docs]</a>
     <span class="nd">@abstractmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">toFile</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">filename</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Serialize object to a metafile. This metafile should contain all</span>
+<span class="w">        </span><span class="sd">"""Serialize object to a metafile. This metafile should contain all</span>
 <span class="sd">        data necessary to reconstruct the object.</span>
 
 <span class="sd">        Args:</span>
@@ -133,7 +133,7 @@
 
 <span class="sd">        Returns:</span>
 <span class="sd">            filename (str): absolute path to the saved metafile of the object</span>
-<span class="sd">        &quot;&quot;&quot;</span></div>
+<span class="sd">        """</span></div>
 
 
 <div class="viewcode-block" id="FileSerializable.fromFile">
@@ -141,14 +141,14 @@
     <span class="nd">@classmethod</span>
     <span class="nd">@abstractmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">fromFile</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">filename</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">object</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Reconstruct object from a metafile.</span>
+<span class="w">        </span><span class="sd">"""Reconstruct object from a metafile.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            filename (str): filename of the metafile to load object from</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            obj (object): reconstructed object</span>
-<span class="sd">        &quot;&quot;&quot;</span></div>
+<span class="sd">        """</span></div>
 </div>
 
 
@@ -156,22 +156,22 @@
 <div class="viewcode-block" id="JSONSerializable">
 <a class="viewcode-back" href="../../../api/qsprpred.utils.html#qsprpred.utils.serialization.JSONSerializable">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">JSONSerializable</span><span class="p">(</span><span class="n">FileSerializable</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;A class that can be serialized to JSON and reconstructed from JSON.</span>
+<span class="w">    </span><span class="sd">"""A class that can be serialized to JSON and reconstructed from JSON.</span>
 
 <span class="sd">    Attributes:</span>
 <span class="sd">        _notJSON (list):</span>
 <span class="sd">            list of attributes that should not be serialized to JSON explicitly</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
-    <span class="n">_notJSON</span><span class="p">:</span> <span class="n">ClassVar</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;_json_main&quot;</span><span class="p">]</span>
+    <span class="n">_notJSON</span><span class="p">:</span> <span class="n">ClassVar</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"_json_main"</span><span class="p">]</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">__getstate__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Get state of object for JSON serialization. Whatever</span>
+<span class="w">        </span><span class="sd">"""Get state of object for JSON serialization. Whatever</span>
 <span class="sd">        is returned should be serializable to JSON.</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            o_dict (dict): dictionary of object attributes serializable to JSON</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">o_dict</span> <span class="o">=</span> <span class="p">{}</span>
         <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="vm">__dict__</span><span class="p">:</span>
             <span class="k">if</span> <span class="n">key</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_notJSON</span><span class="p">:</span>
@@ -179,22 +179,22 @@
             <span class="k">try</span><span class="p">:</span>
                 <span class="n">o_dict</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="vm">__dict__</span><span class="p">[</span><span class="n">key</span><span class="p">])</span>
             <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">exp</span><span class="p">:</span>
-                <span class="n">logger</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Could not deepcopy &#39;</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2">&#39; because of: </span><span class="si">{</span><span class="n">exp</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+                <span class="n">logger</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Could not deepcopy '</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2">' because of: </span><span class="si">{</span><span class="n">exp</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
                 <span class="k">raise</span> <span class="n">exp</span>
         <span class="k">return</span> <span class="n">o_dict</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">__setstate__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">state</span><span class="p">:</span> <span class="nb">dict</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Set state of object from a JSON serialization.</span>
+<span class="w">        </span><span class="sd">"""Set state of object from a JSON serialization.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            state (dict): dictionary of object attributes serializable to JSON</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="bp">self</span><span class="o">.</span><span class="vm">__dict__</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">state</span><span class="p">)</span>
 
 <div class="viewcode-block" id="JSONSerializable.toFile">
 <a class="viewcode-back" href="../../../api/qsprpred.utils.html#qsprpred.utils.serialization.JSONSerializable.toFile">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">toFile</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">filename</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Serialize object to a JSON file. This JSON file should</span>
+<span class="w">        </span><span class="sd">"""Serialize object to a JSON file. This JSON file should</span>
 <span class="sd">        contain all  data necessary to reconstruct the object.</span>
 
 <span class="sd">        Args:</span>
@@ -202,9 +202,9 @@
 
 <span class="sd">        Returns:</span>
 <span class="sd">            filename (str): absolute path to the saved JSON file of the object</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">json</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">toJSON</span><span class="p">()</span>
-        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="s2">&quot;w&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
             <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">json</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="n">filename</span><span class="p">)</span></div>
 
@@ -213,21 +213,21 @@
 <a class="viewcode-back" href="../../../api/qsprpred.utils.html#qsprpred.utils.serialization.JSONSerializable.fromFile">[docs]</a>
     <span class="nd">@classmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">fromFile</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">filename</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Initialize a new instance from a JSON file.</span>
+<span class="w">        </span><span class="sd">"""Initialize a new instance from a JSON file.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            filename (str): path to the JSON file</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            instance (object): new instance of the class</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+<span class="sd">        """</span>
+        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
             <span class="n">json_str</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">read</span><span class="p">()</span>
         <span class="c1"># inject the path to the JSON file itself as a hidden attribute</span>
         <span class="n">new_dict</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">json_str</span><span class="p">)</span>
-        <span class="k">if</span> <span class="s2">&quot;py/state&quot;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">new_dict</span><span class="p">:</span>
-            <span class="n">new_dict</span><span class="p">[</span><span class="s2">&quot;py/state&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
-        <span class="n">new_dict</span><span class="p">[</span><span class="s2">&quot;py/state&quot;</span><span class="p">][</span><span class="s2">&quot;_json_main&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="n">filename</span><span class="p">)</span>
+        <span class="k">if</span> <span class="s2">"py/state"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">new_dict</span><span class="p">:</span>
+            <span class="n">new_dict</span><span class="p">[</span><span class="s2">"py/state"</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="n">new_dict</span><span class="p">[</span><span class="s2">"py/state"</span><span class="p">][</span><span class="s2">"_json_main"</span><span class="p">]</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="n">filename</span><span class="p">)</span>
         <span class="n">json_str</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">new_dict</span><span class="p">)</span>
         <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="n">fromJSON</span><span class="p">(</span><span class="n">json_str</span><span class="p">)</span></div>
 
@@ -235,12 +235,12 @@
 <div class="viewcode-block" id="JSONSerializable.toJSON">
 <a class="viewcode-back" href="../../../api/qsprpred.utils.html#qsprpred.utils.serialization.JSONSerializable.toJSON">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">toJSON</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Serialize object to a JSON string. This JSON string should</span>
+<span class="w">        </span><span class="sd">"""Serialize object to a JSON string. This JSON string should</span>
 <span class="sd">         contain all data necessary to reconstruct the object.</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            json (str): JSON string of the object</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="n">jsonpickle</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">unpicklable</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span></div>
 
 
@@ -248,14 +248,14 @@
 <a class="viewcode-back" href="../../../api/qsprpred.utils.html#qsprpred.utils.serialization.JSONSerializable.fromJSON">[docs]</a>
     <span class="nd">@classmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">fromJSON</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">json</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Reconstruct object from a JSON string.</span>
+<span class="w">        </span><span class="sd">"""Reconstruct object from a JSON string.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            json (str): JSON string of the object</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            obj (object): reconstructed object</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="n">jsonpickle</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="n">json</span><span class="p">)</span></div>
 </div>
 
@@ -264,25 +264,25 @@
 <div class="viewcode-block" id="function_as_string">
 <a class="viewcode-back" href="../../../api/qsprpred.utils.html#qsprpred.utils.serialization.function_as_string">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">function_as_string</span><span class="p">(</span><span class="n">func</span><span class="p">:</span> <span class="n">Callable</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Convert a function to a string.</span>
+<span class="w">    </span><span class="sd">"""Convert a function to a string.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        func (Callable): function to convert</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">json_form</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">jsonpickle</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="n">func</span><span class="p">,</span> <span class="n">unpicklable</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
-    <span class="k">if</span> <span class="ow">not</span> <span class="n">json_form</span> <span class="ow">or</span> <span class="s2">&quot;__main__&quot;</span> <span class="ow">in</span> <span class="n">json_form</span><span class="p">:</span>
-        <span class="k">return</span> <span class="n">base64</span><span class="o">.</span><span class="n">b64encode</span><span class="p">(</span><span class="n">marshal</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">func</span><span class="o">.</span><span class="vm">__code__</span><span class="p">))</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="s2">&quot;ascii&quot;</span><span class="p">)</span>
-    <span class="k">elif</span> <span class="s2">&quot;py/function&quot;</span> <span class="ow">in</span> <span class="n">json_form</span><span class="p">:</span>
-        <span class="k">return</span> <span class="n">json_form</span><span class="p">[</span><span class="s2">&quot;py/function&quot;</span><span class="p">]</span>
-    <span class="k">elif</span> <span class="s2">&quot;py/object&quot;</span> <span class="ow">in</span> <span class="n">json_form</span><span class="p">:</span>
-        <span class="k">return</span> <span class="n">json_form</span><span class="p">[</span><span class="s2">&quot;py/object&quot;</span><span class="p">]</span></div>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">json_form</span> <span class="ow">or</span> <span class="s2">"__main__"</span> <span class="ow">in</span> <span class="n">json_form</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">base64</span><span class="o">.</span><span class="n">b64encode</span><span class="p">(</span><span class="n">marshal</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">func</span><span class="o">.</span><span class="vm">__code__</span><span class="p">))</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="s2">"ascii"</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="s2">"py/function"</span> <span class="ow">in</span> <span class="n">json_form</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">json_form</span><span class="p">[</span><span class="s2">"py/function"</span><span class="p">]</span>
+    <span class="k">elif</span> <span class="s2">"py/object"</span> <span class="ow">in</span> <span class="n">json_form</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">json_form</span><span class="p">[</span><span class="s2">"py/object"</span><span class="p">]</span></div>
 
 
 
 <div class="viewcode-block" id="function_from_string">
 <a class="viewcode-back" href="../../../api/qsprpred.utils.html#qsprpred.utils.serialization.function_from_string">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">function_from_string</span><span class="p">(</span><span class="n">func_str</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Callable</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Convert a function from a string. Conversion from encoded bytecode is</span>
+<span class="w">    </span><span class="sd">"""Convert a function from a string. Conversion from encoded bytecode is</span>
 <span class="sd">    attempted first. If that fails, the string is assumed to be a fully</span>
 <span class="sd">    qualified name of the function.</span>
 
@@ -291,7 +291,7 @@
 
 <span class="sd">    Returns:</span>
 <span class="sd">        processor (Callable): function</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">try</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">types</span><span class="o">.</span><span class="n">FunctionType</span><span class="p">(</span><span class="n">marshal</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">base64</span><span class="o">.</span><span class="n">b64decode</span><span class="p">(</span><span class="n">func_str</span><span class="p">)),</span> <span class="nb">globals</span><span class="p">())</span>
     <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>

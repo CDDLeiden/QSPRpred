@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>qsprpred.data.chem.standardizers.naive &mdash; QSPRpred 4.0.0a3.dev45+gdda37a341 documentation</title>
+  <title>qsprpred.data.chem.standardizers.naive &mdash; QSPRpred 4.0.0a4.dev11+g21e769c4b documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=19f00094" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/sphinx-design.min.css?v=95c83b7e" />
@@ -16,7 +16,7 @@
   
         <script src="../../../../../_static/jquery.js?v=5d32c60e"></script>
         <script src="../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-        <script src="../../../../../_static/documentation_options.js?v=62314bab"></script>
+        <script src="../../../../../_static/documentation_options.js?v=93e96b13"></script>
         <script src="../../../../../_static/doctools.js?v=9a2dae69"></script>
         <script src="../../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
         <script>
@@ -53,7 +53,7 @@
             QSPRpred
           </a>
               <div class="version">
-                v4.0.0a3.dev45+gdda37a341
+                v4.0.0a4.dev11+g21e769c4b
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../../../../search.html" method="get">
@@ -106,7 +106,7 @@
 <div class="viewcode-block" id="standardize_mol">
 <a class="viewcode-back" href="../../../../../api/qsprpred.data.chem.standardizers.html#qsprpred.data.chem.standardizers.naive.standardize_mol">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">standardize_mol</span><span class="p">(</span><span class="n">mol</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Standardizes SMILES and removes fragments</span>
+<span class="w">    </span><span class="sd">"""Standardizes SMILES and removes fragments</span>
 
 <span class="sd">    Standardizes SMILES using RDKit MolStandardize to disconnect metals,</span>
 <span class="sd">    normalize, remove salts (largest fragment), and uncharge. Followed by a second</span>
@@ -119,14 +119,14 @@
 <span class="sd">        (str | None):</span>
 <span class="sd">            Standardized SMILES or None if SMILES could not be standardized or</span>
 <span class="sd">            if SMILES does not contain carbon or contains salts after standardization</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="n">disconnector</span> <span class="o">=</span> <span class="n">rdMolStandardize</span><span class="o">.</span><span class="n">MetalDisconnector</span><span class="p">()</span>
     <span class="n">normalizer</span> <span class="o">=</span> <span class="n">rdMolStandardize</span><span class="o">.</span><span class="n">Normalizer</span><span class="p">()</span>
     <span class="n">chooser</span> <span class="o">=</span> <span class="n">rdMolStandardize</span><span class="o">.</span><span class="n">LargestFragmentChooser</span><span class="p">()</span>
     <span class="n">charger</span> <span class="o">=</span> <span class="n">rdMolStandardize</span><span class="o">.</span><span class="n">Uncharger</span><span class="p">()</span>
-    <span class="n">carbon</span> <span class="o">=</span> <span class="n">Chem</span><span class="o">.</span><span class="n">MolFromSmarts</span><span class="p">(</span><span class="s2">&quot;[#6]&quot;</span><span class="p">)</span>
-    <span class="n">salts</span> <span class="o">=</span> <span class="n">Chem</span><span class="o">.</span><span class="n">MolFromSmarts</span><span class="p">(</span><span class="s2">&quot;[Na,Zn]&quot;</span><span class="p">)</span>
+    <span class="n">carbon</span> <span class="o">=</span> <span class="n">Chem</span><span class="o">.</span><span class="n">MolFromSmarts</span><span class="p">(</span><span class="s2">"[#6]"</span><span class="p">)</span>
+    <span class="n">salts</span> <span class="o">=</span> <span class="n">Chem</span><span class="o">.</span><span class="n">MolFromSmarts</span><span class="p">(</span><span class="s2">"[Na,Zn]"</span><span class="p">)</span>
     <span class="k">try</span><span class="p">:</span>
         <span class="n">mol</span> <span class="o">=</span> <span class="n">disconnector</span><span class="o">.</span><span class="n">Disconnect</span><span class="p">(</span><span class="n">mol</span><span class="p">)</span>
         <span class="n">mol</span> <span class="o">=</span> <span class="n">normalizer</span><span class="o">.</span><span class="n">normalize</span><span class="p">(</span><span class="n">mol</span><span class="p">)</span>
@@ -144,7 +144,7 @@
         <span class="k">return</span> <span class="n">Chem</span><span class="o">.</span><span class="n">CanonSmiles</span><span class="p">(</span><span class="n">smileR</span><span class="p">)</span>
     <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
         <span class="c1"># TODO: log error</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Parsing Error:&quot;</span><span class="p">,</span> <span class="n">Chem</span><span class="o">.</span><span class="n">MolToSmiles</span><span class="p">(</span><span class="n">mol</span><span class="p">))</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"Parsing Error:"</span><span class="p">,</span> <span class="n">Chem</span><span class="o">.</span><span class="n">MolToSmiles</span><span class="p">(</span><span class="n">mol</span><span class="p">))</span>
 
     <span class="k">return</span> <span class="kc">None</span></div>
 
@@ -153,46 +153,46 @@
 <div class="viewcode-block" id="NaiveStandardizer">
 <a class="viewcode-back" href="../../../../../api/qsprpred.data.chem.standardizers.html#qsprpred.data.chem.standardizers.naive.NaiveStandardizer">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">NaiveStandardizer</span><span class="p">(</span><span class="n">ChemStandardizer</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Naive standardizer</span>
+<span class="w">    </span><span class="sd">"""Naive standardizer</span>
 
 <span class="sd">    Briefly, the standardization process involves disconnecting metals, normalizing,</span>
 <span class="sd">    removing salts (largest fragment) and charges. See</span>
 <span class="sd">    `qsprpred.data.chem.standardizers.naive.standardize_mol` for more details.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 <div class="viewcode-block" id="NaiveStandardizer.convertSMILES">
 <a class="viewcode-back" href="../../../../../api/qsprpred.data.chem.standardizers.html#qsprpred.data.chem.standardizers.naive.NaiveStandardizer.convertSMILES">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">convertSMILES</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">smiles</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Standardize SMILES using `standardize_mol`.</span>
+<span class="w">        </span><span class="sd">"""Standardize SMILES using `standardize_mol`.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            smiles (str): SMILES to be standardized</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            str | None: standardized SMILES or `None` if SMILES could not be standardized</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">mol</span> <span class="o">=</span> <span class="n">Chem</span><span class="o">.</span><span class="n">MolFromSmiles</span><span class="p">(</span><span class="n">smiles</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">standardize_mol</span><span class="p">(</span><span class="n">mol</span><span class="p">)</span></div>
 
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">settings</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Settings of the standardizer. They are empty in this case.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Settings of the standardizer. They are empty in this case."""</span>
         <span class="k">return</span> <span class="p">{}</span>
 
 <div class="viewcode-block" id="NaiveStandardizer.getID">
 <a class="viewcode-back" href="../../../../../api/qsprpred.data.chem.standardizers.html#qsprpred.data.chem.standardizers.naive.NaiveStandardizer.getID">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">getID</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return the unique identifier of the standardizer, which</span>
-<span class="sd">        in this case is &quot;NaiveStandardizer&quot; without any settings.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">return</span> <span class="s2">&quot;NaiveStandardizer&quot;</span></div>
+<span class="w">        </span><span class="sd">"""Return the unique identifier of the standardizer, which</span>
+<span class="sd">        in this case is "NaiveStandardizer" without any settings.</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="s2">"NaiveStandardizer"</span></div>
 
 
 <div class="viewcode-block" id="NaiveStandardizer.fromSettings">
 <a class="viewcode-back" href="../../../../../api/qsprpred.data.chem.standardizers.html#qsprpred.data.chem.standardizers.naive.NaiveStandardizer.fromSettings">[docs]</a>
     <span class="nd">@classmethod</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">fromSettings</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">settings</span><span class="p">:</span> <span class="nb">dict</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">&quot;NaiveStandardizer&quot;</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Create a naive standardizer from settings.</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">fromSettings</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">settings</span><span class="p">:</span> <span class="nb">dict</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">"NaiveStandardizer"</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Create a naive standardizer from settings.</span>
 <span class="sd">        In this case, the settings are ignored.</span>
 
 <span class="sd">        Args:</span>
@@ -200,7 +200,7 @@
 
 <span class="sd">        Returns:</span>
 <span class="sd">            NaiveStandardizer: a naive standardizer</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">cls</span><span class="p">()</span></div>
 </div>
 

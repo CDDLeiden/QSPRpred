@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>qsprpred.data.storage.tests &mdash; QSPRpred 4.0.0a3.dev45+gdda37a341 documentation</title>
+  <title>qsprpred.data.storage.tests &mdash; QSPRpred 4.0.0a4.dev11+g21e769c4b documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=19f00094" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=95c83b7e" />
@@ -16,7 +16,7 @@
   
         <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
         <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-        <script src="../../../../_static/documentation_options.js?v=62314bab"></script>
+        <script src="../../../../_static/documentation_options.js?v=93e96b13"></script>
         <script src="../../../../_static/doctools.js?v=9a2dae69"></script>
         <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
         <script>
@@ -53,7 +53,7 @@
             QSPRpred
           </a>
               <div class="version">
-                v4.0.0a3.dev45+gdda37a341
+                v4.0.0a4.dev11+g21e769c4b
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
@@ -121,13 +121,13 @@
 <div class="viewcode-block" id="StorageTest.setUp">
 <a class="viewcode-back" href="../../../../api/qsprpred.data.storage.html#qsprpred.data.storage.tests.StorageTest.setUp">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">setUp</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">testDir</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="vm">__file__</span><span class="p">),</span> <span class="s2">&quot;test_files&quot;</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">outputPath</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">testDir</span><span class="p">,</span> <span class="s2">&quot;output&quot;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">testDir</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="vm">__file__</span><span class="p">),</span> <span class="s2">"test_files"</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">outputPath</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">testDir</span><span class="p">,</span> <span class="s2">"output"</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">outputPath</span><span class="p">):</span>
             <span class="n">shutil</span><span class="o">.</span><span class="n">rmtree</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">outputPath</span><span class="p">)</span>
         <span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">outputPath</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">exampleFileBasic</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">testDir</span><span class="p">,</span> <span class="s2">&quot;example_table_default.csv&quot;</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">exampleFileIndex</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">testDir</span><span class="p">,</span> <span class="s2">&quot;example_table_index.csv&quot;</span><span class="p">)</span></div>
+        <span class="bp">self</span><span class="o">.</span><span class="n">exampleFileBasic</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">testDir</span><span class="p">,</span> <span class="s2">"example_table_default.csv"</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">exampleFileIndex</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">testDir</span><span class="p">,</span> <span class="s2">"example_table_index.csv"</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="StorageTest.tearDown">
@@ -153,16 +153,16 @@
 <a class="viewcode-back" href="../../../../api/qsprpred.data.storage.html#qsprpred.data.storage.tests.TabularStorageTest.getStorage">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">getStorage</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">PandasChemStore</span><span class="p">:</span>
         <span class="n">store</span> <span class="o">=</span> <span class="n">PandasChemStore</span><span class="p">(</span>
-            <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">_test_basic&quot;</span><span class="p">,</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">_test_basic"</span><span class="p">,</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">outputPath</span><span class="p">,</span>
             <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">exampleFileBasic</span><span class="p">),</span>
             <span class="n">standardizer</span><span class="o">=</span><span class="n">PapyrusStandardizer</span><span class="p">(),</span>
             <span class="n">identifier</span><span class="o">=</span><span class="n">InchiIdentifier</span><span class="p">(),</span>
         <span class="p">)</span>
         <span class="n">store</span><span class="o">.</span><span class="n">addLibrary</span><span class="p">(</span>
-            <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">store</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">_2&quot;</span><span class="p">,</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">store</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">_2"</span><span class="p">,</span>
             <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">exampleFileIndex</span><span class="p">),</span>
-            <span class="n">smiles_col</span><span class="o">=</span><span class="s2">&quot;smiles&quot;</span><span class="p">,</span>
+            <span class="n">smiles_col</span><span class="o">=</span><span class="s2">"smiles"</span><span class="p">,</span>
         <span class="p">)</span>
         <span class="k">return</span> <span class="n">store</span></div>
 
@@ -184,7 +184,7 @@
         <span class="c1"># add a new library and check consistency after reload</span>
         <span class="n">len_before</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">store</span><span class="p">)</span>
         <span class="n">added</span> <span class="o">=</span> <span class="n">store</span><span class="o">.</span><span class="n">addMols</span><span class="p">(</span>
-            <span class="p">[</span><span class="s2">&quot;CN1[C@H]2CC[C@@H]1[C@@H](C(OC)=O)[C@@H](OC(C3=CC=CC=C3)=O)C2&quot;</span><span class="p">],</span>
+            <span class="p">[</span><span class="s2">"CN1[C@H]2CC[C@@H]1[C@@H](C(OC)=O)[C@@H](OC(C3=CC=CC=C3)=O)C2"</span><span class="p">],</span>
         <span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">added</span><span class="p">),</span> <span class="mi">1</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">store</span><span class="p">),</span> <span class="n">len_before</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
@@ -201,7 +201,7 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">testInitsAndSaves</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="c1"># test default</span>
         <span class="n">store_default</span> <span class="o">=</span> <span class="n">PandasChemStore</span><span class="p">(</span>
-            <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">_test_basic&quot;</span><span class="p">,</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">_test_basic"</span><span class="p">,</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">outputPath</span><span class="p">,</span>
             <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">exampleFileBasic</span><span class="p">),</span>
             <span class="n">standardizer</span><span class="o">=</span><span class="n">PapyrusStandardizer</span><span class="p">(),</span>
@@ -214,13 +214,13 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">assertRaises</span><span class="p">(</span>
             <span class="ne">ValueError</span><span class="p">,</span>
             <span class="k">lambda</span><span class="p">:</span> <span class="n">store_default</span><span class="o">.</span><span class="n">addLibrary</span><span class="p">(</span>
-                <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">store_default</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">_library&quot;</span><span class="p">,</span>
+                <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">store_default</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">_library"</span><span class="p">,</span>
                 <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">exampleFileBasic</span><span class="p">),</span>
             <span class="p">),</span>
         <span class="p">)</span>
         <span class="c1"># add a library with duplicated molecules</span>
         <span class="n">store_default</span><span class="o">.</span><span class="n">addLibrary</span><span class="p">(</span>
-            <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">store_default</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">_2&quot;</span><span class="p">,</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">store_default</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">_2"</span><span class="p">,</span>
             <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">exampleFileBasic</span><span class="p">),</span>
         <span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">store_default</span><span class="o">.</span><span class="n">nLibs</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
@@ -228,16 +228,16 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">checkSerialization</span><span class="p">(</span><span class="n">store_default</span><span class="p">)</span>
         <span class="c1"># add a new library with additional compounds</span>
         <span class="n">store_default</span><span class="o">.</span><span class="n">addLibrary</span><span class="p">(</span>
-            <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">store_default</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">_3&quot;</span><span class="p">,</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">store_default</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">_3"</span><span class="p">,</span>
             <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">exampleFileIndex</span><span class="p">),</span>
-            <span class="n">smiles_col</span><span class="o">=</span><span class="s2">&quot;smiles&quot;</span><span class="p">,</span>
+            <span class="n">smiles_col</span><span class="o">=</span><span class="s2">"smiles"</span><span class="p">,</span>
         <span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">store_default</span><span class="o">.</span><span class="n">nLibs</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">store_default</span><span class="p">),</span> <span class="mi">3</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">checkSerialization</span><span class="p">(</span><span class="n">store_default</span><span class="p">)</span>
         <span class="c1"># test empty init</span>
         <span class="n">store_empty</span> <span class="o">=</span> <span class="n">PandasChemStore</span><span class="p">(</span>
-            <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">_test_empty&quot;</span><span class="p">,</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">_test_empty"</span><span class="p">,</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">outputPath</span><span class="p">,</span>
             <span class="n">standardizer</span><span class="o">=</span><span class="n">PapyrusStandardizer</span><span class="p">(),</span>
             <span class="n">identifier</span><span class="o">=</span><span class="n">InchiIdentifier</span><span class="p">(),</span>
@@ -248,10 +248,10 @@
         <span class="c1"># test with defaults</span>
         <span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">exampleFileIndex</span><span class="p">)</span>
         <span class="n">store_default</span> <span class="o">=</span> <span class="n">PandasChemStore</span><span class="p">(</span>
-            <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">_test_default&quot;</span><span class="p">,</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">_test_default"</span><span class="p">,</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">outputPath</span><span class="p">,</span>
             <span class="n">df</span><span class="p">,</span>
-            <span class="n">smiles_col</span><span class="o">=</span><span class="s2">&quot;smiles&quot;</span><span class="p">,</span>
+            <span class="n">smiles_col</span><span class="o">=</span><span class="s2">"smiles"</span><span class="p">,</span>
         <span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">store_default</span><span class="o">.</span><span class="n">nLibs</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">store_default</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">df</span><span class="p">))</span>
@@ -260,9 +260,9 @@
         <span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">exampleFileIndex</span><span class="p">)</span>
         <span class="n">PandasChemStore</span><span class="o">.</span><span class="n">fromDF</span><span class="p">(</span>
             <span class="n">df</span><span class="p">,</span>
-            <span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">_test_default_df&quot;</span><span class="p">,</span>
+            <span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">_test_default_df"</span><span class="p">,</span>
             <span class="n">path</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">outputPath</span><span class="p">,</span>
-            <span class="n">smiles_col</span><span class="o">=</span><span class="s2">&quot;smiles&quot;</span><span class="p">,</span>
+            <span class="n">smiles_col</span><span class="o">=</span><span class="s2">"smiles"</span><span class="p">,</span>
         <span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">store_default</span><span class="o">.</span><span class="n">nLibs</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">store_default</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">df</span><span class="p">))</span>
@@ -274,65 +274,65 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">testAddMols</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="n">store</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">getStorage</span><span class="p">()</span>
         <span class="n">len_before</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">store</span><span class="p">)</span>
-        <span class="n">added</span> <span class="o">=</span> <span class="n">store</span><span class="o">.</span><span class="n">addMols</span><span class="p">([</span><span class="s2">&quot;O=C(OCCN(CC)CC)c1ccc(N)cc1&quot;</span><span class="p">],</span> <span class="p">)</span>
+        <span class="n">added</span> <span class="o">=</span> <span class="n">store</span><span class="o">.</span><span class="n">addMols</span><span class="p">([</span><span class="s2">"O=C(OCCN(CC)CC)c1ccc(N)cc1"</span><span class="p">],</span> <span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">added</span><span class="p">),</span> <span class="mi">1</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">store</span><span class="p">),</span> <span class="n">len_before</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">checkSerialization</span><span class="p">(</span><span class="n">store</span><span class="p">)</span>
         <span class="c1"># add to a new library</span>
         <span class="n">store</span><span class="o">.</span><span class="n">addMols</span><span class="p">(</span>
-            <span class="p">[</span><span class="s2">&quot;O=C(OC(C)CN(CC)CC)c1ccc(N)cc1&quot;</span><span class="p">],</span>
-            <span class="n">library</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">store</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">_2&quot;</span><span class="p">,</span>
+            <span class="p">[</span><span class="s2">"O=C(OC(C)CN(CC)CC)c1ccc(N)cc1"</span><span class="p">],</span>
+            <span class="n">library</span><span class="o">=</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">store</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">_2"</span><span class="p">,</span>
         <span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">store</span><span class="o">.</span><span class="n">nLibs</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">store</span><span class="p">),</span> <span class="n">len_before</span> <span class="o">+</span> <span class="mi">2</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">checkSerialization</span><span class="p">(</span><span class="n">store</span><span class="p">)</span>
         <span class="c1"># add with new properties</span>
         <span class="n">mols</span> <span class="o">=</span> <span class="n">store</span><span class="o">.</span><span class="n">addMols</span><span class="p">(</span>
-            <span class="p">[</span><span class="s2">&quot;O=C(OC(CCC)CN(CC)CC)c1ccc(N)cc1&quot;</span><span class="p">,</span> <span class="s2">&quot;O=C(OC(CCC)CN(CC)CC)c1ccc(N)cc1C&quot;</span><span class="p">],</span>
-            <span class="n">props</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;new_prop&quot;</span><span class="p">:</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">]},</span>
+            <span class="p">[</span><span class="s2">"O=C(OC(CCC)CN(CC)CC)c1ccc(N)cc1"</span><span class="p">,</span> <span class="s2">"O=C(OC(CCC)CN(CC)CC)c1ccc(N)cc1C"</span><span class="p">],</span>
+            <span class="n">props</span><span class="o">=</span><span class="p">{</span><span class="s2">"new_prop"</span><span class="p">:</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">]},</span>
         <span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">mols</span><span class="p">),</span> <span class="mi">2</span><span class="p">)</span>
         <span class="k">for</span> <span class="n">idx</span><span class="p">,</span> <span class="n">mol</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">mols</span><span class="p">):</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">assertIn</span><span class="p">(</span><span class="s2">&quot;new_prop&quot;</span><span class="p">,</span> <span class="n">mol</span><span class="o">.</span><span class="n">props</span><span class="p">)</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">mol</span><span class="o">.</span><span class="n">props</span><span class="p">[</span><span class="s2">&quot;new_prop&quot;</span><span class="p">],</span> <span class="n">idx</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">assertIn</span><span class="p">(</span><span class="s2">"new_prop"</span><span class="p">,</span> <span class="n">mol</span><span class="o">.</span><span class="n">props</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">mol</span><span class="o">.</span><span class="n">props</span><span class="p">[</span><span class="s2">"new_prop"</span><span class="p">],</span> <span class="n">idx</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
         <span class="k">for</span> <span class="n">mol</span> <span class="ow">in</span> <span class="n">store</span><span class="p">:</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">assertIn</span><span class="p">(</span><span class="s2">&quot;new_prop&quot;</span><span class="p">,</span> <span class="n">mol</span><span class="o">.</span><span class="n">props</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">assertIn</span><span class="p">(</span><span class="s2">"new_prop"</span><span class="p">,</span> <span class="n">mol</span><span class="o">.</span><span class="n">props</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">store</span><span class="p">),</span> <span class="n">len_before</span> <span class="o">+</span> <span class="mi">4</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">checkSerialization</span><span class="p">(</span><span class="n">store</span><span class="p">)</span>
         <span class="c1"># add with existing properties</span>
         <span class="n">mols</span> <span class="o">=</span> <span class="n">store</span><span class="o">.</span><span class="n">addMols</span><span class="p">(</span>
             <span class="p">[</span>
-                <span class="s2">&quot;O=C(OC(CCC)CN(CC)CC)c1ccc(N)cc1C(C)C&quot;</span><span class="p">,</span>
-                <span class="s2">&quot;O=C(OC(CCC)CN(C(C)C)CC)c1ccc(N)cc1C&quot;</span><span class="p">,</span>
+                <span class="s2">"O=C(OC(CCC)CN(CC)CC)c1ccc(N)cc1C(C)C"</span><span class="p">,</span>
+                <span class="s2">"O=C(OC(CCC)CN(C(C)C)CC)c1ccc(N)cc1C"</span><span class="p">,</span>
             <span class="p">],</span>
             <span class="n">props</span><span class="o">=</span><span class="p">{</span>
-                <span class="s2">&quot;TestProp1&quot;</span><span class="p">:</span> <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">],</span>
-                <span class="s2">&quot;TestProp2&quot;</span><span class="p">:</span> <span class="p">[</span><span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">]</span>
+                <span class="s2">"TestProp1"</span><span class="p">:</span> <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">],</span>
+                <span class="s2">"TestProp2"</span><span class="p">:</span> <span class="p">[</span><span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">]</span>
             <span class="p">},</span>
         <span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">mols</span><span class="p">),</span> <span class="mi">2</span><span class="p">)</span>
         <span class="k">for</span> <span class="n">mol</span> <span class="ow">in</span> <span class="n">store</span><span class="p">:</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">assertIn</span><span class="p">(</span><span class="s2">&quot;TestProp1&quot;</span><span class="p">,</span> <span class="n">mol</span><span class="o">.</span><span class="n">props</span><span class="p">)</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">assertIn</span><span class="p">(</span><span class="s2">&quot;TestProp2&quot;</span><span class="p">,</span> <span class="n">mol</span><span class="o">.</span><span class="n">props</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">assertIn</span><span class="p">(</span><span class="s2">"TestProp1"</span><span class="p">,</span> <span class="n">mol</span><span class="o">.</span><span class="n">props</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">assertIn</span><span class="p">(</span><span class="s2">"TestProp2"</span><span class="p">,</span> <span class="n">mol</span><span class="o">.</span><span class="n">props</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">store</span><span class="p">),</span> <span class="n">len_before</span> <span class="o">+</span> <span class="mi">6</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">checkSerialization</span><span class="p">(</span><span class="n">store</span><span class="p">)</span>
         <span class="c1"># add with existing properties and new ones</span>
         <span class="n">mols</span> <span class="o">=</span> <span class="n">store</span><span class="o">.</span><span class="n">addMols</span><span class="p">(</span>
             <span class="p">[</span>
-                <span class="s2">&quot;O=C(OC(C(O)C)CN(CC)CC)c1ccc(N)cc1C(C)C&quot;</span><span class="p">,</span>
-                <span class="s2">&quot;O=C(OC(CC(N)C)CN(C(C)C)CC)c1ccc(N)cc1C&quot;</span><span class="p">,</span>
+                <span class="s2">"O=C(OC(C(O)C)CN(CC)CC)c1ccc(N)cc1C(C)C"</span><span class="p">,</span>
+                <span class="s2">"O=C(OC(CC(N)C)CN(C(C)C)CC)c1ccc(N)cc1C"</span><span class="p">,</span>
             <span class="p">],</span>
             <span class="n">props</span><span class="o">=</span><span class="p">{</span>
-                <span class="s2">&quot;TestProp1&quot;</span><span class="p">:</span> <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">],</span>
-                <span class="s2">&quot;TestProp2&quot;</span><span class="p">:</span> <span class="p">[</span><span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">],</span>
-                <span class="s2">&quot;new_prop&quot;</span><span class="p">:</span> <span class="p">[</span><span class="mi">7</span><span class="p">,</span> <span class="mi">8</span><span class="p">]</span>
+                <span class="s2">"TestProp1"</span><span class="p">:</span> <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">],</span>
+                <span class="s2">"TestProp2"</span><span class="p">:</span> <span class="p">[</span><span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">],</span>
+                <span class="s2">"new_prop"</span><span class="p">:</span> <span class="p">[</span><span class="mi">7</span><span class="p">,</span> <span class="mi">8</span><span class="p">]</span>
             <span class="p">},</span>
         <span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">mols</span><span class="p">),</span> <span class="mi">2</span><span class="p">)</span>
         <span class="k">for</span> <span class="n">mol</span> <span class="ow">in</span> <span class="n">store</span><span class="p">:</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">assertIn</span><span class="p">(</span><span class="s2">&quot;TestProp1&quot;</span><span class="p">,</span> <span class="n">mol</span><span class="o">.</span><span class="n">props</span><span class="p">)</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">assertIn</span><span class="p">(</span><span class="s2">&quot;TestProp2&quot;</span><span class="p">,</span> <span class="n">mol</span><span class="o">.</span><span class="n">props</span><span class="p">)</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">assertIn</span><span class="p">(</span><span class="s2">&quot;new_prop&quot;</span><span class="p">,</span> <span class="n">mol</span><span class="o">.</span><span class="n">props</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">assertIn</span><span class="p">(</span><span class="s2">"TestProp1"</span><span class="p">,</span> <span class="n">mol</span><span class="o">.</span><span class="n">props</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">assertIn</span><span class="p">(</span><span class="s2">"TestProp2"</span><span class="p">,</span> <span class="n">mol</span><span class="o">.</span><span class="n">props</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">assertIn</span><span class="p">(</span><span class="s2">"new_prop"</span><span class="p">,</span> <span class="n">mol</span><span class="o">.</span><span class="n">props</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">store</span><span class="p">),</span> <span class="n">len_before</span> <span class="o">+</span> <span class="mi">8</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">checkSerialization</span><span class="p">(</span><span class="n">store</span><span class="p">)</span></div>
 
@@ -363,20 +363,20 @@
         <span class="n">store</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">getStorage</span><span class="p">()</span>
         <span class="n">mol_1</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="nb">iter</span><span class="p">(</span><span class="n">store</span><span class="p">))</span>
         <span class="n">mol_2</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">store</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span>
-        <span class="n">subset</span> <span class="o">=</span> <span class="n">store</span><span class="o">.</span><span class="n">getSubset</span><span class="p">([</span><span class="s2">&quot;TestProp1&quot;</span><span class="p">,</span> <span class="s2">&quot;ExtraIndexColumn&quot;</span><span class="p">])</span>
+        <span class="n">subset</span> <span class="o">=</span> <span class="n">store</span><span class="o">.</span><span class="n">getSubset</span><span class="p">([</span><span class="s2">"TestProp1"</span><span class="p">,</span> <span class="s2">"ExtraIndexColumn"</span><span class="p">])</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">subset</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">store</span><span class="p">))</span>
         <span class="k">for</span> <span class="n">mol</span> <span class="ow">in</span> <span class="p">[</span><span class="n">mol_1</span><span class="p">,</span> <span class="n">mol_2</span><span class="p">]:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">assertIn</span><span class="p">(</span><span class="n">mol</span><span class="o">.</span><span class="n">id</span><span class="p">,</span> <span class="n">subset</span><span class="p">)</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">assertIn</span><span class="p">(</span><span class="s2">&quot;TestProp1&quot;</span><span class="p">,</span> <span class="n">subset</span><span class="p">[</span><span class="n">mol</span><span class="o">.</span><span class="n">id</span><span class="p">]</span><span class="o">.</span><span class="n">props</span><span class="p">)</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">assertIn</span><span class="p">(</span><span class="s2">&quot;ExtraIndexColumn&quot;</span><span class="p">,</span> <span class="n">subset</span><span class="p">[</span><span class="n">mol</span><span class="o">.</span><span class="n">id</span><span class="p">]</span><span class="o">.</span><span class="n">props</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">assertIn</span><span class="p">(</span><span class="s2">"TestProp1"</span><span class="p">,</span> <span class="n">subset</span><span class="p">[</span><span class="n">mol</span><span class="o">.</span><span class="n">id</span><span class="p">]</span><span class="o">.</span><span class="n">props</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">assertIn</span><span class="p">(</span><span class="s2">"ExtraIndexColumn"</span><span class="p">,</span> <span class="n">subset</span><span class="p">[</span><span class="n">mol</span><span class="o">.</span><span class="n">id</span><span class="p">]</span><span class="o">.</span><span class="n">props</span><span class="p">)</span>
         <span class="n">subset</span> <span class="o">=</span> <span class="n">store</span><span class="o">.</span><span class="n">getSubset</span><span class="p">(</span>
-            <span class="p">[</span><span class="s2">&quot;TestProp1&quot;</span><span class="p">,</span> <span class="s2">&quot;ExtraIndexColumn&quot;</span><span class="p">],</span> <span class="p">[</span><span class="n">mol_2</span><span class="o">.</span><span class="n">id</span><span class="p">,</span> <span class="n">mol_1</span><span class="o">.</span><span class="n">id</span><span class="p">]</span>
+            <span class="p">[</span><span class="s2">"TestProp1"</span><span class="p">,</span> <span class="s2">"ExtraIndexColumn"</span><span class="p">],</span> <span class="p">[</span><span class="n">mol_2</span><span class="o">.</span><span class="n">id</span><span class="p">,</span> <span class="n">mol_1</span><span class="o">.</span><span class="n">id</span><span class="p">]</span>
         <span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">subset</span><span class="p">),</span> <span class="mi">2</span><span class="p">)</span>
         <span class="k">for</span> <span class="n">mol</span> <span class="ow">in</span> <span class="p">[</span><span class="n">mol_1</span><span class="p">,</span> <span class="n">mol_2</span><span class="p">]:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">assertIn</span><span class="p">(</span><span class="n">mol</span><span class="o">.</span><span class="n">id</span><span class="p">,</span> <span class="n">subset</span><span class="p">)</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">assertIn</span><span class="p">(</span><span class="s2">&quot;TestProp1&quot;</span><span class="p">,</span> <span class="n">subset</span><span class="p">[</span><span class="n">mol</span><span class="o">.</span><span class="n">id</span><span class="p">]</span><span class="o">.</span><span class="n">props</span><span class="p">)</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">assertIn</span><span class="p">(</span><span class="s2">&quot;ExtraIndexColumn&quot;</span><span class="p">,</span> <span class="n">subset</span><span class="p">[</span><span class="n">mol</span><span class="o">.</span><span class="n">id</span><span class="p">]</span><span class="o">.</span><span class="n">props</span><span class="p">)</span></div>
+            <span class="bp">self</span><span class="o">.</span><span class="n">assertIn</span><span class="p">(</span><span class="s2">"TestProp1"</span><span class="p">,</span> <span class="n">subset</span><span class="p">[</span><span class="n">mol</span><span class="o">.</span><span class="n">id</span><span class="p">]</span><span class="o">.</span><span class="n">props</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">assertIn</span><span class="p">(</span><span class="s2">"ExtraIndexColumn"</span><span class="p">,</span> <span class="n">subset</span><span class="p">[</span><span class="n">mol</span><span class="o">.</span><span class="n">id</span><span class="p">]</span><span class="o">.</span><span class="n">props</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="TabularStorageTest.testSearch">
@@ -384,43 +384,43 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">testSearch</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="c1"># by property</span>
         <span class="n">store</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">getStorage</span><span class="p">()</span>
-        <span class="n">result</span> <span class="o">=</span> <span class="n">store</span><span class="o">.</span><span class="n">searchOnProperty</span><span class="p">(</span><span class="s2">&quot;TestProp1&quot;</span><span class="p">,</span> <span class="p">[</span><span class="mf">1.0</span><span class="p">])</span>
-        <span class="n">result</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">getProperty</span><span class="p">(</span><span class="s2">&quot;TestProp1&quot;</span><span class="p">)</span>
+        <span class="n">result</span> <span class="o">=</span> <span class="n">store</span><span class="o">.</span><span class="n">searchOnProperty</span><span class="p">(</span><span class="s2">"TestProp1"</span><span class="p">,</span> <span class="p">[</span><span class="mf">1.0</span><span class="p">])</span>
+        <span class="n">result</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">getProperty</span><span class="p">(</span><span class="s2">"TestProp1"</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">assertTrue</span><span class="p">(</span><span class="nb">all</span><span class="p">(</span><span class="n">result</span> <span class="o">==</span> <span class="mf">1.0</span><span class="p">))</span>
         <span class="c1"># using a string</span>
-        <span class="n">result</span> <span class="o">=</span> <span class="n">store</span><span class="o">.</span><span class="n">searchOnProperty</span><span class="p">(</span><span class="s2">&quot;ExtraIndexColumn&quot;</span><span class="p">,</span> <span class="p">[</span><span class="s2">&quot;Molecule8&quot;</span><span class="p">])</span>
-        <span class="n">result</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">getProperty</span><span class="p">(</span><span class="s2">&quot;ExtraIndexColumn&quot;</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">assertTrue</span><span class="p">(</span><span class="nb">all</span><span class="p">(</span><span class="n">result</span> <span class="o">==</span> <span class="s2">&quot;Molecule8&quot;</span><span class="p">))</span>
+        <span class="n">result</span> <span class="o">=</span> <span class="n">store</span><span class="o">.</span><span class="n">searchOnProperty</span><span class="p">(</span><span class="s2">"ExtraIndexColumn"</span><span class="p">,</span> <span class="p">[</span><span class="s2">"Molecule8"</span><span class="p">])</span>
+        <span class="n">result</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">getProperty</span><span class="p">(</span><span class="s2">"ExtraIndexColumn"</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertTrue</span><span class="p">(</span><span class="nb">all</span><span class="p">(</span><span class="n">result</span> <span class="o">==</span> <span class="s2">"Molecule8"</span><span class="p">))</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">result</span><span class="p">),</span> <span class="mi">1</span><span class="p">)</span>
         <span class="c1"># find non-existing</span>
-        <span class="n">result</span> <span class="o">=</span> <span class="n">store</span><span class="o">.</span><span class="n">searchOnProperty</span><span class="p">(</span><span class="s2">&quot;ExtraIndexColumn&quot;</span><span class="p">,</span> <span class="p">[</span><span class="s2">&quot;MoleculeX&quot;</span><span class="p">])</span>
+        <span class="n">result</span> <span class="o">=</span> <span class="n">store</span><span class="o">.</span><span class="n">searchOnProperty</span><span class="p">(</span><span class="s2">"ExtraIndexColumn"</span><span class="p">,</span> <span class="p">[</span><span class="s2">"MoleculeX"</span><span class="p">])</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">result</span><span class="p">),</span> <span class="mi">0</span><span class="p">)</span>
         <span class="c1"># by SMARTS</span>
         <span class="n">result</span> <span class="o">=</span> <span class="n">store</span><span class="o">.</span><span class="n">searchWithSMARTS</span><span class="p">(</span>
-            <span class="p">[</span><span class="s2">&quot;N[C@H]&quot;</span><span class="p">],</span>
-            <span class="n">name</span><span class="o">=</span><span class="s2">&quot;test_smarts&quot;</span><span class="p">,</span>
+            <span class="p">[</span><span class="s2">"N[C@H]"</span><span class="p">],</span>
+            <span class="n">name</span><span class="o">=</span><span class="s2">"test_smarts"</span><span class="p">,</span>
             <span class="n">use_chirality</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
         <span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">result</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">store</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
         <span class="c1"># using non-chiral match</span>
         <span class="n">result</span> <span class="o">=</span> <span class="n">store</span><span class="o">.</span><span class="n">searchWithSMARTS</span><span class="p">(</span>
-            <span class="p">[</span><span class="s2">&quot;N[C@H]&quot;</span><span class="p">],</span>
-            <span class="n">name</span><span class="o">=</span><span class="s2">&quot;test_smarts&quot;</span><span class="p">,</span>
+            <span class="p">[</span><span class="s2">"N[C@H]"</span><span class="p">],</span>
+            <span class="n">name</span><span class="o">=</span><span class="s2">"test_smarts"</span><span class="p">,</span>
             <span class="n">use_chirality</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
         <span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">result</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">store</span><span class="p">))</span>
         <span class="c1"># using multiple patterns</span>
         <span class="n">result</span> <span class="o">=</span> <span class="n">store</span><span class="o">.</span><span class="n">searchWithSMARTS</span><span class="p">(</span>
-            <span class="p">[</span><span class="s2">&quot;N[C@H]&quot;</span><span class="p">,</span> <span class="s2">&quot;C1CCC1&quot;</span><span class="p">],</span>
-            <span class="n">name</span><span class="o">=</span><span class="s2">&quot;test_smarts&quot;</span><span class="p">,</span>
-            <span class="n">operator</span><span class="o">=</span><span class="s2">&quot;and&quot;</span><span class="p">,</span>
+            <span class="p">[</span><span class="s2">"N[C@H]"</span><span class="p">,</span> <span class="s2">"C1CCC1"</span><span class="p">],</span>
+            <span class="n">name</span><span class="o">=</span><span class="s2">"test_smarts"</span><span class="p">,</span>
+            <span class="n">operator</span><span class="o">=</span><span class="s2">"and"</span><span class="p">,</span>
             <span class="n">use_chirality</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
         <span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">result</span><span class="p">),</span> <span class="mi">0</span><span class="p">)</span>
         <span class="n">result</span> <span class="o">=</span> <span class="n">store</span><span class="o">.</span><span class="n">searchWithSMARTS</span><span class="p">(</span>
-            <span class="p">[</span><span class="s2">&quot;N[C@H]&quot;</span><span class="p">,</span> <span class="s2">&quot;C1CCC1&quot;</span><span class="p">],</span>
-            <span class="n">name</span><span class="o">=</span><span class="s2">&quot;test_smarts&quot;</span><span class="p">,</span>
-            <span class="n">operator</span><span class="o">=</span><span class="s2">&quot;and&quot;</span><span class="p">,</span>
+            <span class="p">[</span><span class="s2">"N[C@H]"</span><span class="p">,</span> <span class="s2">"C1CCC1"</span><span class="p">],</span>
+            <span class="n">name</span><span class="o">=</span><span class="s2">"test_smarts"</span><span class="p">,</span>
+            <span class="n">operator</span><span class="o">=</span><span class="s2">"and"</span><span class="p">,</span>
             <span class="n">use_chirality</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
         <span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">result</span><span class="p">),</span> <span class="mi">1</span><span class="p">)</span>
@@ -445,16 +445,16 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">setUp</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">setUp</span><span class="p">()</span>
         <span class="n">store</span> <span class="o">=</span> <span class="n">PandasChemStore</span><span class="p">(</span>
-            <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">_test_basic_main&quot;</span><span class="p">,</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">_test_basic_main"</span><span class="p">,</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">outputPath</span><span class="p">,</span>
             <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">exampleFileBasic</span><span class="p">),</span>
             <span class="n">standardizer</span><span class="o">=</span><span class="n">PapyrusStandardizer</span><span class="p">(),</span>
             <span class="n">identifier</span><span class="o">=</span><span class="n">InchiIdentifier</span><span class="p">(),</span>
         <span class="p">)</span>
         <span class="n">store</span><span class="o">.</span><span class="n">addLibrary</span><span class="p">(</span>
-            <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">store</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">_2&quot;</span><span class="p">,</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">store</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">_2"</span><span class="p">,</span>
             <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">exampleFileIndex</span><span class="p">),</span>
-            <span class="n">smiles_col</span><span class="o">=</span><span class="s2">&quot;smiles&quot;</span><span class="p">,</span>
+            <span class="n">smiles_col</span><span class="o">=</span><span class="s2">"smiles"</span><span class="p">,</span>
         <span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">main</span> <span class="o">=</span> <span class="n">store</span></div>
 
@@ -463,7 +463,7 @@
 <a class="viewcode-back" href="../../../../api/qsprpred.data.storage.html#qsprpred.data.storage.tests.TabularRepresentationStorageTest.getStorage">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">getStorage</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">PandasRepresentationStore</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">PandasRepresentationStore</span><span class="p">(</span>
-            <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">_test_basic&quot;</span><span class="p">,</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">_test_basic"</span><span class="p">,</span>
             <span class="n">path</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">outputPath</span><span class="p">,</span>
             <span class="n">chem_store</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">main</span><span class="p">,</span>
         <span class="p">)</span></div>
@@ -492,8 +492,8 @@
                 <span class="n">sdfs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">Chem</span><span class="o">.</span><span class="n">MolToMolBlock</span><span class="p">(</span><span class="n">rd_mol</span><span class="p">,</span> <span class="n">confId</span><span class="o">=</span><span class="n">conf</span><span class="o">.</span><span class="n">GetId</span><span class="p">()))</span>
         <span class="c1"># add them as representations</span>
         <span class="n">store</span><span class="o">.</span><span class="n">addMols</span><span class="p">(</span><span class="n">smiles</span><span class="p">,</span> <span class="p">{</span>
-            <span class="s2">&quot;parent_id&quot;</span><span class="p">:</span> <span class="n">parent_ids</span><span class="p">,</span>
-            <span class="s2">&quot;sdf&quot;</span><span class="p">:</span> <span class="n">sdfs</span><span class="p">,</span>
+            <span class="s2">"parent_id"</span><span class="p">:</span> <span class="n">parent_ids</span><span class="p">,</span>
+            <span class="s2">"sdf"</span><span class="p">:</span> <span class="n">sdfs</span><span class="p">,</span>
         <span class="p">})</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">store</span><span class="o">.</span><span class="n">representations</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">parent_ids</span><span class="p">))</span></div>
 

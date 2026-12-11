@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>qsprpred.data.tables.tests &mdash; QSPRpred 4.0.0a3.dev45+gdda37a341 documentation</title>
+  <title>qsprpred.data.tables.tests &mdash; QSPRpred 4.0.0a4.dev11+g21e769c4b documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=19f00094" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=95c83b7e" />
@@ -16,7 +16,7 @@
   
         <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
         <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-        <script src="../../../../_static/documentation_options.js?v=62314bab"></script>
+        <script src="../../../../_static/documentation_options.js?v=93e96b13"></script>
         <script src="../../../../_static/doctools.js?v=9a2dae69"></script>
         <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
         <script>
@@ -53,7 +53,7 @@
             QSPRpred
           </a>
               <div class="version">
-                v4.0.0a3.dev45+gdda37a341
+                v4.0.0a4.dev11+g21e769c4b
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
@@ -139,7 +139,7 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">getStorage</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="n">df</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">getSmallDF</span><span class="p">()</span>
         <span class="k">return</span> <span class="n">PandasChemStore</span><span class="p">(</span>
-            <span class="s2">&quot;test&quot;</span><span class="p">,</span>
+            <span class="s2">"test"</span><span class="p">,</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">generatedDataPath</span><span class="p">,</span>
             <span class="n">df</span><span class="p">,</span>
             <span class="n">standardizer</span><span class="o">=</span><span class="n">PapyrusStandardizer</span><span class="p">(),</span>
@@ -158,13 +158,13 @@
 <div class="viewcode-block" id="TestMolTable.testTableCreation">
 <a class="viewcode-back" href="../../../../api/qsprpred.data.tables.html#qsprpred.data.tables.tests.TestMolTable.testTableCreation">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">testTableCreation</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Test the creation of a table from a data set.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Test the creation of a table from a data set."""</span>
         <span class="n">storage</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">getStorage</span><span class="p">()</span>
         <span class="n">mt</span> <span class="o">=</span> <span class="n">MoleculeTable</span><span class="p">(</span><span class="n">storage</span><span class="p">,</span> <span class="n">path</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">generatedDataPath</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">mt</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">storage</span><span class="p">))</span>
         <span class="c1"># from SMILES</span>
         <span class="n">mt</span> <span class="o">=</span> <span class="n">MoleculeTable</span><span class="o">.</span><span class="n">fromSMILES</span><span class="p">(</span>
-            <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">mt</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">_from_smiles&quot;</span><span class="p">,</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">mt</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">_from_smiles"</span><span class="p">,</span>
             <span class="nb">list</span><span class="p">(</span><span class="n">storage</span><span class="o">.</span><span class="n">smiles</span><span class="p">),</span>
             <span class="n">path</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">generatedDataPath</span><span class="p">,</span>
             <span class="n">standardizer</span><span class="o">=</span><span class="n">PapyrusStandardizer</span><span class="p">(),</span>
@@ -174,8 +174,8 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">mt</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">storage</span><span class="p">))</span>
         <span class="c1"># from table file</span>
         <span class="n">mt</span> <span class="o">=</span> <span class="n">MoleculeTable</span><span class="o">.</span><span class="n">fromTableFile</span><span class="p">(</span>
-            <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">mt</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">_from_file&quot;</span><span class="p">,</span>
-            <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">inputDataPath</span><span class="si">}</span><span class="s2">/test_data.tsv&quot;</span><span class="p">,</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">mt</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">_from_file"</span><span class="p">,</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">inputDataPath</span><span class="si">}</span><span class="s2">/test_data.tsv"</span><span class="p">,</span>
             <span class="n">path</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">generatedDataPath</span><span class="p">,</span>
         <span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">mt</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">storage</span><span class="p">))</span></div>
@@ -194,7 +194,7 @@
         <span class="n">random_new_folder</span> <span class="o">=</span> <span class="n">tempfile</span><span class="o">.</span><span class="n">mkdtemp</span><span class="p">()</span>
         <span class="n">shutil</span><span class="o">.</span><span class="n">move</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">generatedDataPath</span><span class="p">,</span> <span class="n">random_new_folder</span><span class="p">)</span>
         <span class="n">mt_moved</span> <span class="o">=</span> <span class="n">MoleculeTable</span><span class="o">.</span><span class="n">fromFile</span><span class="p">(</span>
-            <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">random_new_folder</span><span class="p">,</span> <span class="s2">&quot;datasets&quot;</span><span class="p">,</span> <span class="n">mt</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="s2">&quot;meta.json&quot;</span><span class="p">)</span>
+            <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">random_new_folder</span><span class="p">,</span> <span class="s2">"datasets"</span><span class="p">,</span> <span class="n">mt</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="s2">"meta.json"</span><span class="p">)</span>
         <span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">mt</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">mt_moved</span><span class="p">))</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">assertListEqual</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">mt</span><span class="o">.</span><span class="n">smiles</span><span class="p">),</span> <span class="nb">list</span><span class="p">(</span><span class="n">mt_moved</span><span class="o">.</span><span class="n">smiles</span><span class="p">))</span></div>
@@ -221,7 +221,7 @@
         <span class="n">random_new_folder</span> <span class="o">=</span> <span class="n">tempfile</span><span class="o">.</span><span class="n">mkdtemp</span><span class="p">()</span>
         <span class="n">shutil</span><span class="o">.</span><span class="n">move</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">generatedDataPath</span><span class="p">,</span> <span class="n">random_new_folder</span><span class="p">)</span>
         <span class="n">mt_moved</span> <span class="o">=</span> <span class="n">MoleculeTable</span><span class="o">.</span><span class="n">fromFile</span><span class="p">(</span>
-            <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">random_new_folder</span><span class="p">,</span> <span class="s2">&quot;datasets&quot;</span><span class="p">,</span> <span class="n">mt</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="s2">&quot;meta.json&quot;</span><span class="p">)</span>
+            <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">random_new_folder</span><span class="p">,</span> <span class="s2">"datasets"</span><span class="p">,</span> <span class="n">mt</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="s2">"meta.json"</span><span class="p">)</span>
         <span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">mt_moved</span><span class="o">.</span><span class="n">descriptors</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">mt</span><span class="o">.</span><span class="n">descriptors</span><span class="p">))</span>
         <span class="c1"># drop descriptors</span>
@@ -300,7 +300,7 @@
         <span class="n">random_new_folder</span> <span class="o">=</span> <span class="n">tempfile</span><span class="o">.</span><span class="n">mkdtemp</span><span class="p">()</span>
         <span class="n">shutil</span><span class="o">.</span><span class="n">move</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">generatedDataPath</span><span class="p">,</span> <span class="n">random_new_folder</span><span class="p">)</span>
         <span class="n">mt_moved</span> <span class="o">=</span> <span class="n">MoleculeTable</span><span class="o">.</span><span class="n">fromFile</span><span class="p">(</span>
-            <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">random_new_folder</span><span class="p">,</span> <span class="s2">&quot;datasets&quot;</span><span class="p">,</span> <span class="n">mt_sub</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="s2">&quot;meta.json&quot;</span><span class="p">)</span>
+            <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">random_new_folder</span><span class="p">,</span> <span class="s2">"datasets"</span><span class="p">,</span> <span class="n">mt_sub</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="s2">"meta.json"</span><span class="p">)</span>
         <span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">mt_sub</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">mt_moved</span><span class="p">))</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">assertListEqual</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">mt_sub</span><span class="o">.</span><span class="n">smiles</span><span class="p">),</span> <span class="nb">list</span><span class="p">(</span><span class="n">mt_moved</span><span class="o">.</span><span class="n">smiles</span><span class="p">))</span>
@@ -324,8 +324,8 @@
 <div class="viewcode-block" id="TestQSPRTable">
 <a class="viewcode-back" href="../../../../api/qsprpred.data.tables.html#qsprpred.data.tables.tests.TestQSPRTable">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">TestQSPRTable</span><span class="p">(</span><span class="n">DataSetsPathMixIn</span><span class="p">,</span> <span class="n">QSPRTestCase</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Simple tests for dataset creation and serialization under different conditions</span>
-<span class="sd">    and error states.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Simple tests for dataset creation and serialization under different conditions</span>
+<span class="sd">    and error states."""</span>
 
 <div class="viewcode-block" id="TestQSPRTable.setUp">
 <a class="viewcode-back" href="../../../../api/qsprpred.data.tables.html#qsprpred.data.tables.tests.TestQSPRTable.setUp">[docs]</a>
@@ -337,12 +337,12 @@
 <div class="viewcode-block" id="TestQSPRTable.checkConsistency">
 <a class="viewcode-back" href="../../../../api/qsprpred.data.tables.html#qsprpred.data.tables.tests.TestQSPRTable.checkConsistency">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">checkConsistency</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">ds</span><span class="p">:</span> <span class="n">QSPRDataSet</span><span class="p">):</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">assertNotIn</span><span class="p">(</span><span class="s2">&quot;Notes&quot;</span><span class="p">,</span> <span class="n">ds</span><span class="o">.</span><span class="n">getProperties</span><span class="p">())</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">assertNotIn</span><span class="p">(</span><span class="s2">&quot;HBD&quot;</span><span class="p">,</span> <span class="n">ds</span><span class="o">.</span><span class="n">getProperties</span><span class="p">())</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertNotIn</span><span class="p">(</span><span class="s2">"Notes"</span><span class="p">,</span> <span class="n">ds</span><span class="o">.</span><span class="n">getProperties</span><span class="p">())</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertNotIn</span><span class="p">(</span><span class="s2">"HBD"</span><span class="p">,</span> <span class="n">ds</span><span class="o">.</span><span class="n">getProperties</span><span class="p">())</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">assertTrue</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">getSmallDF</span><span class="p">())</span> <span class="o">-</span> <span class="mi">1</span> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span><span class="n">ds</span><span class="p">))</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">ds</span><span class="o">.</span><span class="n">targetProperties</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">task</span><span class="p">,</span> <span class="n">TargetTasks</span><span class="o">.</span><span class="n">REGRESSION</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">assertTrue</span><span class="p">(</span><span class="n">ds</span><span class="o">.</span><span class="n">hasProperty</span><span class="p">(</span><span class="s2">&quot;CL&quot;</span><span class="p">))</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">ds</span><span class="o">.</span><span class="n">targetProperties</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="s2">&quot;CL&quot;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertTrue</span><span class="p">(</span><span class="n">ds</span><span class="o">.</span><span class="n">hasProperty</span><span class="p">(</span><span class="s2">"CL"</span><span class="p">))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">ds</span><span class="o">.</span><span class="n">targetProperties</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="s2">"CL"</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">ds</span><span class="o">.</span><span class="n">getDescriptors</span><span class="p">()),</span> <span class="nb">len</span><span class="p">(</span><span class="n">ds</span><span class="p">))</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">ds</span><span class="o">.</span><span class="n">getTargets</span><span class="p">()),</span> <span class="nb">len</span><span class="p">(</span><span class="n">ds</span><span class="p">))</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">ds</span><span class="o">.</span><span class="n">getDescriptors</span><span class="p">()</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="mi">128</span><span class="p">)</span></div>
@@ -354,15 +354,15 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">assertTrue</span><span class="p">(</span><span class="n">ds</span><span class="o">.</span><span class="n">isMultiTask</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">ds</span><span class="o">.</span><span class="n">nTargetProperties</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">ds</span><span class="o">.</span><span class="n">targetProperties</span><span class="p">),</span> <span class="mi">2</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">ds</span><span class="o">.</span><span class="n">targetProperties</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="s2">&quot;CL&quot;</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">ds</span><span class="o">.</span><span class="n">targetProperties</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="s2">&quot;fu&quot;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">ds</span><span class="o">.</span><span class="n">targetProperties</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="s2">"CL"</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">ds</span><span class="o">.</span><span class="n">targetProperties</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="s2">"fu"</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">ds</span><span class="o">.</span><span class="n">targetProperties</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">task</span><span class="p">,</span> <span class="n">TargetTasks</span><span class="o">.</span><span class="n">REGRESSION</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">ds</span><span class="o">.</span><span class="n">targetProperties</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">task</span><span class="p">,</span> <span class="n">TargetTasks</span><span class="o">.</span><span class="n">REGRESSION</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">ds</span><span class="o">.</span><span class="n">getDescriptors</span><span class="p">()),</span> <span class="nb">len</span><span class="p">(</span><span class="n">ds</span><span class="p">))</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">ds</span><span class="o">.</span><span class="n">getTargets</span><span class="p">()),</span> <span class="nb">len</span><span class="p">(</span><span class="n">ds</span><span class="p">))</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">ds</span><span class="o">.</span><span class="n">getTargets</span><span class="p">()</span><span class="o">.</span><span class="n">columns</span><span class="p">),</span> <span class="mi">2</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">ds</span><span class="o">.</span><span class="n">getTargets</span><span class="p">()</span><span class="o">.</span><span class="n">columns</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="s2">&quot;CL&quot;</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">ds</span><span class="o">.</span><span class="n">getTargets</span><span class="p">()</span><span class="o">.</span><span class="n">columns</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="s2">&quot;fu&quot;</span><span class="p">)</span></div>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">ds</span><span class="o">.</span><span class="n">getTargets</span><span class="p">()</span><span class="o">.</span><span class="n">columns</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="s2">"CL"</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">ds</span><span class="o">.</span><span class="n">getTargets</span><span class="p">()</span><span class="o">.</span><span class="n">columns</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="s2">"fu"</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="TestQSPRTable.checkConsistencySingleclass">
@@ -371,12 +371,12 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">assertFalse</span><span class="p">(</span><span class="n">ds</span><span class="o">.</span><span class="n">isMultiTask</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">ds</span><span class="o">.</span><span class="n">nTargetProperties</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">ds</span><span class="o">.</span><span class="n">targetProperties</span><span class="p">),</span> <span class="mi">1</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">ds</span><span class="o">.</span><span class="n">targetProperties</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="s2">&quot;CL&quot;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">ds</span><span class="o">.</span><span class="n">targetProperties</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="s2">"CL"</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">ds</span><span class="o">.</span><span class="n">targetProperties</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">task</span><span class="p">,</span> <span class="n">TargetTasks</span><span class="o">.</span><span class="n">REGRESSION</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">ds</span><span class="o">.</span><span class="n">getDescriptors</span><span class="p">()),</span> <span class="nb">len</span><span class="p">(</span><span class="n">ds</span><span class="p">))</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">ds</span><span class="o">.</span><span class="n">getTargets</span><span class="p">()),</span> <span class="nb">len</span><span class="p">(</span><span class="n">ds</span><span class="p">))</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">ds</span><span class="o">.</span><span class="n">getTargets</span><span class="p">()</span><span class="o">.</span><span class="n">columns</span><span class="p">),</span> <span class="mi">1</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">ds</span><span class="o">.</span><span class="n">getTargets</span><span class="p">()</span><span class="o">.</span><span class="n">columns</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="s2">&quot;CL&quot;</span><span class="p">)</span></div>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">ds</span><span class="o">.</span><span class="n">getTargets</span><span class="p">()</span><span class="o">.</span><span class="n">columns</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="s2">"CL"</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="TestQSPRTable.checkBadInit">
@@ -384,11 +384,11 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">checkBadInit</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">ds</span><span class="p">):</span>
         <span class="n">ds_copy</span> <span class="o">=</span> <span class="n">deepcopy</span><span class="p">(</span><span class="n">ds</span><span class="p">)</span>
         <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">assertRaises</span><span class="p">(</span><span class="ne">AssertionError</span><span class="p">):</span>
-            <span class="n">ds_copy</span><span class="o">.</span><span class="n">makeClassification</span><span class="p">(</span><span class="s2">&quot;CL&quot;</span><span class="p">,</span> <span class="p">[])</span>
+            <span class="n">ds_copy</span><span class="o">.</span><span class="n">makeClassification</span><span class="p">(</span><span class="s2">"CL"</span><span class="p">,</span> <span class="p">[])</span>
         <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">assertRaises</span><span class="p">(</span><span class="ne">AssertionError</span><span class="p">):</span>
-            <span class="n">ds_copy</span><span class="o">.</span><span class="n">makeClassification</span><span class="p">(</span><span class="s2">&quot;CL&quot;</span><span class="p">,</span> <span class="n">th</span><span class="o">=</span><span class="mf">6.5</span><span class="p">)</span>
+            <span class="n">ds_copy</span><span class="o">.</span><span class="n">makeClassification</span><span class="p">(</span><span class="s2">"CL"</span><span class="p">,</span> <span class="n">th</span><span class="o">=</span><span class="mf">6.5</span><span class="p">)</span>
         <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">assertRaises</span><span class="p">(</span><span class="ne">AssertionError</span><span class="p">):</span>
-            <span class="n">ds_copy</span><span class="o">.</span><span class="n">makeClassification</span><span class="p">(</span><span class="s2">&quot;CL&quot;</span><span class="p">,</span> <span class="n">th</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">])</span>
+            <span class="n">ds_copy</span><span class="o">.</span><span class="n">makeClassification</span><span class="p">(</span><span class="s2">"CL"</span><span class="p">,</span> <span class="n">th</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">])</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">ds_copy</span><span class="o">.</span><span class="n">targetProperties</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">ds</span><span class="o">.</span><span class="n">targetProperties</span><span class="p">))</span>
         <span class="k">for</span> <span class="n">tp</span><span class="p">,</span> <span class="n">tp_copy</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">ds</span><span class="o">.</span><span class="n">targetProperties</span><span class="p">,</span> <span class="n">ds_copy</span><span class="o">.</span><span class="n">targetProperties</span><span class="p">):</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">tp</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">tp_copy</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
@@ -438,87 +438,87 @@
 <div class="viewcode-block" id="TestQSPRTable.testDefaults">
 <a class="viewcode-back" href="../../../../api/qsprpred.data.tables.html#qsprpred.data.tables.tests.TestQSPRTable.testDefaults">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">testDefaults</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Test basic dataset creation and serialization with mostly default options.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Test basic dataset creation and serialization with mostly default options."""</span>
         <span class="c1"># create a basic regression data set</span>
         <span class="n">storage</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">getStorage</span><span class="p">(</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">getSmallDF</span><span class="p">(),</span>
-            <span class="s2">&quot;test_defaults_storage&quot;</span><span class="p">,</span>
+            <span class="s2">"test_defaults_storage"</span><span class="p">,</span>
             <span class="n">n_jobs</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">nCPU</span><span class="p">,</span>
             <span class="n">chunk_size</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">chunkSize</span><span class="p">,</span>
         <span class="p">)</span>
         <span class="n">dataset</span> <span class="o">=</span> <span class="n">QSPRTable</span><span class="p">(</span>
             <span class="n">storage</span><span class="p">,</span>
-            <span class="s2">&quot;test_defaults&quot;</span><span class="p">,</span>
+            <span class="s2">"test_defaults"</span><span class="p">,</span>
             <span class="p">[{</span>
-                <span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="s2">&quot;CL&quot;</span><span class="p">,</span>
-                <span class="s2">&quot;task&quot;</span><span class="p">:</span> <span class="n">TargetTasks</span><span class="o">.</span><span class="n">REGRESSION</span>
+                <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"CL"</span><span class="p">,</span>
+                <span class="s2">"task"</span><span class="p">:</span> <span class="n">TargetTasks</span><span class="o">.</span><span class="n">REGRESSION</span>
             <span class="p">}],</span>
             <span class="n">path</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">generatedDataPath</span><span class="p">,</span>
         <span class="p">)</span>
         <span class="n">dataset</span><span class="o">.</span><span class="n">addDescriptors</span><span class="p">([</span><span class="n">MorganFP</span><span class="p">(</span><span class="n">radius</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">nBits</span><span class="o">=</span><span class="mi">128</span><span class="p">)])</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">assertIn</span><span class="p">(</span><span class="s2">&quot;HBD&quot;</span><span class="p">,</span> <span class="n">dataset</span><span class="o">.</span><span class="n">getProperties</span><span class="p">())</span>
-        <span class="n">dataset</span><span class="o">.</span><span class="n">removeProperty</span><span class="p">(</span><span class="s2">&quot;HBD&quot;</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">assertNotIn</span><span class="p">(</span><span class="s2">&quot;HBD&quot;</span><span class="p">,</span> <span class="n">dataset</span><span class="o">.</span><span class="n">getProperties</span><span class="p">())</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertIn</span><span class="p">(</span><span class="s2">"HBD"</span><span class="p">,</span> <span class="n">dataset</span><span class="o">.</span><span class="n">getProperties</span><span class="p">())</span>
+        <span class="n">dataset</span><span class="o">.</span><span class="n">removeProperty</span><span class="p">(</span><span class="s2">"HBD"</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertNotIn</span><span class="p">(</span><span class="s2">"HBD"</span><span class="p">,</span> <span class="n">dataset</span><span class="o">.</span><span class="n">getProperties</span><span class="p">())</span>
         <span class="n">stopwatch</span> <span class="o">=</span> <span class="n">StopWatch</span><span class="p">()</span>
         <span class="n">dataset</span><span class="o">.</span><span class="n">save</span><span class="p">()</span>
-        <span class="n">stopwatch</span><span class="o">.</span><span class="n">stop</span><span class="p">(</span><span class="s2">&quot;Saving took: &quot;</span><span class="p">)</span>
+        <span class="n">stopwatch</span><span class="o">.</span><span class="n">stop</span><span class="p">(</span><span class="s2">"Saving took: "</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">assertTrue</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">dataset</span><span class="o">.</span><span class="n">metaFile</span><span class="p">))</span>
         <span class="c1"># load the data set again and check if everything is consistent after loading</span>
         <span class="c1"># creation from file</span>
         <span class="n">stopwatch</span><span class="o">.</span><span class="n">reset</span><span class="p">()</span>
         <span class="n">dataset_new</span> <span class="o">=</span> <span class="n">QSPRTable</span><span class="o">.</span><span class="n">fromFile</span><span class="p">(</span><span class="n">dataset</span><span class="o">.</span><span class="n">metaFile</span><span class="p">)</span>
-        <span class="n">stopwatch</span><span class="o">.</span><span class="n">stop</span><span class="p">(</span><span class="s2">&quot;Loading from file took: &quot;</span><span class="p">)</span>
+        <span class="n">stopwatch</span><span class="o">.</span><span class="n">stop</span><span class="p">(</span><span class="s2">"Loading from file took: "</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">checkConsistency</span><span class="p">(</span><span class="n">dataset_new</span><span class="p">)</span>
         <span class="c1"># creation by reinitialization</span>
         <span class="n">stopwatch</span><span class="o">.</span><span class="n">reset</span><span class="p">()</span>
         <span class="n">dataset_new</span> <span class="o">=</span> <span class="n">QSPRTable</span><span class="o">.</span><span class="n">fromFile</span><span class="p">(</span><span class="n">dataset</span><span class="o">.</span><span class="n">metaFile</span><span class="p">)</span>
-        <span class="n">stopwatch</span><span class="o">.</span><span class="n">stop</span><span class="p">(</span><span class="s2">&quot;Reinitialization took: &quot;</span><span class="p">)</span>
+        <span class="n">stopwatch</span><span class="o">.</span><span class="n">stop</span><span class="p">(</span><span class="s2">"Reinitialization took: "</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">checkConsistency</span><span class="p">(</span><span class="n">dataset_new</span><span class="p">)</span>
         <span class="c1"># creation from a table file</span>
         <span class="n">stopwatch</span><span class="o">.</span><span class="n">reset</span><span class="p">()</span>
         <span class="n">dataset_new</span> <span class="o">=</span> <span class="n">QSPRTable</span><span class="o">.</span><span class="n">fromTableFile</span><span class="p">(</span>
-            <span class="s2">&quot;test_defaults&quot;</span><span class="p">,</span>
-            <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">inputDataPath</span><span class="si">}</span><span class="s2">/test_data.tsv&quot;</span><span class="p">,</span>
+            <span class="s2">"test_defaults"</span><span class="p">,</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">inputDataPath</span><span class="si">}</span><span class="s2">/test_data.tsv"</span><span class="p">,</span>
             <span class="n">path</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">generatedDataPath</span><span class="p">,</span>
             <span class="n">target_props</span><span class="o">=</span><span class="p">[{</span>
-                <span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="s2">&quot;CL&quot;</span><span class="p">,</span>
-                <span class="s2">&quot;task&quot;</span><span class="p">:</span> <span class="n">TargetTasks</span><span class="o">.</span><span class="n">REGRESSION</span>
+                <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"CL"</span><span class="p">,</span>
+                <span class="s2">"task"</span><span class="p">:</span> <span class="n">TargetTasks</span><span class="o">.</span><span class="n">REGRESSION</span>
             <span class="p">}],</span>
         <span class="p">)</span>
-        <span class="n">stopwatch</span><span class="o">.</span><span class="n">stop</span><span class="p">(</span><span class="s2">&quot;Loading from table file took: &quot;</span><span class="p">)</span>
+        <span class="n">stopwatch</span><span class="o">.</span><span class="n">stop</span><span class="p">(</span><span class="s2">"Loading from table file took: "</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">assertTrue</span><span class="p">(</span><span class="nb">isinstance</span><span class="p">(</span><span class="n">dataset_new</span><span class="p">,</span> <span class="n">QSPRTable</span><span class="p">))</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">checkConsistency</span><span class="p">(</span><span class="n">dataset_new</span><span class="p">)</span>
         <span class="c1"># creation from a table file with a new name</span>
         <span class="n">dataset_new</span> <span class="o">=</span> <span class="n">QSPRTable</span><span class="o">.</span><span class="n">fromTableFile</span><span class="p">(</span>
-            <span class="s2">&quot;test_defaults_new&quot;</span><span class="p">,</span>  <span class="c1"># new name implies HBD below should exist again</span>
-            <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">inputDataPath</span><span class="si">}</span><span class="s2">/test_data.tsv&quot;</span><span class="p">,</span>
+            <span class="s2">"test_defaults_new"</span><span class="p">,</span>  <span class="c1"># new name implies HBD below should exist again</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">inputDataPath</span><span class="si">}</span><span class="s2">/test_data.tsv"</span><span class="p">,</span>
             <span class="n">target_props</span><span class="o">=</span><span class="p">[{</span>
-                <span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="s2">&quot;CL&quot;</span><span class="p">,</span>
-                <span class="s2">&quot;task&quot;</span><span class="p">:</span> <span class="n">TargetTasks</span><span class="o">.</span><span class="n">REGRESSION</span>
+                <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"CL"</span><span class="p">,</span>
+                <span class="s2">"task"</span><span class="p">:</span> <span class="n">TargetTasks</span><span class="o">.</span><span class="n">REGRESSION</span>
             <span class="p">}],</span>
             <span class="n">path</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">generatedDataPath</span><span class="p">,</span>
         <span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">assertTrue</span><span class="p">(</span><span class="nb">isinstance</span><span class="p">(</span><span class="n">dataset_new</span><span class="p">,</span> <span class="n">QSPRTable</span><span class="p">))</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">assertIn</span><span class="p">(</span><span class="s2">&quot;HBD&quot;</span><span class="p">,</span> <span class="n">dataset_new</span><span class="o">.</span><span class="n">getProperties</span><span class="p">())</span>
-        <span class="n">dataset_new</span><span class="o">.</span><span class="n">removeProperty</span><span class="p">(</span><span class="s2">&quot;HBD&quot;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertIn</span><span class="p">(</span><span class="s2">"HBD"</span><span class="p">,</span> <span class="n">dataset_new</span><span class="o">.</span><span class="n">getProperties</span><span class="p">())</span>
+        <span class="n">dataset_new</span><span class="o">.</span><span class="n">removeProperty</span><span class="p">(</span><span class="s2">"HBD"</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">dataset_new</span><span class="o">.</span><span class="n">getDescriptors</span><span class="p">()</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="mi">0</span><span class="p">)</span>
         <span class="n">dataset_new</span><span class="o">.</span><span class="n">addDescriptors</span><span class="p">([</span><span class="n">MorganFP</span><span class="p">(</span><span class="n">radius</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">nBits</span><span class="o">=</span><span class="mi">128</span><span class="p">)])</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">checkConsistency</span><span class="p">(</span><span class="n">dataset_new</span><span class="p">)</span>
         <span class="c1"># test subset creation</span>
         <span class="n">descriptors</span> <span class="o">=</span> <span class="n">dataset_new</span><span class="o">.</span><span class="n">getDescriptors</span><span class="p">()</span>
         <span class="n">targets</span> <span class="o">=</span> <span class="n">dataset_new</span><span class="o">.</span><span class="n">getTargets</span><span class="p">()</span>
-        <span class="n">subset</span> <span class="o">=</span> <span class="n">dataset_new</span><span class="o">.</span><span class="n">getSubset</span><span class="p">([</span><span class="s2">&quot;CL&quot;</span><span class="p">],</span> <span class="n">path</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">generatedDataPath</span><span class="p">)</span>
+        <span class="n">subset</span> <span class="o">=</span> <span class="n">dataset_new</span><span class="o">.</span><span class="n">getSubset</span><span class="p">([</span><span class="s2">"CL"</span><span class="p">],</span> <span class="n">path</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">generatedDataPath</span><span class="p">)</span>
         <span class="n">props</span> <span class="o">=</span> <span class="n">subset</span><span class="o">.</span><span class="n">getProperties</span><span class="p">()</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">assertIn</span><span class="p">(</span><span class="s2">&quot;CL&quot;</span><span class="p">,</span> <span class="n">props</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">assertNotIn</span><span class="p">(</span><span class="s2">&quot;HBD&quot;</span><span class="p">,</span> <span class="n">props</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">assertNotIn</span><span class="p">(</span><span class="s2">&quot;Notes&quot;</span><span class="p">,</span> <span class="n">props</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertIn</span><span class="p">(</span><span class="s2">"CL"</span><span class="p">,</span> <span class="n">props</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertNotIn</span><span class="p">(</span><span class="s2">"HBD"</span><span class="p">,</span> <span class="n">props</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertNotIn</span><span class="p">(</span><span class="s2">"Notes"</span><span class="p">,</span> <span class="n">props</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">subset</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">dataset_new</span><span class="p">))</span>
         <span class="n">descriptors_new</span><span class="p">,</span> <span class="n">targets_new</span> <span class="o">=</span> <span class="n">subset</span><span class="o">.</span><span class="n">getDescriptors</span><span class="p">(),</span> <span class="n">subset</span><span class="o">.</span><span class="n">getTargets</span><span class="p">()</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">assertTrue</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">descriptors_new</span><span class="p">,</span> <span class="n">descriptors</span><span class="p">))</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">assertTrue</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">targets_new</span><span class="p">,</span> <span class="n">targets</span><span class="p">))</span>
         <span class="c1"># subset only first two ids</span>
         <span class="n">subset</span> <span class="o">=</span> <span class="n">dataset_new</span><span class="o">.</span><span class="n">getSubset</span><span class="p">(</span>
-            <span class="p">[</span><span class="s2">&quot;CL&quot;</span><span class="p">],</span> <span class="n">ids</span><span class="o">=</span><span class="nb">list</span><span class="p">(</span><span class="n">dataset_new</span><span class="o">.</span><span class="n">getProperty</span><span class="p">(</span><span class="n">dataset_new</span><span class="o">.</span><span class="n">idProp</span><span class="p">)[</span><span class="mi">0</span><span class="p">:</span><span class="mi">2</span><span class="p">])</span>
+            <span class="p">[</span><span class="s2">"CL"</span><span class="p">],</span> <span class="n">ids</span><span class="o">=</span><span class="nb">list</span><span class="p">(</span><span class="n">dataset_new</span><span class="o">.</span><span class="n">getProperty</span><span class="p">(</span><span class="n">dataset_new</span><span class="o">.</span><span class="n">idProp</span><span class="p">)[</span><span class="mi">0</span><span class="p">:</span><span class="mi">2</span><span class="p">])</span>
         <span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">subset</span><span class="p">),</span> <span class="mi">2</span><span class="p">)</span>
         <span class="n">descriptors_subset</span> <span class="o">=</span> <span class="n">subset</span><span class="o">.</span><span class="n">getDescriptors</span><span class="p">()</span>
@@ -547,24 +547,24 @@
 <div class="viewcode-block" id="TestQSPRTable.testMultitask">
 <a class="viewcode-back" href="../../../../api/qsprpred.data.tables.html#qsprpred.data.tables.tests.TestQSPRTable.testMultitask">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">testMultitask</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Test multi-task dataset creation and functionality.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Test multi-task dataset creation and functionality."""</span>
         <span class="n">storage</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">getStorage</span><span class="p">(</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">getSmallDF</span><span class="p">(),</span>
-            <span class="s2">&quot;testMultitask_storage&quot;</span><span class="p">,</span>
+            <span class="s2">"testMultitask_storage"</span><span class="p">,</span>
             <span class="n">n_jobs</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">nCPU</span><span class="p">,</span>
             <span class="n">chunk_size</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">chunkSize</span><span class="p">,</span>
         <span class="p">)</span>
         <span class="n">dataset</span> <span class="o">=</span> <span class="n">QSPRTable</span><span class="p">(</span>
             <span class="n">storage</span><span class="p">,</span>
-            <span class="s2">&quot;testMultitask&quot;</span><span class="p">,</span>
+            <span class="s2">"testMultitask"</span><span class="p">,</span>
             <span class="p">[</span>
                 <span class="p">{</span>
-                    <span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="s2">&quot;CL&quot;</span><span class="p">,</span>
-                    <span class="s2">&quot;task&quot;</span><span class="p">:</span> <span class="n">TargetTasks</span><span class="o">.</span><span class="n">REGRESSION</span>
+                    <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"CL"</span><span class="p">,</span>
+                    <span class="s2">"task"</span><span class="p">:</span> <span class="n">TargetTasks</span><span class="o">.</span><span class="n">REGRESSION</span>
                 <span class="p">},</span>
                 <span class="p">{</span>
-                    <span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="s2">&quot;fu&quot;</span><span class="p">,</span>
-                    <span class="s2">&quot;task&quot;</span><span class="p">:</span> <span class="n">TargetTasks</span><span class="o">.</span><span class="n">REGRESSION</span>
+                    <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"fu"</span><span class="p">,</span>
+                    <span class="s2">"task"</span><span class="p">:</span> <span class="n">TargetTasks</span><span class="o">.</span><span class="n">REGRESSION</span>
                 <span class="p">},</span>
             <span class="p">],</span>
             <span class="n">path</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">generatedDataPath</span><span class="p">,</span>
@@ -572,89 +572,89 @@
         <span class="c1"># Check that the dataset is correctly initialized</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">checkConsistencyMulticlass</span><span class="p">(</span><span class="n">dataset</span><span class="p">)</span>
         <span class="c1"># Check the dataset after dropping a task</span>
-        <span class="n">dataset</span><span class="o">.</span><span class="n">unsetTargetProperty</span><span class="p">(</span><span class="s2">&quot;fu&quot;</span><span class="p">)</span>
+        <span class="n">dataset</span><span class="o">.</span><span class="n">unsetTargetProperty</span><span class="p">(</span><span class="s2">"fu"</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">checkConsistencySingleclass</span><span class="p">(</span><span class="n">dataset</span><span class="p">)</span>
         <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">assertRaises</span><span class="p">(</span><span class="ne">AssertionError</span><span class="p">):</span>
-            <span class="n">dataset</span><span class="o">.</span><span class="n">unsetTargetProperty</span><span class="p">(</span><span class="s2">&quot;fu&quot;</span><span class="p">)</span>
+            <span class="n">dataset</span><span class="o">.</span><span class="n">unsetTargetProperty</span><span class="p">(</span><span class="s2">"fu"</span><span class="p">)</span>
         <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">assertRaises</span><span class="p">(</span><span class="ne">AssertionError</span><span class="p">):</span>
-            <span class="n">dataset</span><span class="o">.</span><span class="n">unsetTargetProperty</span><span class="p">(</span><span class="s2">&quot;CL&quot;</span><span class="p">)</span>
+            <span class="n">dataset</span><span class="o">.</span><span class="n">unsetTargetProperty</span><span class="p">(</span><span class="s2">"CL"</span><span class="p">)</span>
         <span class="c1"># Check the dataset after adding a task</span>
-        <span class="n">dataset</span><span class="o">.</span><span class="n">addTargetProperty</span><span class="p">({</span><span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="s2">&quot;fu&quot;</span><span class="p">,</span> <span class="s2">&quot;task&quot;</span><span class="p">:</span> <span class="n">TargetTasks</span><span class="o">.</span><span class="n">REGRESSION</span><span class="p">})</span>
+        <span class="n">dataset</span><span class="o">.</span><span class="n">addTargetProperty</span><span class="p">({</span><span class="s2">"name"</span><span class="p">:</span> <span class="s2">"fu"</span><span class="p">,</span> <span class="s2">"task"</span><span class="p">:</span> <span class="n">TargetTasks</span><span class="o">.</span><span class="n">REGRESSION</span><span class="p">})</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">checkConsistencyMulticlass</span><span class="p">(</span><span class="n">dataset</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="TestQSPRTable.testTargetProperty">
 <a class="viewcode-back" href="../../../../api/qsprpred.data.tables.html#qsprpred.data.tables.tests.TestQSPRTable.testTargetProperty">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">testTargetProperty</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Test target property creation and serialization</span>
+<span class="w">        </span><span class="sd">"""Test target property creation and serialization</span>
 <span class="sd">        in the context of a dataset.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">storage</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">getStorage</span><span class="p">(</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">getSmallDF</span><span class="p">(),</span>
-            <span class="s2">&quot;test_targets_storage&quot;</span><span class="p">,</span>
+            <span class="s2">"test_targets_storage"</span><span class="p">,</span>
             <span class="n">n_jobs</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">nCPU</span><span class="p">,</span>
             <span class="n">chunk_size</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">chunkSize</span><span class="p">,</span>
         <span class="p">)</span>
         <span class="n">dataset</span> <span class="o">=</span> <span class="n">QSPRTable</span><span class="p">(</span>
             <span class="n">storage</span><span class="p">,</span>
-            <span class="s2">&quot;testTargetProperty&quot;</span><span class="p">,</span>
+            <span class="s2">"testTargetProperty"</span><span class="p">,</span>
             <span class="p">[</span>
                 <span class="p">{</span>
-                    <span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="s2">&quot;CL&quot;</span><span class="p">,</span>
-                    <span class="s2">&quot;task&quot;</span><span class="p">:</span> <span class="n">TargetTasks</span><span class="o">.</span><span class="n">REGRESSION</span>
+                    <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"CL"</span><span class="p">,</span>
+                    <span class="s2">"task"</span><span class="p">:</span> <span class="n">TargetTasks</span><span class="o">.</span><span class="n">REGRESSION</span>
                 <span class="p">},</span>
                 <span class="p">{</span>
-                    <span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="s2">&quot;fu&quot;</span><span class="p">,</span>
-                    <span class="s2">&quot;task&quot;</span><span class="p">:</span> <span class="n">TargetTasks</span><span class="o">.</span><span class="n">REGRESSION</span>
+                    <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"fu"</span><span class="p">,</span>
+                    <span class="s2">"task"</span><span class="p">:</span> <span class="n">TargetTasks</span><span class="o">.</span><span class="n">REGRESSION</span>
                 <span class="p">},</span>
             <span class="p">],</span>
             <span class="n">path</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">generatedDataPath</span><span class="p">,</span>
         <span class="p">)</span>
         <span class="c1"># Check that the make classification method works as expected</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">checkBadInit</span><span class="p">(</span><span class="n">dataset</span><span class="p">)</span>
-        <span class="n">dataset</span><span class="o">.</span><span class="n">makeClassification</span><span class="p">(</span><span class="s2">&quot;CL&quot;</span><span class="p">,</span> <span class="n">th</span><span class="o">=</span><span class="p">[</span><span class="mf">6.5</span><span class="p">])</span>
-        <span class="n">dataset</span><span class="o">.</span><span class="n">makeClassification</span><span class="p">(</span><span class="s2">&quot;fu&quot;</span><span class="p">,</span> <span class="n">th</span><span class="o">=</span><span class="p">[</span><span class="mf">0.3</span><span class="p">])</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">checkClassification</span><span class="p">(</span><span class="n">dataset</span><span class="p">,</span> <span class="p">[</span><span class="s2">&quot;CL&quot;</span><span class="p">,</span> <span class="s2">&quot;fu&quot;</span><span class="p">],</span> <span class="p">[[</span><span class="mf">6.5</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.3</span><span class="p">]])</span>
-        <span class="n">dataset</span><span class="o">.</span><span class="n">makeClassification</span><span class="p">(</span><span class="s2">&quot;CL&quot;</span><span class="p">,</span> <span class="n">th</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">60</span><span class="p">])</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">checkClassification</span><span class="p">(</span><span class="n">dataset</span><span class="p">,</span> <span class="p">[</span><span class="s2">&quot;CL&quot;</span><span class="p">,</span> <span class="s2">&quot;fu&quot;</span><span class="p">],</span> <span class="p">[[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">60</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.3</span><span class="p">]])</span>
+        <span class="n">dataset</span><span class="o">.</span><span class="n">makeClassification</span><span class="p">(</span><span class="s2">"CL"</span><span class="p">,</span> <span class="n">th</span><span class="o">=</span><span class="p">[</span><span class="mf">6.5</span><span class="p">])</span>
+        <span class="n">dataset</span><span class="o">.</span><span class="n">makeClassification</span><span class="p">(</span><span class="s2">"fu"</span><span class="p">,</span> <span class="n">th</span><span class="o">=</span><span class="p">[</span><span class="mf">0.3</span><span class="p">])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">checkClassification</span><span class="p">(</span><span class="n">dataset</span><span class="p">,</span> <span class="p">[</span><span class="s2">"CL"</span><span class="p">,</span> <span class="s2">"fu"</span><span class="p">],</span> <span class="p">[[</span><span class="mf">6.5</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.3</span><span class="p">]])</span>
+        <span class="n">dataset</span><span class="o">.</span><span class="n">makeClassification</span><span class="p">(</span><span class="s2">"CL"</span><span class="p">,</span> <span class="n">th</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">60</span><span class="p">])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">checkClassification</span><span class="p">(</span><span class="n">dataset</span><span class="p">,</span> <span class="p">[</span><span class="s2">"CL"</span><span class="p">,</span> <span class="s2">"fu"</span><span class="p">],</span> <span class="p">[[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">60</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.3</span><span class="p">]])</span>
         <span class="n">dataset</span><span class="o">.</span><span class="n">save</span><span class="p">()</span>
         <span class="c1"># check precomputed threshold setting</span>
         <span class="n">df_new</span> <span class="o">=</span> <span class="n">storage</span><span class="o">.</span><span class="n">getDF</span><span class="p">()</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
-        <span class="k">del</span> <span class="n">df_new</span><span class="p">[</span><span class="s2">&quot;CL_original&quot;</span><span class="p">]</span>
+        <span class="k">del</span> <span class="n">df_new</span><span class="p">[</span><span class="s2">"CL_original"</span><span class="p">]</span>
         <span class="n">storage</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">getStorage</span><span class="p">(</span>
             <span class="n">df_new</span><span class="p">,</span>
-            <span class="s2">&quot;test_targets_storage_precomputed&quot;</span><span class="p">,</span>
+            <span class="s2">"test_targets_storage_precomputed"</span><span class="p">,</span>
             <span class="n">n_jobs</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">nCPU</span><span class="p">,</span>
             <span class="n">chunk_size</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">chunkSize</span><span class="p">,</span>
         <span class="p">)</span>
         <span class="n">dataset</span> <span class="o">=</span> <span class="n">QSPRTable</span><span class="p">(</span>
             <span class="n">storage</span><span class="p">,</span>
-            <span class="s2">&quot;testTargetProperty-precomputed&quot;</span><span class="p">,</span>
+            <span class="s2">"testTargetProperty-precomputed"</span><span class="p">,</span>
             <span class="p">[{</span>
-                <span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="s2">&quot;CL&quot;</span><span class="p">,</span>
-                <span class="s2">&quot;task&quot;</span><span class="p">:</span> <span class="n">TargetTasks</span><span class="o">.</span><span class="n">MULTICLASS</span><span class="p">,</span>
-                <span class="s2">&quot;th&quot;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
-                <span class="s2">&quot;n_classes&quot;</span><span class="p">:</span> <span class="mi">3</span>
+                <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"CL"</span><span class="p">,</span>
+                <span class="s2">"task"</span><span class="p">:</span> <span class="n">TargetTasks</span><span class="o">.</span><span class="n">MULTICLASS</span><span class="p">,</span>
+                <span class="s2">"th"</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+                <span class="s2">"n_classes"</span><span class="p">:</span> <span class="mi">3</span>
             <span class="p">}],</span>
             <span class="n">path</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">generatedDataPath</span><span class="p">,</span>
         <span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">dataset</span><span class="o">.</span><span class="n">targetProperties</span><span class="p">),</span> <span class="mi">1</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">dataset</span><span class="o">.</span><span class="n">targetProperties</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">task</span><span class="p">,</span> <span class="n">TargetTasks</span><span class="o">.</span><span class="n">MULTICLASS</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">dataset</span><span class="o">.</span><span class="n">targetProperties</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="s2">&quot;CL&quot;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">dataset</span><span class="o">.</span><span class="n">targetProperties</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="s2">"CL"</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">dataset</span><span class="o">.</span><span class="n">targetProperties</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">nClasses</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">dataset</span><span class="o">.</span><span class="n">targetProperties</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">th</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
         <span class="c1"># Check that the dataset is correctly loaded from file for classification</span>
         <span class="n">dataset</span><span class="o">.</span><span class="n">save</span><span class="p">()</span>
         <span class="n">dataset_new</span> <span class="o">=</span> <span class="n">QSPRTable</span><span class="o">.</span><span class="n">fromFile</span><span class="p">(</span><span class="n">dataset</span><span class="o">.</span><span class="n">metaFile</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">checkBadInit</span><span class="p">(</span><span class="n">dataset_new</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">checkClassification</span><span class="p">(</span><span class="n">dataset_new</span><span class="p">,</span> <span class="p">[</span><span class="s2">&quot;CL&quot;</span><span class="p">],</span> <span class="p">[</span><span class="kc">None</span><span class="p">])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">checkClassification</span><span class="p">(</span><span class="n">dataset_new</span><span class="p">,</span> <span class="p">[</span><span class="s2">"CL"</span><span class="p">],</span> <span class="p">[</span><span class="kc">None</span><span class="p">])</span>
         <span class="c1"># Check that the make regression method works as expected</span>
-        <span class="n">dataset_new</span><span class="o">.</span><span class="n">makeRegression</span><span class="p">(</span><span class="n">target_property</span><span class="o">=</span><span class="s2">&quot;CL&quot;</span><span class="p">)</span>
+        <span class="n">dataset_new</span><span class="o">.</span><span class="n">makeRegression</span><span class="p">(</span><span class="n">target_property</span><span class="o">=</span><span class="s2">"CL"</span><span class="p">)</span>
         <span class="c1"># Check that the dataset is correctly loaded from file for regression</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">checkRegression</span><span class="p">(</span><span class="n">dataset_new</span><span class="p">,</span> <span class="p">[</span><span class="s2">&quot;CL&quot;</span><span class="p">])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">checkRegression</span><span class="p">(</span><span class="n">dataset_new</span><span class="p">,</span> <span class="p">[</span><span class="s2">"CL"</span><span class="p">])</span>
         <span class="n">dataset_new</span><span class="o">.</span><span class="n">save</span><span class="p">()</span>
         <span class="n">dataset_new</span> <span class="o">=</span> <span class="n">QSPRTable</span><span class="o">.</span><span class="n">fromFile</span><span class="p">(</span><span class="n">dataset</span><span class="o">.</span><span class="n">metaFile</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">checkRegression</span><span class="p">(</span><span class="n">dataset_new</span><span class="p">,</span> <span class="p">[</span><span class="s2">&quot;CL&quot;</span><span class="p">])</span></div>
+        <span class="bp">self</span><span class="o">.</span><span class="n">checkRegression</span><span class="p">(</span><span class="n">dataset_new</span><span class="p">,</span> <span class="p">[</span><span class="s2">"CL"</span><span class="p">])</span></div>
 
 
 <div class="viewcode-block" id="TestQSPRTable.testRandomStateSplit">
@@ -669,16 +669,16 @@
         <span class="n">dataset</span><span class="o">.</span><span class="n">save</span><span class="p">()</span>
         <span class="c1"># shuffle and split</span>
         <span class="n">split</span> <span class="o">=</span> <span class="n">ShuffleSplit</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">test_size</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="n">dataset</span><span class="o">.</span><span class="n">randomState</span><span class="p">)</span>
-        <span class="n">dataset</span><span class="o">.</span><span class="n">addSplit</span><span class="p">(</span><span class="n">split</span><span class="p">,</span> <span class="s2">&quot;shufflesplit&quot;</span><span class="p">)</span>
-        <span class="n">_</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">dataset</span><span class="o">.</span><span class="n">iterSplit</span><span class="p">(</span><span class="s2">&quot;shufflesplit&quot;</span><span class="p">,</span> <span class="n">as_type</span><span class="o">=</span><span class="s2">&quot;numpy&quot;</span><span class="p">))</span>
-        <span class="n">_</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">dataset</span><span class="o">.</span><span class="n">iterSplit</span><span class="p">(</span><span class="s2">&quot;shufflesplit&quot;</span><span class="p">,</span> <span class="n">as_type</span><span class="o">=</span><span class="s2">&quot;QSPRTable&quot;</span><span class="p">))</span>
-        <span class="n">train</span><span class="p">,</span> <span class="n">test</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">dataset</span><span class="o">.</span><span class="n">iterSplit</span><span class="p">(</span><span class="s2">&quot;shufflesplit&quot;</span><span class="p">,</span> <span class="n">as_type</span><span class="o">=</span><span class="s2">&quot;ids&quot;</span><span class="p">))</span>
+        <span class="n">dataset</span><span class="o">.</span><span class="n">addSplit</span><span class="p">(</span><span class="n">split</span><span class="p">,</span> <span class="s2">"shufflesplit"</span><span class="p">)</span>
+        <span class="n">_</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">dataset</span><span class="o">.</span><span class="n">iterSplit</span><span class="p">(</span><span class="s2">"shufflesplit"</span><span class="p">,</span> <span class="n">as_type</span><span class="o">=</span><span class="s2">"numpy"</span><span class="p">))</span>
+        <span class="n">_</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">dataset</span><span class="o">.</span><span class="n">iterSplit</span><span class="p">(</span><span class="s2">"shufflesplit"</span><span class="p">,</span> <span class="n">as_type</span><span class="o">=</span><span class="s2">"QSPRTable"</span><span class="p">))</span>
+        <span class="n">train</span><span class="p">,</span> <span class="n">test</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">dataset</span><span class="o">.</span><span class="n">iterSplit</span><span class="p">(</span><span class="s2">"shufflesplit"</span><span class="p">,</span> <span class="n">as_type</span><span class="o">=</span><span class="s2">"ids"</span><span class="p">))</span>
         <span class="c1"># reload and check if orders are the same if we redo the split</span>
         <span class="c1"># with the same random state</span>
         <span class="n">dataset</span> <span class="o">=</span> <span class="n">QSPRTable</span><span class="o">.</span><span class="n">fromFile</span><span class="p">(</span><span class="n">dataset</span><span class="o">.</span><span class="n">metaFile</span><span class="p">)</span>
         <span class="n">split</span> <span class="o">=</span> <span class="n">ShuffleSplit</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">test_size</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="n">dataset</span><span class="o">.</span><span class="n">randomState</span><span class="p">)</span>
-        <span class="n">dataset</span><span class="o">.</span><span class="n">addSplit</span><span class="p">(</span><span class="n">split</span><span class="p">,</span> <span class="s2">&quot;shufflesplit2&quot;</span><span class="p">)</span>
-        <span class="n">train2</span><span class="p">,</span> <span class="n">test2</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">dataset</span><span class="o">.</span><span class="n">iterSplit</span><span class="p">(</span><span class="s2">&quot;shufflesplit2&quot;</span><span class="p">,</span> <span class="n">as_type</span><span class="o">=</span><span class="s2">&quot;ids&quot;</span><span class="p">))</span>
+        <span class="n">dataset</span><span class="o">.</span><span class="n">addSplit</span><span class="p">(</span><span class="n">split</span><span class="p">,</span> <span class="s2">"shufflesplit2"</span><span class="p">)</span>
+        <span class="n">train2</span><span class="p">,</span> <span class="n">test2</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">dataset</span><span class="o">.</span><span class="n">iterSplit</span><span class="p">(</span><span class="s2">"shufflesplit2"</span><span class="p">,</span> <span class="n">as_type</span><span class="o">=</span><span class="s2">"ids"</span><span class="p">))</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">assertListEqual</span><span class="p">(</span><span class="n">train</span><span class="p">,</span> <span class="n">train2</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">assertListEqual</span><span class="p">(</span><span class="n">test</span><span class="p">,</span> <span class="n">test2</span><span class="p">)</span></div>
 
@@ -697,16 +697,16 @@
         <span class="n">order_train</span> <span class="o">=</span> <span class="n">dataset</span><span class="o">.</span><span class="n">getDescriptors</span><span class="p">()</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
         <span class="n">order_folds</span> <span class="o">=</span> <span class="p">[]</span>
         <span class="n">split</span> <span class="o">=</span> <span class="n">KFold</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="n">shuffle</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="n">dataset</span><span class="o">.</span><span class="n">randomState</span><span class="p">)</span>
-        <span class="n">dataset</span><span class="o">.</span><span class="n">addSplit</span><span class="p">(</span><span class="n">split</span><span class="p">,</span> <span class="s2">&quot;kfold&quot;</span><span class="p">)</span>
-        <span class="k">for</span> <span class="n">ids</span> <span class="ow">in</span> <span class="n">dataset</span><span class="o">.</span><span class="n">getSplit</span><span class="p">(</span><span class="s2">&quot;kfold&quot;</span><span class="p">,</span> <span class="n">as_type</span><span class="o">=</span><span class="s2">&quot;ids&quot;</span><span class="p">):</span>
+        <span class="n">dataset</span><span class="o">.</span><span class="n">addSplit</span><span class="p">(</span><span class="n">split</span><span class="p">,</span> <span class="s2">"kfold"</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">ids</span> <span class="ow">in</span> <span class="n">dataset</span><span class="o">.</span><span class="n">getSplit</span><span class="p">(</span><span class="s2">"kfold"</span><span class="p">,</span> <span class="n">as_type</span><span class="o">=</span><span class="s2">"ids"</span><span class="p">):</span>
             <span class="n">order_folds</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">ids</span><span class="p">)</span>
         <span class="c1"># reload and check if orders are the same if we redo the folds from saved data</span>
         <span class="n">dataset</span> <span class="o">=</span> <span class="n">QSPRTable</span><span class="o">.</span><span class="n">fromFile</span><span class="p">(</span><span class="n">dataset</span><span class="o">.</span><span class="n">metaFile</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">assertListEqual</span><span class="p">(</span><span class="n">dataset</span><span class="o">.</span><span class="n">getDescriptors</span><span class="p">()</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">tolist</span><span class="p">(),</span> <span class="n">order_train</span><span class="p">)</span>
         <span class="n">split</span> <span class="o">=</span> <span class="n">KFold</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="n">shuffle</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="n">dataset</span><span class="o">.</span><span class="n">randomState</span><span class="p">)</span>
-        <span class="n">dataset</span><span class="o">.</span><span class="n">addSplit</span><span class="p">(</span><span class="n">split</span><span class="p">,</span> <span class="s2">&quot;kfold2&quot;</span><span class="p">)</span>
+        <span class="n">dataset</span><span class="o">.</span><span class="n">addSplit</span><span class="p">(</span><span class="n">split</span><span class="p">,</span> <span class="s2">"kfold2"</span><span class="p">)</span>
         <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="p">(</span><span class="n">train_index</span><span class="p">,</span> <span class="n">test_index</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span>
-                <span class="n">dataset</span><span class="o">.</span><span class="n">getSplit</span><span class="p">(</span><span class="s2">&quot;kfold2&quot;</span><span class="p">,</span> <span class="n">as_type</span><span class="o">=</span><span class="s2">&quot;ids&quot;</span><span class="p">)):</span>
+                <span class="n">dataset</span><span class="o">.</span><span class="n">getSplit</span><span class="p">(</span><span class="s2">"kfold2"</span><span class="p">,</span> <span class="n">as_type</span><span class="o">=</span><span class="s2">"ids"</span><span class="p">)):</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">assertListEqual</span><span class="p">(</span><span class="n">train_index</span><span class="p">,</span> <span class="n">order_folds</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="mi">0</span><span class="p">])</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">assertListEqual</span><span class="p">(</span><span class="n">test_index</span><span class="p">,</span> <span class="n">order_folds</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="mi">1</span><span class="p">])</span></div>
 
@@ -714,17 +714,17 @@
 <div class="viewcode-block" id="TestQSPRTable.testFilter">
 <a class="viewcode-back" href="../../../../api/qsprpred.data.tables.html#qsprpred.data.tables.tests.TestQSPRTable.testFilter">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">testFilter</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Test removing entries from the dataset using a DataFilter.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Test removing entries from the dataset using a DataFilter."""</span>
         <span class="n">dataset</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">createLargeTestDataSet</span><span class="p">()</span>
         <span class="n">remove_cation</span> <span class="o">=</span> <span class="n">CategoryFilter</span><span class="p">(</span>
-            <span class="n">prop</span><span class="o">=</span><span class="s2">&quot;moka_ionState7.4&quot;</span><span class="p">,</span>
-            <span class="n">values</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;cationic&quot;</span><span class="p">],</span>
+            <span class="n">prop</span><span class="o">=</span><span class="s2">"moka_ionState7.4"</span><span class="p">,</span>
+            <span class="n">values</span><span class="o">=</span><span class="p">[</span><span class="s2">"cationic"</span><span class="p">],</span>
             <span class="n">data_set</span><span class="o">=</span><span class="n">dataset</span>
         <span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">assertTrue</span><span class="p">((</span><span class="n">dataset</span><span class="o">.</span><span class="n">getDF</span><span class="p">()[</span><span class="s2">&quot;moka_ionState7.4&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="s2">&quot;cationic&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertTrue</span><span class="p">((</span><span class="n">dataset</span><span class="o">.</span><span class="n">getDF</span><span class="p">()[</span><span class="s2">"moka_ionState7.4"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"cationic"</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span>
         <span class="n">dataset</span><span class="o">.</span><span class="n">filter</span><span class="p">([</span><span class="n">remove_cation</span><span class="p">])</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">dataset</span><span class="o">.</span><span class="n">getDF</span><span class="p">()),</span> <span class="nb">len</span><span class="p">(</span><span class="n">dataset</span><span class="o">.</span><span class="n">getDescriptors</span><span class="p">()))</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">assertTrue</span><span class="p">((</span><span class="n">dataset</span><span class="o">.</span><span class="n">getDF</span><span class="p">()[</span><span class="s2">&quot;moka_ionState7.4&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="s2">&quot;cationic&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)</span></div>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertTrue</span><span class="p">((</span><span class="n">dataset</span><span class="o">.</span><span class="n">getDF</span><span class="p">()[</span><span class="s2">"moka_ionState7.4"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"cationic"</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)</span></div>
 </div>
 
 
@@ -742,7 +742,7 @@
 <div class="viewcode-block" id="TestSearchFeatures.validateSearch">
 <a class="viewcode-back" href="../../../../api/qsprpred.data.tables.html#qsprpred.data.tables.tests.TestSearchFeatures.validateSearch">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">validateSearch</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">dataset</span><span class="p">:</span> <span class="n">QSPRDataSet</span><span class="p">,</span> <span class="n">result</span><span class="p">:</span> <span class="n">QSPRDataSet</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Validate the results of a search.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Validate the results of a search."""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">assertTrue</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">result</span><span class="p">)</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">dataset</span><span class="p">))</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">assertTrue</span><span class="p">(</span><span class="nb">isinstance</span><span class="p">(</span><span class="n">result</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">dataset</span><span class="p">)))</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>
@@ -758,22 +758,22 @@
 <a class="viewcode-back" href="../../../../api/qsprpred.data.tables.html#qsprpred.data.tables.tests.TestSearchFeatures.testSMARTS">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">testSMARTS</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="n">dataset</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">createLargeTestDataSet</span><span class="p">()</span>
-        <span class="n">search_name</span> <span class="o">=</span> <span class="s2">&quot;search_name&quot;</span>
+        <span class="n">search_name</span> <span class="o">=</span> <span class="s2">"search_name"</span>
         <span class="n">results_and</span> <span class="o">=</span> <span class="n">dataset</span><span class="o">.</span><span class="n">searchWithSMARTS</span><span class="p">(</span>
-            <span class="p">[</span><span class="s2">&quot;c1ccccc1&quot;</span><span class="p">,</span> <span class="s2">&quot;S(=O)(=O)&quot;</span><span class="p">],</span>
-            <span class="n">operator</span><span class="o">=</span><span class="s2">&quot;and&quot;</span><span class="p">,</span>
+            <span class="p">[</span><span class="s2">"c1ccccc1"</span><span class="p">,</span> <span class="s2">"S(=O)(=O)"</span><span class="p">],</span>
+            <span class="n">operator</span><span class="o">=</span><span class="s2">"and"</span><span class="p">,</span>
             <span class="n">name</span><span class="o">=</span><span class="n">search_name</span><span class="p">,</span>
         <span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">assertTrue</span><span class="p">(</span><span class="nb">all</span><span class="p">(</span><span class="s2">&quot;S&quot;</span> <span class="ow">in</span> <span class="n">x</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">results_and</span><span class="o">.</span><span class="n">smiles</span><span class="p">))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertTrue</span><span class="p">(</span><span class="nb">all</span><span class="p">(</span><span class="s2">"S"</span> <span class="ow">in</span> <span class="n">x</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">results_and</span><span class="o">.</span><span class="n">smiles</span><span class="p">))</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">validateSearch</span><span class="p">(</span><span class="n">dataset</span><span class="p">,</span> <span class="n">results_and</span><span class="p">,</span> <span class="n">search_name</span><span class="p">)</span>
         <span class="n">results_or</span> <span class="o">=</span> <span class="n">dataset</span><span class="o">.</span><span class="n">searchWithSMARTS</span><span class="p">(</span>
-            <span class="p">[</span><span class="s2">&quot;c1ccccc1&quot;</span><span class="p">,</span> <span class="s2">&quot;S&quot;</span><span class="p">],</span>
-            <span class="n">operator</span><span class="o">=</span><span class="s2">&quot;or&quot;</span><span class="p">,</span>
+            <span class="p">[</span><span class="s2">"c1ccccc1"</span><span class="p">,</span> <span class="s2">"S"</span><span class="p">],</span>
+            <span class="n">operator</span><span class="o">=</span><span class="s2">"or"</span><span class="p">,</span>
             <span class="n">name</span><span class="o">=</span><span class="n">search_name</span><span class="p">,</span>
         <span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">validateSearch</span><span class="p">(</span><span class="n">dataset</span><span class="p">,</span> <span class="n">results_or</span><span class="p">,</span> <span class="n">search_name</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">assertFalse</span><span class="p">(</span><span class="nb">all</span><span class="p">(</span><span class="s2">&quot;S&quot;</span> <span class="ow">in</span> <span class="n">x</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">results_or</span><span class="o">.</span><span class="n">smiles</span><span class="p">))</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">assertTrue</span><span class="p">(</span><span class="nb">any</span><span class="p">(</span><span class="s2">&quot;S&quot;</span> <span class="ow">in</span> <span class="n">x</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">results_or</span><span class="o">.</span><span class="n">smiles</span><span class="p">))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertFalse</span><span class="p">(</span><span class="nb">all</span><span class="p">(</span><span class="s2">"S"</span> <span class="ow">in</span> <span class="n">x</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">results_or</span><span class="o">.</span><span class="n">smiles</span><span class="p">))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertTrue</span><span class="p">(</span><span class="nb">any</span><span class="p">(</span><span class="s2">"S"</span> <span class="ow">in</span> <span class="n">x</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">results_or</span><span class="o">.</span><span class="n">smiles</span><span class="p">))</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">assertTrue</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">results_and</span><span class="p">)</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">results_or</span><span class="p">))</span></div>
 
 
@@ -781,28 +781,28 @@
 <a class="viewcode-back" href="../../../../api/qsprpred.data.tables.html#qsprpred.data.tables.tests.TestSearchFeatures.testPropSearch">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">testPropSearch</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="n">dataset</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">createLargeTestDataSet</span><span class="p">()</span>
-        <span class="n">search_name</span> <span class="o">=</span> <span class="s2">&quot;search_name&quot;</span>
+        <span class="n">search_name</span> <span class="o">=</span> <span class="s2">"search_name"</span>
         <span class="n">results</span> <span class="o">=</span> <span class="n">dataset</span><span class="o">.</span><span class="n">searchOnProperty</span><span class="p">(</span>
-            <span class="s2">&quot;moka_ionState7.4&quot;</span><span class="p">,</span>
-            <span class="p">[</span><span class="s2">&quot;cationic&quot;</span><span class="p">],</span>
+            <span class="s2">"moka_ionState7.4"</span><span class="p">,</span>
+            <span class="p">[</span><span class="s2">"cationic"</span><span class="p">],</span>
             <span class="n">name</span><span class="o">=</span><span class="n">search_name</span><span class="p">,</span>
             <span class="n">exact</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
         <span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">validateSearch</span><span class="p">(</span><span class="n">dataset</span><span class="p">,</span> <span class="n">results</span><span class="p">,</span> <span class="n">search_name</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">assertTrue</span><span class="p">(</span>
-            <span class="nb">all</span><span class="p">(</span><span class="n">x</span> <span class="o">==</span> <span class="s2">&quot;cationic&quot;</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">results</span><span class="o">.</span><span class="n">getProperty</span><span class="p">(</span><span class="s2">&quot;moka_ionState7.4&quot;</span><span class="p">))</span>
+            <span class="nb">all</span><span class="p">(</span><span class="n">x</span> <span class="o">==</span> <span class="s2">"cationic"</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">results</span><span class="o">.</span><span class="n">getProperty</span><span class="p">(</span><span class="s2">"moka_ionState7.4"</span><span class="p">))</span>
         <span class="p">)</span>
         <span class="n">results</span> <span class="o">=</span> <span class="n">dataset</span><span class="o">.</span><span class="n">searchOnProperty</span><span class="p">(</span>
-            <span class="s2">&quot;Reference&quot;</span><span class="p">,</span>
-            <span class="p">[</span><span class="s2">&quot;Cook&quot;</span><span class="p">],</span>
+            <span class="s2">"Reference"</span><span class="p">,</span>
+            <span class="p">[</span><span class="s2">"Cook"</span><span class="p">],</span>
             <span class="n">name</span><span class="o">=</span><span class="n">search_name</span><span class="p">,</span>
             <span class="n">exact</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
         <span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">validateSearch</span><span class="p">(</span><span class="n">dataset</span><span class="p">,</span> <span class="n">results</span><span class="p">,</span> <span class="n">search_name</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">assertTrue</span><span class="p">(</span><span class="nb">all</span><span class="p">(</span><span class="s2">&quot;Cook&quot;</span> <span class="ow">in</span> <span class="n">x</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">results</span><span class="o">.</span><span class="n">getProperty</span><span class="p">(</span><span class="s2">&quot;Reference&quot;</span><span class="p">)))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertTrue</span><span class="p">(</span><span class="nb">all</span><span class="p">(</span><span class="s2">"Cook"</span> <span class="ow">in</span> <span class="n">x</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">results</span><span class="o">.</span><span class="n">getProperty</span><span class="p">(</span><span class="s2">"Reference"</span><span class="p">)))</span>
         <span class="n">results</span> <span class="o">=</span> <span class="n">dataset</span><span class="o">.</span><span class="n">searchOnProperty</span><span class="p">(</span>
-            <span class="s2">&quot;Reference&quot;</span><span class="p">,</span>
-            <span class="p">[</span><span class="s2">&quot;Cook&quot;</span><span class="p">],</span>
+            <span class="s2">"Reference"</span><span class="p">,</span>
+            <span class="p">[</span><span class="s2">"Cook"</span><span class="p">],</span>
             <span class="n">name</span><span class="o">=</span><span class="n">search_name</span><span class="p">,</span>
             <span class="n">exact</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
         <span class="p">)</span>
@@ -814,7 +814,7 @@
 <div class="viewcode-block" id="TestTargetSpec">
 <a class="viewcode-back" href="../../../../api/qsprpred.data.tables.html#qsprpred.data.tables.tests.TestTargetSpec">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">TestTargetSpec</span><span class="p">(</span><span class="n">QSPRTestCase</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Test the TargetSpec class.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Test the TargetSpec class."""</span>
 
 <div class="viewcode-block" id="TestTargetSpec.checkTargetSpec">
 <a class="viewcode-back" href="../../../../api/qsprpred.data.tables.html#qsprpred.data.tables.tests.TestTargetSpec.checkTargetSpec">[docs]</a>
@@ -831,77 +831,77 @@
 <div class="viewcode-block" id="TestTargetSpec.testInit">
 <a class="viewcode-back" href="../../../../api/qsprpred.data.tables.html#qsprpred.data.tables.tests.TestTargetSpec.testInit">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">testInit</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Check the TargetSpec class on target spec creation.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Check the TargetSpec class on target spec creation."""</span>
         <span class="c1"># Check the different task types</span>
-        <span class="n">target_spec</span> <span class="o">=</span> <span class="n">TargetSpec</span><span class="p">(</span><span class="s2">&quot;CL&quot;</span><span class="p">,</span> <span class="n">TargetTasks</span><span class="o">.</span><span class="n">REGRESSION</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">checkTargetSpec</span><span class="p">(</span><span class="n">target_spec</span><span class="p">,</span> <span class="s2">&quot;CL&quot;</span><span class="p">,</span> <span class="n">TargetTasks</span><span class="o">.</span><span class="n">REGRESSION</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
-        <span class="n">target_spec</span> <span class="o">=</span> <span class="n">TargetSpec</span><span class="p">(</span><span class="s2">&quot;CL&quot;</span><span class="p">,</span> <span class="n">TargetTasks</span><span class="o">.</span><span class="n">MULTICLASS</span><span class="p">,</span> <span class="n">th</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">1200</span><span class="p">])</span>
+        <span class="n">target_spec</span> <span class="o">=</span> <span class="n">TargetSpec</span><span class="p">(</span><span class="s2">"CL"</span><span class="p">,</span> <span class="n">TargetTasks</span><span class="o">.</span><span class="n">REGRESSION</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">checkTargetSpec</span><span class="p">(</span><span class="n">target_spec</span><span class="p">,</span> <span class="s2">"CL"</span><span class="p">,</span> <span class="n">TargetTasks</span><span class="o">.</span><span class="n">REGRESSION</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="n">target_spec</span> <span class="o">=</span> <span class="n">TargetSpec</span><span class="p">(</span><span class="s2">"CL"</span><span class="p">,</span> <span class="n">TargetTasks</span><span class="o">.</span><span class="n">MULTICLASS</span><span class="p">,</span> <span class="n">th</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">1200</span><span class="p">])</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">checkTargetSpec</span><span class="p">(</span>
-            <span class="n">target_spec</span><span class="p">,</span> <span class="s2">&quot;CL&quot;</span><span class="p">,</span> <span class="n">TargetTasks</span><span class="o">.</span><span class="n">MULTICLASS</span><span class="p">,</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">1200</span><span class="p">],</span> <span class="mi">3</span>
+            <span class="n">target_spec</span><span class="p">,</span> <span class="s2">"CL"</span><span class="p">,</span> <span class="n">TargetTasks</span><span class="o">.</span><span class="n">MULTICLASS</span><span class="p">,</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">1200</span><span class="p">],</span> <span class="mi">3</span>
         <span class="p">)</span>
-        <span class="n">target_spec</span> <span class="o">=</span> <span class="n">TargetSpec</span><span class="p">(</span><span class="s2">&quot;CL&quot;</span><span class="p">,</span> <span class="n">TargetTasks</span><span class="o">.</span><span class="n">SINGLECLASS</span><span class="p">,</span> <span class="n">th</span><span class="o">=</span><span class="p">[</span><span class="mi">5</span><span class="p">])</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">checkTargetSpec</span><span class="p">(</span><span class="n">target_spec</span><span class="p">,</span> <span class="s2">&quot;CL&quot;</span><span class="p">,</span> <span class="n">TargetTasks</span><span class="o">.</span><span class="n">SINGLECLASS</span><span class="p">,</span> <span class="p">[</span><span class="mi">5</span><span class="p">],</span> <span class="mi">2</span><span class="p">)</span>
-        <span class="n">target_spec</span> <span class="o">=</span> <span class="n">TargetSpec</span><span class="p">(</span><span class="s2">&quot;CL&quot;</span><span class="p">,</span> <span class="n">TargetTasks</span><span class="o">.</span><span class="n">SINGLECLASS</span><span class="p">,</span> <span class="n">n_classes</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">checkTargetSpec</span><span class="p">(</span><span class="n">target_spec</span><span class="p">,</span> <span class="s2">&quot;CL&quot;</span><span class="p">,</span> <span class="n">TargetTasks</span><span class="o">.</span><span class="n">SINGLECLASS</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+        <span class="n">target_spec</span> <span class="o">=</span> <span class="n">TargetSpec</span><span class="p">(</span><span class="s2">"CL"</span><span class="p">,</span> <span class="n">TargetTasks</span><span class="o">.</span><span class="n">SINGLECLASS</span><span class="p">,</span> <span class="n">th</span><span class="o">=</span><span class="p">[</span><span class="mi">5</span><span class="p">])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">checkTargetSpec</span><span class="p">(</span><span class="n">target_spec</span><span class="p">,</span> <span class="s2">"CL"</span><span class="p">,</span> <span class="n">TargetTasks</span><span class="o">.</span><span class="n">SINGLECLASS</span><span class="p">,</span> <span class="p">[</span><span class="mi">5</span><span class="p">],</span> <span class="mi">2</span><span class="p">)</span>
+        <span class="n">target_spec</span> <span class="o">=</span> <span class="n">TargetSpec</span><span class="p">(</span><span class="s2">"CL"</span><span class="p">,</span> <span class="n">TargetTasks</span><span class="o">.</span><span class="n">SINGLECLASS</span><span class="p">,</span> <span class="n">n_classes</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">checkTargetSpec</span><span class="p">(</span><span class="n">target_spec</span><span class="p">,</span> <span class="s2">"CL"</span><span class="p">,</span> <span class="n">TargetTasks</span><span class="o">.</span><span class="n">SINGLECLASS</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
         <span class="c1"># check if incorrect task raises an error</span>
         <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">assertRaises</span><span class="p">(</span><span class="ne">AssertionError</span><span class="p">):</span>
-            <span class="n">TargetSpec</span><span class="p">(</span><span class="s2">&quot;CL&quot;</span><span class="p">,</span> <span class="n">TargetTasks</span><span class="o">.</span><span class="n">SINGLECLASS</span><span class="p">,</span> <span class="n">th</span><span class="o">=</span><span class="p">[</span><span class="mi">5</span><span class="p">],</span> <span class="n">n_classes</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+            <span class="n">TargetSpec</span><span class="p">(</span><span class="s2">"CL"</span><span class="p">,</span> <span class="n">TargetTasks</span><span class="o">.</span><span class="n">SINGLECLASS</span><span class="p">,</span> <span class="n">th</span><span class="o">=</span><span class="p">[</span><span class="mi">5</span><span class="p">],</span> <span class="n">n_classes</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
         <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">assertRaises</span><span class="p">(</span><span class="ne">AssertionError</span><span class="p">):</span>
-            <span class="n">TargetSpec</span><span class="p">(</span><span class="s2">&quot;CL&quot;</span><span class="p">,</span> <span class="n">TargetTasks</span><span class="o">.</span><span class="n">SINGLECLASS</span><span class="p">,</span> <span class="n">th</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
+            <span class="n">TargetSpec</span><span class="p">(</span><span class="s2">"CL"</span><span class="p">,</span> <span class="n">TargetTasks</span><span class="o">.</span><span class="n">SINGLECLASS</span><span class="p">,</span> <span class="n">th</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
         <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">assertRaises</span><span class="p">(</span><span class="ne">AssertionError</span><span class="p">):</span>
-            <span class="n">TargetSpec</span><span class="p">(</span><span class="s2">&quot;CL&quot;</span><span class="p">,</span> <span class="n">TargetTasks</span><span class="o">.</span><span class="n">SINGLECLASS</span><span class="p">,</span> <span class="n">th</span><span class="o">=</span><span class="p">[])</span>
+            <span class="n">TargetSpec</span><span class="p">(</span><span class="s2">"CL"</span><span class="p">,</span> <span class="n">TargetTasks</span><span class="o">.</span><span class="n">SINGLECLASS</span><span class="p">,</span> <span class="n">th</span><span class="o">=</span><span class="p">[])</span>
         <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">assertRaises</span><span class="p">(</span><span class="ne">AssertionError</span><span class="p">):</span>
-            <span class="n">TargetSpec</span><span class="p">(</span><span class="s2">&quot;CL&quot;</span><span class="p">,</span> <span class="n">TargetTasks</span><span class="o">.</span><span class="n">SINGLECLASS</span><span class="p">,</span> <span class="n">th</span><span class="o">=</span><span class="p">[</span><span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">])</span>
+            <span class="n">TargetSpec</span><span class="p">(</span><span class="s2">"CL"</span><span class="p">,</span> <span class="n">TargetTasks</span><span class="o">.</span><span class="n">SINGLECLASS</span><span class="p">,</span> <span class="n">th</span><span class="o">=</span><span class="p">[</span><span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">])</span>
         <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">assertRaises</span><span class="p">(</span><span class="ne">AssertionError</span><span class="p">):</span>
-            <span class="n">TargetSpec</span><span class="p">(</span><span class="s2">&quot;CL&quot;</span><span class="p">,</span> <span class="n">TargetTasks</span><span class="o">.</span><span class="n">MULTICLASS</span><span class="p">,</span> <span class="n">th</span><span class="o">=</span><span class="p">[</span><span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">])</span>
+            <span class="n">TargetSpec</span><span class="p">(</span><span class="s2">"CL"</span><span class="p">,</span> <span class="n">TargetTasks</span><span class="o">.</span><span class="n">MULTICLASS</span><span class="p">,</span> <span class="n">th</span><span class="o">=</span><span class="p">[</span><span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">])</span>
         <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">assertRaises</span><span class="p">(</span><span class="ne">AssertionError</span><span class="p">):</span>
-            <span class="n">TargetSpec</span><span class="p">(</span><span class="s2">&quot;CL&quot;</span><span class="p">,</span> <span class="n">TargetTasks</span><span class="o">.</span><span class="n">SINGLECLASS</span><span class="p">,</span> <span class="n">th</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">1200</span><span class="p">])</span>
+            <span class="n">TargetSpec</span><span class="p">(</span><span class="s2">"CL"</span><span class="p">,</span> <span class="n">TargetTasks</span><span class="o">.</span><span class="n">SINGLECLASS</span><span class="p">,</span> <span class="n">th</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">1200</span><span class="p">])</span>
 
         <span class="c1"># Check from dictionary creation</span>
         <span class="n">targetprop</span> <span class="o">=</span> <span class="n">TargetSpec</span><span class="o">.</span><span class="n">fromDict</span><span class="p">(</span>
             <span class="p">{</span>
-                <span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="s2">&quot;CL&quot;</span><span class="p">,</span>
-                <span class="s2">&quot;task&quot;</span><span class="p">:</span> <span class="n">TargetTasks</span><span class="o">.</span><span class="n">REGRESSION</span>
+                <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"CL"</span><span class="p">,</span>
+                <span class="s2">"task"</span><span class="p">:</span> <span class="n">TargetTasks</span><span class="o">.</span><span class="n">REGRESSION</span>
             <span class="p">}</span>
         <span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">checkTargetSpec</span><span class="p">(</span><span class="n">targetprop</span><span class="p">,</span> <span class="s2">&quot;CL&quot;</span><span class="p">,</span> <span class="n">TargetTasks</span><span class="o">.</span><span class="n">REGRESSION</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">checkTargetSpec</span><span class="p">(</span><span class="n">targetprop</span><span class="p">,</span> <span class="s2">"CL"</span><span class="p">,</span> <span class="n">TargetTasks</span><span class="o">.</span><span class="n">REGRESSION</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
         <span class="n">targetprop</span> <span class="o">=</span> <span class="n">TargetSpec</span><span class="o">.</span><span class="n">fromDict</span><span class="p">(</span>
             <span class="p">{</span>
-                <span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="s2">&quot;CL&quot;</span><span class="p">,</span>
-                <span class="s2">&quot;task&quot;</span><span class="p">:</span> <span class="n">TargetTasks</span><span class="o">.</span><span class="n">MULTICLASS</span><span class="p">,</span>
-                <span class="s2">&quot;th&quot;</span><span class="p">:</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">1200</span><span class="p">]</span>
+                <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"CL"</span><span class="p">,</span>
+                <span class="s2">"task"</span><span class="p">:</span> <span class="n">TargetTasks</span><span class="o">.</span><span class="n">MULTICLASS</span><span class="p">,</span>
+                <span class="s2">"th"</span><span class="p">:</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">1200</span><span class="p">]</span>
             <span class="p">}</span>
         <span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">checkTargetSpec</span><span class="p">(</span>
-            <span class="n">targetprop</span><span class="p">,</span> <span class="s2">&quot;CL&quot;</span><span class="p">,</span> <span class="n">TargetTasks</span><span class="o">.</span><span class="n">MULTICLASS</span><span class="p">,</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">1200</span><span class="p">],</span> <span class="mi">3</span>
+            <span class="n">targetprop</span><span class="p">,</span> <span class="s2">"CL"</span><span class="p">,</span> <span class="n">TargetTasks</span><span class="o">.</span><span class="n">MULTICLASS</span><span class="p">,</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">1200</span><span class="p">],</span> <span class="mi">3</span>
         <span class="p">)</span>
         <span class="c1"># Check from list creation, selection and serialization support functions</span>
         <span class="n">targetprops</span> <span class="o">=</span> <span class="n">TargetSpec</span><span class="o">.</span><span class="n">fromList</span><span class="p">(</span>
             <span class="p">[</span>
                 <span class="p">{</span>
-                    <span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="s2">&quot;CL&quot;</span><span class="p">,</span>
-                    <span class="s2">&quot;task&quot;</span><span class="p">:</span> <span class="n">TargetTasks</span><span class="o">.</span><span class="n">REGRESSION</span>
+                    <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"CL"</span><span class="p">,</span>
+                    <span class="s2">"task"</span><span class="p">:</span> <span class="n">TargetTasks</span><span class="o">.</span><span class="n">REGRESSION</span>
                 <span class="p">},</span>
                 <span class="p">{</span>
-                    <span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="s2">&quot;fu&quot;</span><span class="p">,</span>
-                    <span class="s2">&quot;task&quot;</span><span class="p">:</span> <span class="n">TargetTasks</span><span class="o">.</span><span class="n">REGRESSION</span>
+                    <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"fu"</span><span class="p">,</span>
+                    <span class="s2">"task"</span><span class="p">:</span> <span class="n">TargetTasks</span><span class="o">.</span><span class="n">REGRESSION</span>
                 <span class="p">},</span>
             <span class="p">]</span>
         <span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">checkTargetSpec</span><span class="p">(</span><span class="n">targetprops</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="s2">&quot;CL&quot;</span><span class="p">,</span> <span class="n">TargetTasks</span><span class="o">.</span><span class="n">REGRESSION</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">checkTargetSpec</span><span class="p">(</span><span class="n">targetprops</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="s2">&quot;fu&quot;</span><span class="p">,</span> <span class="n">TargetTasks</span><span class="o">.</span><span class="n">REGRESSION</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">assertListEqual</span><span class="p">(</span><span class="n">TargetSpec</span><span class="o">.</span><span class="n">getNames</span><span class="p">(</span><span class="n">targetprops</span><span class="p">),</span> <span class="p">[</span><span class="s2">&quot;CL&quot;</span><span class="p">,</span> <span class="s2">&quot;fu&quot;</span><span class="p">])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">checkTargetSpec</span><span class="p">(</span><span class="n">targetprops</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="s2">"CL"</span><span class="p">,</span> <span class="n">TargetTasks</span><span class="o">.</span><span class="n">REGRESSION</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">checkTargetSpec</span><span class="p">(</span><span class="n">targetprops</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="s2">"fu"</span><span class="p">,</span> <span class="n">TargetTasks</span><span class="o">.</span><span class="n">REGRESSION</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertListEqual</span><span class="p">(</span><span class="n">TargetSpec</span><span class="o">.</span><span class="n">getNames</span><span class="p">(</span><span class="n">targetprops</span><span class="p">),</span> <span class="p">[</span><span class="s2">"CL"</span><span class="p">,</span> <span class="s2">"fu"</span><span class="p">])</span>
         <span class="n">targetprops</span> <span class="o">=</span> <span class="n">TargetSpec</span><span class="o">.</span><span class="n">toList</span><span class="p">(</span><span class="n">targetprops</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">assertIsInstance</span><span class="p">(</span><span class="n">targetprops</span><span class="p">,</span> <span class="nb">list</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">assertIsInstance</span><span class="p">(</span><span class="n">targetprops</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="nb">dict</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">targetprops</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="s2">&quot;name&quot;</span><span class="p">],</span> <span class="s2">&quot;CL&quot;</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">targetprops</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="s2">&quot;task&quot;</span><span class="p">],</span> <span class="n">TargetTasks</span><span class="o">.</span><span class="n">REGRESSION</span><span class="p">)</span></div>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">targetprops</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="s2">"name"</span><span class="p">],</span> <span class="s2">"CL"</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">targetprops</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="s2">"task"</span><span class="p">],</span> <span class="n">TargetTasks</span><span class="o">.</span><span class="n">REGRESSION</span><span class="p">)</span></div>
 
 
     <span class="nd">@parameterized</span><span class="o">.</span><span class="n">expand</span><span class="p">(</span>
         <span class="p">[</span>
-            <span class="p">(</span><span class="n">TargetTasks</span><span class="o">.</span><span class="n">REGRESSION</span><span class="p">,</span> <span class="s2">&quot;CL&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span>
-            <span class="p">(</span><span class="n">TargetTasks</span><span class="o">.</span><span class="n">MULTICLASS</span><span class="p">,</span> <span class="s2">&quot;CL&quot;</span><span class="p">,</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">1200</span><span class="p">]),</span>
+            <span class="p">(</span><span class="n">TargetTasks</span><span class="o">.</span><span class="n">REGRESSION</span><span class="p">,</span> <span class="s2">"CL"</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span>
+            <span class="p">(</span><span class="n">TargetTasks</span><span class="o">.</span><span class="n">MULTICLASS</span><span class="p">,</span> <span class="s2">"CL"</span><span class="p">,</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">1200</span><span class="p">]),</span>
         <span class="p">]</span>
     <span class="p">)</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">testSerialization</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">task</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">th</span><span class="p">):</span>
@@ -919,9 +919,9 @@
 <div class="viewcode-block" id="TestDataSetPreProcessing">
 <a class="viewcode-back" href="../../../../api/qsprpred.data.tables.html#qsprpred.data.tables.tests.TestDataSetPreProcessing">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">TestDataSetPreProcessing</span><span class="p">(</span><span class="n">DataSetsPathMixIn</span><span class="p">,</span> <span class="n">DataPrepCheckMixIn</span><span class="p">,</span> <span class="n">QSPRTestCase</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Test as many possible combinations of data sets and their preparation</span>
+<span class="w">    </span><span class="sd">"""Test as many possible combinations of data sets and their preparation</span>
 <span class="sd">    settings. These can run potentially for a long time so use the ``skip`` decorator</span>
-<span class="sd">    if you want to skip all these tests to speed things up during development.&quot;&quot;&quot;</span>
+<span class="sd">    if you want to skip all these tests to speed things up during development."""</span>
 
 <div class="viewcode-block" id="TestDataSetPreProcessing.setUp">
 <a class="viewcode-back" href="../../../../api/qsprpred.data.tables.html#qsprpred.data.tables.tests.TestDataSetPreProcessing.setUp">[docs]</a>
@@ -942,23 +942,23 @@
             <span class="n">data_filter</span><span class="p">,</span>
             <span class="n">applicability_domain</span><span class="p">,</span>
     <span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Tests one combination of a data set and its preparation settings.</span>
+<span class="w">        </span><span class="sd">"""Tests one combination of a data set and its preparation settings.</span>
 
 <span class="sd">        This generates a large number of parameterized tests. Use the ``skip`` decorator</span>
 <span class="sd">        if you want to skip all these tests. Note that the combinations are not</span>
-<span class="sd">        exhaustive, but defined by `DataSetsPathMixIn.getPrepCombos()`.&quot;&quot;&quot;</span>
+<span class="sd">        exhaustive, but defined by `DataSetsPathMixIn.getPrepCombos()`."""</span>
         <span class="n">dataset</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">createLargeTestDataSet</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="n">name</span><span class="p">)</span>
         <span class="n">pipeline</span> <span class="o">=</span> <span class="n">DatasetPipeline</span><span class="p">(</span>
             <span class="n">feature_calculators</span><span class="o">=</span><span class="n">feature_calculators</span><span class="p">,</span>
             <span class="n">steps</span><span class="o">=</span><span class="p">{</span>
-                <span class="s2">&quot;shuffle&quot;</span><span class="p">:</span> <span class="n">Shuffle</span><span class="p">(),</span>
-                <span class="s2">&quot;feature_standardizer&quot;</span><span class="p">:</span> <span class="n">feature_standardizer</span> <span class="k">if</span> <span class="n">feature_standardizer</span> <span class="k">else</span> <span class="n">DummyStep</span><span class="p">(),</span>
-                <span class="s2">&quot;feature_filter&quot;</span><span class="p">:</span> <span class="n">feature_filter</span> <span class="k">if</span> <span class="n">feature_filter</span> <span class="k">else</span> <span class="n">DummyStep</span><span class="p">(),</span>
-                <span class="s2">&quot;data_filter&quot;</span><span class="p">:</span> <span class="n">data_filter</span> <span class="k">if</span> <span class="n">data_filter</span> <span class="k">else</span> <span class="n">DummyStep</span><span class="p">(),</span>
+                <span class="s2">"shuffle"</span><span class="p">:</span> <span class="n">Shuffle</span><span class="p">(),</span>
+                <span class="s2">"feature_standardizer"</span><span class="p">:</span> <span class="n">feature_standardizer</span> <span class="k">if</span> <span class="n">feature_standardizer</span> <span class="k">else</span> <span class="n">DummyStep</span><span class="p">(),</span>
+                <span class="s2">"feature_filter"</span><span class="p">:</span> <span class="n">feature_filter</span> <span class="k">if</span> <span class="n">feature_filter</span> <span class="k">else</span> <span class="n">DummyStep</span><span class="p">(),</span>
+                <span class="s2">"data_filter"</span><span class="p">:</span> <span class="n">data_filter</span> <span class="k">if</span> <span class="n">data_filter</span> <span class="k">else</span> <span class="n">DummyStep</span><span class="p">(),</span>
                 <span class="c1"># The outlierfilter cannot handle NaN values, so a NaN filter has to be added</span>
                 <span class="c1"># as the RDKit descriptors sometimes have NaN values</span>
-                <span class="s2">&quot;NaNFilter&quot;</span><span class="p">:</span> <span class="n">NaNFilter</span><span class="p">()</span> <span class="k">if</span> <span class="n">applicability_domain</span> <span class="k">else</span> <span class="n">DummyStep</span><span class="p">(),</span>
-                <span class="s2">&quot;outlier_filter&quot;</span><span class="p">:</span> <span class="n">applicability_domain</span> <span class="k">if</span> <span class="n">applicability_domain</span> <span class="k">else</span> <span class="n">DummyStep</span><span class="p">(),</span>
+                <span class="s2">"NaNFilter"</span><span class="p">:</span> <span class="n">NaNFilter</span><span class="p">()</span> <span class="k">if</span> <span class="n">applicability_domain</span> <span class="k">else</span> <span class="n">DummyStep</span><span class="p">(),</span>
+                <span class="s2">"outlier_filter"</span><span class="p">:</span> <span class="n">applicability_domain</span> <span class="k">if</span> <span class="n">applicability_domain</span> <span class="k">else</span> <span class="n">DummyStep</span><span class="p">(),</span>
             <span class="p">}</span>
         <span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">checkPrep</span><span class="p">(</span>
@@ -972,33 +972,33 @@
 <div class="viewcode-block" id="TestTargetImputation">
 <a class="viewcode-back" href="../../../../api/qsprpred.data.tables.html#qsprpred.data.tables.tests.TestTargetImputation">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">TestTargetImputation</span><span class="p">(</span><span class="n">PathMixIn</span><span class="p">,</span> <span class="n">QSPRTestCase</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Small tests to only check if the target imputation works on its own.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Small tests to only check if the target imputation works on its own."""</span>
 
 <div class="viewcode-block" id="TestTargetImputation.setUp">
 <a class="viewcode-back" href="../../../../api/qsprpred.data.tables.html#qsprpred.data.tables.tests.TestTargetImputation.setUp">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">setUp</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Set up the test Dataframe.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Set up the test Dataframe."""</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">setUp</span><span class="p">()</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">setUpPaths</span><span class="p">()</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">descriptors</span> <span class="o">=</span> <span class="p">[</span>
-            <span class="s2">&quot;Descriptor_F1&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;Descriptor_F2&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;Descriptor_F3&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;Descriptor_F4&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;Descriptor_F5&quot;</span><span class="p">,</span>
+            <span class="s2">"Descriptor_F1"</span><span class="p">,</span>
+            <span class="s2">"Descriptor_F2"</span><span class="p">,</span>
+            <span class="s2">"Descriptor_F3"</span><span class="p">,</span>
+            <span class="s2">"Descriptor_F4"</span><span class="p">,</span>
+            <span class="s2">"Descriptor_F5"</span><span class="p">,</span>
         <span class="p">]</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
             <span class="n">data</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span>
                 <span class="p">[</span>
-                    <span class="p">[</span><span class="s2">&quot;C&quot;</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span>
-                    <span class="p">[</span><span class="s2">&quot;C&quot;</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span>
-                    <span class="p">[</span><span class="s2">&quot;C&quot;</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">NaN</span><span class="p">],</span>
-                    <span class="p">[</span><span class="s2">&quot;C&quot;</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span>
-                    <span class="p">[</span><span class="s2">&quot;C&quot;</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span>
-                    <span class="p">[</span><span class="s2">&quot;C&quot;</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span>
+                    <span class="p">[</span><span class="s2">"C"</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span>
+                    <span class="p">[</span><span class="s2">"C"</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span>
+                    <span class="p">[</span><span class="s2">"C"</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">NaN</span><span class="p">],</span>
+                    <span class="p">[</span><span class="s2">"C"</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span>
+                    <span class="p">[</span><span class="s2">"C"</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span>
+                    <span class="p">[</span><span class="s2">"C"</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span>
                 <span class="p">]</span>
             <span class="p">),</span>
-            <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;SMILES&quot;</span><span class="p">,</span> <span class="o">*</span><span class="bp">self</span><span class="o">.</span><span class="n">descriptors</span><span class="p">,</span> <span class="s2">&quot;y&quot;</span><span class="p">,</span> <span class="s2">&quot;z&quot;</span><span class="p">],</span>
+            <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"SMILES"</span><span class="p">,</span> <span class="o">*</span><span class="bp">self</span><span class="o">.</span><span class="n">descriptors</span><span class="p">,</span> <span class="s2">"y"</span><span class="p">,</span> <span class="s2">"z"</span><span class="p">],</span>
         <span class="p">)</span></div>
 </div>
 
@@ -1007,7 +1007,7 @@
 <div class="viewcode-block" id="TestApply">
 <a class="viewcode-back" href="../../../../api/qsprpred.data.tables.html#qsprpred.data.tables.tests.TestApply">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">TestApply</span><span class="p">(</span><span class="n">DataSetsPathMixIn</span><span class="p">,</span> <span class="n">QSPRTestCase</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Tests the apply method of the data set.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Tests the apply method of the data set."""</span>
 
 <div class="viewcode-block" id="TestApply.setUp">
 <a class="viewcode-back" href="../../../../api/qsprpred.data.tables.html#qsprpred.data.tables.tests.TestApply.setUp">[docs]</a>
@@ -1022,7 +1022,7 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">regularFunc</span><span class="p">(</span><span class="n">props</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
         <span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">props</span><span class="p">)</span>
         <span class="k">for</span> <span class="n">idx</span><span class="p">,</span> <span class="n">arg</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">args</span><span class="p">):</span>
-            <span class="n">df</span><span class="p">[</span><span class="sa">f</span><span class="s2">&quot;arg_</span><span class="si">{</span><span class="n">idx</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">arg</span>
+            <span class="n">df</span><span class="p">[</span><span class="sa">f</span><span class="s2">"arg_</span><span class="si">{</span><span class="n">idx</span><span class="si">}</span><span class="s2">"</span><span class="p">]</span> <span class="o">=</span> <span class="n">arg</span>
         <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
             <span class="n">df</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="n">value</span>
         <span class="k">return</span> <span class="n">df</span></div>
@@ -1037,25 +1037,25 @@
             <span class="bp">self</span><span class="o">.</span><span class="n">regularFunc</span><span class="p">,</span>
             <span class="n">func_args</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span>
             <span class="n">func_kwargs</span><span class="o">=</span><span class="p">{</span>
-                <span class="s2">&quot;A_col&quot;</span><span class="p">:</span> <span class="s2">&quot;A&quot;</span><span class="p">,</span>
-                <span class="s2">&quot;B_col&quot;</span><span class="p">:</span> <span class="s2">&quot;B&quot;</span>
+                <span class="s2">"A_col"</span><span class="p">:</span> <span class="s2">"A"</span><span class="p">,</span>
+                <span class="s2">"B_col"</span><span class="p">:</span> <span class="s2">"B"</span>
             <span class="p">},</span>
-            <span class="n">chunk_type</span><span class="o">=</span><span class="s2">&quot;df&quot;</span><span class="p">,</span>
+            <span class="n">chunk_type</span><span class="o">=</span><span class="s2">"df"</span><span class="p">,</span>
         <span class="p">)</span>
         <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">result</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">assertIsInstance</span><span class="p">(</span><span class="n">item</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">)</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">assertTrue</span><span class="p">(</span><span class="s2">&quot;CL&quot;</span> <span class="ow">in</span> <span class="n">item</span><span class="o">.</span><span class="n">columns</span><span class="p">)</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">assertTrue</span><span class="p">(</span><span class="s2">&quot;fu&quot;</span> <span class="ow">in</span> <span class="n">item</span><span class="o">.</span><span class="n">columns</span><span class="p">)</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">assertTrue</span><span class="p">(</span><span class="s2">&quot;A_col&quot;</span> <span class="ow">in</span> <span class="n">item</span><span class="o">.</span><span class="n">columns</span><span class="p">)</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">assertTrue</span><span class="p">(</span><span class="s2">&quot;B_col&quot;</span> <span class="ow">in</span> <span class="n">item</span><span class="o">.</span><span class="n">columns</span><span class="p">)</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">assertTrue</span><span class="p">(</span><span class="s2">&quot;arg_0&quot;</span> <span class="ow">in</span> <span class="n">item</span><span class="o">.</span><span class="n">columns</span><span class="p">)</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">assertTrue</span><span class="p">(</span><span class="s2">&quot;arg_1&quot;</span> <span class="ow">in</span> <span class="n">item</span><span class="o">.</span><span class="n">columns</span><span class="p">)</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">assertTrue</span><span class="p">(</span><span class="s2">&quot;arg_2&quot;</span> <span class="ow">in</span> <span class="n">item</span><span class="o">.</span><span class="n">columns</span><span class="p">)</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">assertTrue</span><span class="p">(</span><span class="nb">all</span><span class="p">(</span><span class="n">item</span><span class="p">[</span><span class="s2">&quot;arg_0&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="mi">1</span><span class="p">))</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">assertTrue</span><span class="p">(</span><span class="nb">all</span><span class="p">(</span><span class="n">item</span><span class="p">[</span><span class="s2">&quot;arg_1&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="mi">2</span><span class="p">))</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">assertTrue</span><span class="p">(</span><span class="nb">all</span><span class="p">(</span><span class="n">item</span><span class="p">[</span><span class="s2">&quot;arg_2&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="mi">3</span><span class="p">))</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">assertTrue</span><span class="p">(</span><span class="nb">all</span><span class="p">(</span><span class="n">item</span><span class="p">[</span><span class="s2">&quot;A_col&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="s2">&quot;A&quot;</span><span class="p">))</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">assertTrue</span><span class="p">(</span><span class="nb">all</span><span class="p">(</span><span class="n">item</span><span class="p">[</span><span class="s2">&quot;B_col&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="s2">&quot;B&quot;</span><span class="p">))</span></div>
+            <span class="bp">self</span><span class="o">.</span><span class="n">assertTrue</span><span class="p">(</span><span class="s2">"CL"</span> <span class="ow">in</span> <span class="n">item</span><span class="o">.</span><span class="n">columns</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">assertTrue</span><span class="p">(</span><span class="s2">"fu"</span> <span class="ow">in</span> <span class="n">item</span><span class="o">.</span><span class="n">columns</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">assertTrue</span><span class="p">(</span><span class="s2">"A_col"</span> <span class="ow">in</span> <span class="n">item</span><span class="o">.</span><span class="n">columns</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">assertTrue</span><span class="p">(</span><span class="s2">"B_col"</span> <span class="ow">in</span> <span class="n">item</span><span class="o">.</span><span class="n">columns</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">assertTrue</span><span class="p">(</span><span class="s2">"arg_0"</span> <span class="ow">in</span> <span class="n">item</span><span class="o">.</span><span class="n">columns</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">assertTrue</span><span class="p">(</span><span class="s2">"arg_1"</span> <span class="ow">in</span> <span class="n">item</span><span class="o">.</span><span class="n">columns</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">assertTrue</span><span class="p">(</span><span class="s2">"arg_2"</span> <span class="ow">in</span> <span class="n">item</span><span class="o">.</span><span class="n">columns</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">assertTrue</span><span class="p">(</span><span class="nb">all</span><span class="p">(</span><span class="n">item</span><span class="p">[</span><span class="s2">"arg_0"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">1</span><span class="p">))</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">assertTrue</span><span class="p">(</span><span class="nb">all</span><span class="p">(</span><span class="n">item</span><span class="p">[</span><span class="s2">"arg_1"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">2</span><span class="p">))</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">assertTrue</span><span class="p">(</span><span class="nb">all</span><span class="p">(</span><span class="n">item</span><span class="p">[</span><span class="s2">"arg_2"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">3</span><span class="p">))</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">assertTrue</span><span class="p">(</span><span class="nb">all</span><span class="p">(</span><span class="n">item</span><span class="p">[</span><span class="s2">"A_col"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"A"</span><span class="p">))</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">assertTrue</span><span class="p">(</span><span class="nb">all</span><span class="p">(</span><span class="n">item</span><span class="p">[</span><span class="s2">"B_col"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"B"</span><span class="p">))</span></div>
 
 </pre></div>
 

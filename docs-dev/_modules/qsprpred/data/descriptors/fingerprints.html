@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>qsprpred.data.descriptors.fingerprints &mdash; QSPRpred 4.0.0a3.dev45+gdda37a341 documentation</title>
+  <title>qsprpred.data.descriptors.fingerprints &mdash; QSPRpred 4.0.0a4.dev11+g21e769c4b documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=19f00094" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=95c83b7e" />
@@ -16,7 +16,7 @@
   
         <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
         <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-        <script src="../../../../_static/documentation_options.js?v=62314bab"></script>
+        <script src="../../../../_static/documentation_options.js?v=93e96b13"></script>
         <script src="../../../../_static/doctools.js?v=9a2dae69"></script>
         <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
         <script>
@@ -53,7 +53,7 @@
             QSPRpred
           </a>
               <div class="version">
-                v4.0.0a3.dev45+gdda37a341
+                v4.0.0a4.dev11+g21e769c4b
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
@@ -97,7 +97,7 @@
            <div itemprop="articleBody">
              
   <h1>Source code for qsprpred.data.descriptors.fingerprints</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;Fingerprint classes.&quot;&quot;&quot;</span>
+<span></span><span class="sd">"""Fingerprint classes."""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">ABC</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span>
@@ -115,73 +115,73 @@
 <div class="viewcode-block" id="Fingerprint">
 <a class="viewcode-back" href="../../../../api/qsprpred.data.descriptors.html#qsprpred.data.descriptors.fingerprints.Fingerprint">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Fingerprint</span><span class="p">(</span><span class="n">DescriptorSet</span><span class="p">,</span> <span class="n">ABC</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Base class for calculation of binary fingerprints.</span>
+<span class="w">    </span><span class="sd">"""Base class for calculation of binary fingerprints.</span>
 
 <span class="sd">    Attributes:</span>
 <span class="sd">        usedBits (list): list of bits of the fingerprint currently being used</span>
 <span class="sd">        descriptors (list): list of descriptors</span>
 <span class="sd">        isFP (bool): Whether the descriptor is a fingerprint</span>
 <span class="sd">        dtype (type): Data type of the descriptor</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">used_bits</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Initialize the fingerprint.</span>
+<span class="w">        </span><span class="sd">"""Initialize the fingerprint.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            used_bits (list): list of bits of the fingerprint currently being used</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">usedBits</span> <span class="o">=</span> <span class="n">used_bits</span> <span class="ow">or</span> <span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="p">)))</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">usedBits</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;List of bits of the fingerprint currently being used.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""List of bits of the fingerprint currently being used."""</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_usedBits</span>
 
     <span class="nd">@usedBits</span><span class="o">.</span><span class="n">setter</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">usedBits</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Set the list of bits of the fingerprint currently being used.</span>
+<span class="w">        </span><span class="sd">"""Set the list of bits of the fingerprint currently being used.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            value (list): list of bits of the fingerprint currently being used</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_usedBits</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">descriptors</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;list of descriptors.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""list of descriptors."""</span>
         <span class="k">return</span> <span class="p">[</span><span class="nb">str</span><span class="p">(</span><span class="n">i</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">usedBits</span><span class="p">]</span>
 
     <span class="nd">@descriptors</span><span class="o">.</span><span class="n">setter</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">descriptors</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Set the list of descriptors</span>
+<span class="w">        </span><span class="sd">"""Set the list of descriptors</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            value (list[str]): list of descriptors</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">usedBits</span> <span class="o">=</span> <span class="p">[</span><span class="nb">int</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;_&quot;</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">value</span><span class="p">)]</span>
+<span class="sd">        """</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">usedBits</span> <span class="o">=</span> <span class="p">[</span><span class="nb">int</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"_"</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">value</span><span class="p">)]</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">isFP</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Whether the descriptor is a fingerprint.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Whether the descriptor is a fingerprint."""</span>
         <span class="k">return</span> <span class="kc">True</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">dtype</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Data type of the descriptor.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Data type of the descriptor."""</span>
         <span class="k">return</span> <span class="nb">bool</span>
 
 <div class="viewcode-block" id="Fingerprint.prepMols">
 <a class="viewcode-back" href="../../../../api/qsprpred.data.descriptors.html#qsprpred.data.descriptors.fingerprints.Fingerprint.prepMols">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">prepMols</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">mols</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span> <span class="o">|</span> <span class="n">Mol</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Mol</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Prepare the molecules by adding hydrogens.</span>
+<span class="w">        </span><span class="sd">"""Prepare the molecules by adding hydrogens.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            mols (list[str | Mol]): list of SMILES or RDKit molecules</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            (list[Mol]): list of RDKit molecules</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="p">[</span><span class="n">Chem</span><span class="o">.</span><span class="n">AddHs</span><span class="p">(</span><span class="n">mol</span><span class="p">)</span> <span class="k">for</span> <span class="n">mol</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">iterMols</span><span class="p">(</span><span class="n">mols</span><span class="p">)]</span></div>
 
 
@@ -192,7 +192,7 @@
             <span class="o">*</span><span class="n">args</span><span class="p">,</span>
             <span class="o">**</span><span class="n">kwargs</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate binary fingerprints for the input molecules. Only the bits</span>
+<span class="w">        </span><span class="sd">"""Calculate binary fingerprints for the input molecules. Only the bits</span>
 <span class="sd">        specified by `usedBits` will be returned if more bits are calculated.</span>
 
 <span class="sd">        Before calculating the fingerprints, the molecules are</span>
@@ -208,7 +208,7 @@
 
 <span class="sd">        Returns:</span>
 <span class="sd">            (pd.DataFrame) descriptor values of shape (n_mols, n_descriptors)</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">mols</span><span class="p">,</span> <span class="n">props</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">parsePropsAndMols</span><span class="p">(</span><span class="n">mols</span><span class="p">,</span> <span class="n">props</span><span class="p">)</span>
         <span class="n">values</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">getDescriptors</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">prepMols</span><span class="p">(</span><span class="n">mols</span><span class="p">),</span> <span class="n">props</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
         <span class="n">values</span> <span class="o">=</span> <span class="n">values</span><span class="p">[:,</span> <span class="bp">self</span><span class="o">.</span><span class="n">usedBits</span><span class="p">]</span>
@@ -225,24 +225,24 @@
 <div class="viewcode-block" id="MorganFP">
 <a class="viewcode-back" href="../../../../api/qsprpred.data.descriptors.html#qsprpred.data.descriptors.fingerprints.MorganFP">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">MorganFP</span><span class="p">(</span><span class="n">Fingerprint</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Morgan fingerprint.</span>
+<span class="w">    </span><span class="sd">"""Morgan fingerprint.</span>
 
 <span class="sd">    Attributes:</span>
 <span class="sd">        radius (int): radius of the fingerprint</span>
 <span class="sd">        nBits (int): number of bits in the fingerprint</span>
 <span class="sd">        kwargs (dict):</span>
-<span class="sd">            additional keyword arguments to pass to RDKit&#39;s</span>
+<span class="sd">            additional keyword arguments to pass to RDKit's</span>
 <span class="sd">            `GetMorganFingerprintAsBitVect` function</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">radius</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">nBits</span><span class="o">=</span><span class="mi">2048</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Initialize the Morgan fingerprint.</span>
+<span class="w">        </span><span class="sd">"""Initialize the Morgan fingerprint.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            radius (int): radius of the fingerprint</span>
 <span class="sd">            nBits (int): number of bits in the fingerprint</span>
 <span class="sd">            kwargs (dict): additional keyword arguments</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">used_bits</span><span class="o">=</span><span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="n">nBits</span><span class="p">)))</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">radius</span> <span class="o">=</span> <span class="n">radius</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">nBits</span> <span class="o">=</span> <span class="n">nBits</span>
@@ -253,7 +253,7 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">getDescriptors</span><span class="p">(</span>
             <span class="bp">self</span><span class="p">,</span> <span class="n">mols</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Mol</span><span class="p">],</span> <span class="n">props</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="n">Any</span><span class="p">]],</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the Morgan fingerprints for the input molecules.</span>
+<span class="w">        </span><span class="sd">"""Calculate the Morgan fingerprints for the input molecules.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            mols (list): list of RDKit molecules</span>
@@ -263,7 +263,7 @@
 
 <span class="sd">        Returns:</span>
 <span class="sd">            (np.ndarray): descriptor values of shape (n_mols, n_descriptors)</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">convertFP</span> <span class="o">=</span> <span class="n">DataStructs</span><span class="o">.</span><span class="n">ConvertToNumpyArray</span>
         <span class="n">ret</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="nb">len</span><span class="p">(</span><span class="n">mols</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="p">)))</span>
         <span class="k">for</span> <span class="n">idx</span><span class="p">,</span> <span class="n">mol</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">mols</span><span class="p">):</span>
@@ -280,21 +280,21 @@
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">nBits</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="k">return</span> <span class="s2">&quot;MorganFP&quot;</span></div>
+        <span class="k">return</span> <span class="s2">"MorganFP"</span></div>
 
 
 
 <div class="viewcode-block" id="RDKitMACCSFP">
 <a class="viewcode-back" href="../../../../api/qsprpred.data.descriptors.html#qsprpred.data.descriptors.fingerprints.RDKitMACCSFP">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">RDKitMACCSFP</span><span class="p">(</span><span class="n">Fingerprint</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;RDKits implementation of MACCS keys fingerprint.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""RDKits implementation of MACCS keys fingerprint."""</span>
 
 <div class="viewcode-block" id="RDKitMACCSFP.getDescriptors">
 <a class="viewcode-back" href="../../../../api/qsprpred.data.descriptors.html#qsprpred.data.descriptors.fingerprints.RDKitMACCSFP.getDescriptors">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">getDescriptors</span><span class="p">(</span>
             <span class="bp">self</span><span class="p">,</span> <span class="n">mols</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Mol</span><span class="p">],</span> <span class="n">props</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="n">Any</span><span class="p">]],</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the MACCS keys fingerprints for the input molecules.</span>
+<span class="w">        </span><span class="sd">"""Calculate the MACCS keys fingerprints for the input molecules.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            mols (list): list of RDKit molecules</span>
@@ -304,7 +304,7 @@
 
 <span class="sd">        Returns:</span>
 <span class="sd">            np.ndarray of shape (n_mols, n_descriptors)</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">convertFP</span> <span class="o">=</span> <span class="n">DataStructs</span><span class="o">.</span><span class="n">ConvertToNumpyArray</span>
 
         <span class="n">ret</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="nb">len</span><span class="p">(</span><span class="n">mols</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="p">)))</span>
@@ -321,31 +321,31 @@
         <span class="k">return</span> <span class="mi">167</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="k">return</span> <span class="s2">&quot;RDKitMACCSFP&quot;</span></div>
+        <span class="k">return</span> <span class="s2">"RDKitMACCSFP"</span></div>
 
 
 
 <div class="viewcode-block" id="MaccsFP">
 <a class="viewcode-back" href="../../../../api/qsprpred.data.descriptors.html#qsprpred.data.descriptors.fingerprints.MaccsFP">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">MaccsFP</span><span class="p">(</span><span class="n">Fingerprint</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;MACCS keys fingerprint.</span>
+<span class="w">    </span><span class="sd">"""MACCS keys fingerprint.</span>
 
 <span class="sd">    Attributes:</span>
 <span class="sd">        nBits (int): number of bits in the fingerprint</span>
 <span class="sd">        kwargs (dict):</span>
-<span class="sd">            additional keyword arguments to pass to RDKit&#39;s `GetMACCSKeysFingerprint`</span>
+<span class="sd">            additional keyword arguments to pass to RDKit's `GetMACCSKeysFingerprint`</span>
 <span class="sd">            function</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">nBits</span><span class="o">=</span><span class="mi">167</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Initialize the MACCS keys fingerprint.</span>
+<span class="w">        </span><span class="sd">"""Initialize the MACCS keys fingerprint.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            nBits (int): number of bits in the fingerprint</span>
 <span class="sd">            kwargs (dict):</span>
-<span class="sd">                additional keyword arguments to pass to RDKit&#39;s</span>
+<span class="sd">                additional keyword arguments to pass to RDKit's</span>
 <span class="sd">                `GetMACCSKeysFingerprint` function</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">used_bits</span><span class="o">=</span><span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="n">nBits</span><span class="p">)))</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">nBits</span> <span class="o">=</span> <span class="n">nBits</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">kwargs</span> <span class="o">=</span> <span class="n">kwargs</span>
@@ -355,7 +355,7 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">getDescriptors</span><span class="p">(</span>
             <span class="bp">self</span><span class="p">,</span> <span class="n">mols</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Mol</span><span class="p">],</span> <span class="n">props</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="n">Any</span><span class="p">]],</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the MACCS keys fingerprints for the input molecules.</span>
+<span class="w">        </span><span class="sd">"""Calculate the MACCS keys fingerprints for the input molecules.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            mols (list): list of RDKit molecules</span>
@@ -365,7 +365,7 @@
 
 <span class="sd">        Returns:</span>
 <span class="sd">            (np.ndarray): descriptor values of shape (n_mols, n_descriptors)</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">convertFP</span> <span class="o">=</span> <span class="n">DataStructs</span><span class="o">.</span><span class="n">ConvertToNumpyArray</span>
         <span class="n">ret</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="nb">len</span><span class="p">(</span><span class="n">mols</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="p">)))</span>
         <span class="k">for</span> <span class="n">idx</span><span class="p">,</span> <span class="n">mol</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">mols</span><span class="p">):</span>
@@ -380,28 +380,28 @@
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">nBits</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="k">return</span> <span class="s2">&quot;MACCSFP&quot;</span></div>
+        <span class="k">return</span> <span class="s2">"MACCSFP"</span></div>
 
 
 
 <div class="viewcode-block" id="AvalonFP">
 <a class="viewcode-back" href="../../../../api/qsprpred.data.descriptors.html#qsprpred.data.descriptors.fingerprints.AvalonFP">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">AvalonFP</span><span class="p">(</span><span class="n">Fingerprint</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Avalon fingerprint.</span>
+<span class="w">    </span><span class="sd">"""Avalon fingerprint.</span>
 
 <span class="sd">    Attributes:</span>
 <span class="sd">        nBits (int): number of bits in the fingerprint</span>
-<span class="sd">        kwargs (dict): additional keyword arguments to pass to Avalon&#39;s `GetAvalonFP`</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">        kwargs (dict): additional keyword arguments to pass to Avalon's `GetAvalonFP`</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">nBits</span><span class="o">=</span><span class="mi">1024</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Initialize the Avalon fingerprint.</span>
+<span class="w">        </span><span class="sd">"""Initialize the Avalon fingerprint.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            nBits (int): number of bits in the fingerprint</span>
 <span class="sd">            kwargs (dict):</span>
-<span class="sd">                additional keyword arguments to pass to Avalon&#39;s `GetAvalonFP`</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">                additional keyword arguments to pass to Avalon's `GetAvalonFP`</span>
+<span class="sd">        """</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">used_bits</span><span class="o">=</span><span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="n">nBits</span><span class="p">)))</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">nBits</span> <span class="o">=</span> <span class="n">nBits</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">kwargs</span> <span class="o">=</span> <span class="n">kwargs</span>
@@ -411,7 +411,7 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">getDescriptors</span><span class="p">(</span>
             <span class="bp">self</span><span class="p">,</span> <span class="n">mols</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Mol</span><span class="p">],</span> <span class="n">props</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="n">Any</span><span class="p">]],</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the Avalon fingerprints for the input molecules.</span>
+<span class="w">        </span><span class="sd">"""Calculate the Avalon fingerprints for the input molecules.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            mols (list): list of RDKit molecules</span>
@@ -421,7 +421,7 @@
 
 <span class="sd">        Returns:</span>
 <span class="sd">            (np.ndarray): descriptor values of shape (n_mols, n_descriptors)</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">convertFP</span> <span class="o">=</span> <span class="n">DataStructs</span><span class="o">.</span><span class="n">ConvertToNumpyArray</span>
         <span class="n">ret</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="nb">len</span><span class="p">(</span><span class="n">mols</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="p">)))</span>
         <span class="k">for</span> <span class="n">idx</span><span class="p">,</span> <span class="n">mol</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">mols</span><span class="p">):</span>
@@ -436,29 +436,29 @@
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">nBits</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="k">return</span> <span class="s2">&quot;AvalonFP&quot;</span></div>
+        <span class="k">return</span> <span class="s2">"AvalonFP"</span></div>
 
 
 
 <div class="viewcode-block" id="TopologicalFP">
 <a class="viewcode-back" href="../../../../api/qsprpred.data.descriptors.html#qsprpred.data.descriptors.fingerprints.TopologicalFP">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">TopologicalFP</span><span class="p">(</span><span class="n">Fingerprint</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Topological torsion fingerprint.</span>
+<span class="w">    </span><span class="sd">"""Topological torsion fingerprint.</span>
 
 <span class="sd">    Attributes:</span>
 <span class="sd">        nBits (int): number of bits in the fingerprint</span>
 <span class="sd">        kwargs (dict):</span>
-<span class="sd">            additional keyword arguments to pass to RDKit&#39;s</span>
+<span class="sd">            additional keyword arguments to pass to RDKit's</span>
 <span class="sd">            `GetHashedTopologicalTorsionFingerprintAsBitVect` function</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">nBits</span><span class="o">=</span><span class="mi">2048</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Initialize the topological torsion fingerprint.</span>
+<span class="w">        </span><span class="sd">"""Initialize the topological torsion fingerprint.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            nBits (int): number of bits in the fingerprint</span>
 <span class="sd">            kwargs (dict): additional keyword arguments</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">used_bits</span><span class="o">=</span><span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="n">nBits</span><span class="p">)))</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">nBits</span> <span class="o">=</span> <span class="n">nBits</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">kwargs</span> <span class="o">=</span> <span class="n">kwargs</span>
@@ -468,7 +468,7 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">getDescriptors</span><span class="p">(</span>
             <span class="bp">self</span><span class="p">,</span> <span class="n">mols</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Mol</span><span class="p">],</span> <span class="n">props</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="n">Any</span><span class="p">]],</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the topological torsion fingerprints for the input molecules.</span>
+<span class="w">        </span><span class="sd">"""Calculate the topological torsion fingerprints for the input molecules.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            mols (list): list of RDKit molecules</span>
@@ -478,7 +478,7 @@
 
 <span class="sd">        Returns:</span>
 <span class="sd">            (np.ndarray): descriptor values of shape (n_mols, n_descriptors)</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">convertFP</span> <span class="o">=</span> <span class="n">DataStructs</span><span class="o">.</span><span class="n">ConvertToNumpyArray</span>
         <span class="n">ret</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="nb">len</span><span class="p">(</span><span class="n">mols</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="p">)))</span>
         <span class="k">for</span> <span class="n">idx</span><span class="p">,</span> <span class="n">mol</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">mols</span><span class="p">):</span>
@@ -495,31 +495,31 @@
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">nBits</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="k">return</span> <span class="s2">&quot;TopologicalFP&quot;</span></div>
+        <span class="k">return</span> <span class="s2">"TopologicalFP"</span></div>
 
 
 
 <div class="viewcode-block" id="AtomPairFP">
 <a class="viewcode-back" href="../../../../api/qsprpred.data.descriptors.html#qsprpred.data.descriptors.fingerprints.AtomPairFP">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">AtomPairFP</span><span class="p">(</span><span class="n">Fingerprint</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Atom pair fingerprint.</span>
+<span class="w">    </span><span class="sd">"""Atom pair fingerprint.</span>
 
 <span class="sd">    Attributes:</span>
 <span class="sd">        nBits (int): number of bits in the fingerprint</span>
 <span class="sd">        kwargs (dict):</span>
-<span class="sd">            additional keyword arguments to pass to RDKit&#39;s</span>
+<span class="sd">            additional keyword arguments to pass to RDKit's</span>
 <span class="sd">            `GetHashedAtomPairFingerprintAsBitVect` function</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">nBits</span><span class="o">=</span><span class="mi">2048</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Initialize the atom pair fingerprint.</span>
+<span class="w">        </span><span class="sd">"""Initialize the atom pair fingerprint.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            nBits (int): number of bits in the fingerprint</span>
 <span class="sd">            kwargs (dict):</span>
-<span class="sd">                additional keyword arguments to pass to RDKit&#39;s</span>
+<span class="sd">                additional keyword arguments to pass to RDKit's</span>
 <span class="sd">                `GetHashedAtomPairFingerprintAsBitVect`</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">used_bits</span><span class="o">=</span><span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="n">nBits</span><span class="p">)))</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">nBits</span> <span class="o">=</span> <span class="n">nBits</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">kwargs</span> <span class="o">=</span> <span class="n">kwargs</span>
@@ -529,7 +529,7 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">getDescriptors</span><span class="p">(</span>
             <span class="bp">self</span><span class="p">,</span> <span class="n">mols</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Mol</span><span class="p">],</span> <span class="n">props</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="n">Any</span><span class="p">]],</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the atom pair fingerprints for the input molecules.</span>
+<span class="w">        </span><span class="sd">"""Calculate the atom pair fingerprints for the input molecules.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            mols (list): list of RDKit molecules</span>
@@ -539,7 +539,7 @@
 
 <span class="sd">        Returns:</span>
 <span class="sd">            (np.ndarray): descriptor values of shape (n_mols, n_descriptors)</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">convertFP</span> <span class="o">=</span> <span class="n">DataStructs</span><span class="o">.</span><span class="n">ConvertToNumpyArray</span>
         <span class="n">ret</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="nb">len</span><span class="p">(</span><span class="n">mols</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="p">)))</span>
         <span class="k">for</span> <span class="n">idx</span><span class="p">,</span> <span class="n">mol</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">mols</span><span class="p">):</span>
@@ -556,34 +556,34 @@
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">nBits</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="k">return</span> <span class="s2">&quot;AtomPairFP&quot;</span></div>
+        <span class="k">return</span> <span class="s2">"AtomPairFP"</span></div>
 
 
 
 <div class="viewcode-block" id="RDKitFP">
 <a class="viewcode-back" href="../../../../api/qsprpred.data.descriptors.html#qsprpred.data.descriptors.fingerprints.RDKitFP">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">RDKitFP</span><span class="p">(</span><span class="n">Fingerprint</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;RDKit fingerprint.</span>
+<span class="w">    </span><span class="sd">"""RDKit fingerprint.</span>
 
-<span class="sd">    This is a wrapper around RDKit&#39;s RDKFingerprint function.</span>
+<span class="sd">    This is a wrapper around RDKit's RDKFingerprint function.</span>
 
 <span class="sd">    Attributes:</span>
 <span class="sd">        minPath (int): minimum path length</span>
 <span class="sd">        maxPath (int): maximum path length</span>
 <span class="sd">        nBits (int): number of bits in the fingerprint</span>
-<span class="sd">        kwargs (dict): additional keyword arguments to pass to RDKit&#39;s `RDKFingerprint`</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">        kwargs (dict): additional keyword arguments to pass to RDKit's `RDKFingerprint`</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">minPath</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">maxPath</span><span class="o">=</span><span class="mi">7</span><span class="p">,</span> <span class="n">nBits</span><span class="o">=</span><span class="mi">2048</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Initialize the RDKit fingerprint.</span>
+<span class="w">        </span><span class="sd">"""Initialize the RDKit fingerprint.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            minPath (int): minimum path length</span>
 <span class="sd">            maxPath (int): maximum path length</span>
 <span class="sd">            nBits (int): number of bits in the fingerprint</span>
 <span class="sd">            kwargs (dict):</span>
-<span class="sd">                additional keyword arguments to pass to RDKit&#39;s `RDKFingerprint`</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">                additional keyword arguments to pass to RDKit's `RDKFingerprint`</span>
+<span class="sd">        """</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">used_bits</span><span class="o">=</span><span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="n">nBits</span><span class="p">)))</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">minPath</span> <span class="o">=</span> <span class="n">minPath</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">maxPath</span> <span class="o">=</span> <span class="n">maxPath</span>
@@ -595,7 +595,7 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">getDescriptors</span><span class="p">(</span>
             <span class="bp">self</span><span class="p">,</span> <span class="n">mols</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Mol</span><span class="p">],</span> <span class="n">props</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="n">Any</span><span class="p">]],</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the RDKit fingerprints for the input molecules.</span>
+<span class="w">        </span><span class="sd">"""Calculate the RDKit fingerprints for the input molecules.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            mols (list): list of RDKit molecules</span>
@@ -605,7 +605,7 @@
 
 <span class="sd">        Returns:</span>
 <span class="sd">            (np.ndarray): descriptor values of shape (n_mols, n_descriptors)</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">convertFP</span> <span class="o">=</span> <span class="n">DataStructs</span><span class="o">.</span><span class="n">ConvertToNumpyArray</span>
         <span class="n">ret</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="nb">len</span><span class="p">(</span><span class="n">mols</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="p">)))</span>
         <span class="k">for</span> <span class="n">idx</span><span class="p">,</span> <span class="n">mol</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">mols</span><span class="p">):</span>
@@ -626,29 +626,29 @@
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">nBits</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="k">return</span> <span class="s2">&quot;RDKitFP&quot;</span></div>
+        <span class="k">return</span> <span class="s2">"RDKitFP"</span></div>
 
 
 
 <div class="viewcode-block" id="PatternFP">
 <a class="viewcode-back" href="../../../../api/qsprpred.data.descriptors.html#qsprpred.data.descriptors.fingerprints.PatternFP">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">PatternFP</span><span class="p">(</span><span class="n">Fingerprint</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Pattern fingerprint.</span>
+<span class="w">    </span><span class="sd">"""Pattern fingerprint.</span>
 
 <span class="sd">    Attributes:</span>
 <span class="sd">        nBits (int): number of bits in the fingerprint</span>
 <span class="sd">        kwargs (dict):</span>
-<span class="sd">            additional keyword arguments to pass to RDKit&#39;s `PatternFingerprint`</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">            additional keyword arguments to pass to RDKit's `PatternFingerprint`</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">nBits</span><span class="o">=</span><span class="mi">2048</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Initialize the pattern fingerprint.</span>
+<span class="w">        </span><span class="sd">"""Initialize the pattern fingerprint.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            nBits (int): number of bits in the fingerprint</span>
 <span class="sd">            kwargs (dict):</span>
-<span class="sd">                additional keyword arguments to pass to RDKit&#39;s `PatternFingerprint`</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">                additional keyword arguments to pass to RDKit's `PatternFingerprint`</span>
+<span class="sd">        """</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">used_bits</span><span class="o">=</span><span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="n">nBits</span><span class="p">)))</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">nBits</span> <span class="o">=</span> <span class="n">nBits</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">kwargs</span> <span class="o">=</span> <span class="n">kwargs</span>
@@ -658,7 +658,7 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">getDescriptors</span><span class="p">(</span>
             <span class="bp">self</span><span class="p">,</span> <span class="n">mols</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Mol</span><span class="p">],</span> <span class="n">props</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="n">Any</span><span class="p">]],</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the pattern fingerprints for the input molecules.</span>
+<span class="w">        </span><span class="sd">"""Calculate the pattern fingerprints for the input molecules.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            mols (list): list of RDKit molecules</span>
@@ -668,7 +668,7 @@
 
 <span class="sd">        Returns:</span>
 <span class="sd">            (np.ndarray): descriptor values of shape (n_mols, n_descriptors)</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">convertFP</span> <span class="o">=</span> <span class="n">DataStructs</span><span class="o">.</span><span class="n">ConvertToNumpyArray</span>
 
         <span class="n">ret</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="nb">len</span><span class="p">(</span><span class="n">mols</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="p">)))</span>
@@ -685,33 +685,33 @@
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">nBits</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="k">return</span> <span class="s2">&quot;PatternFP&quot;</span></div>
+        <span class="k">return</span> <span class="s2">"PatternFP"</span></div>
 
 
 
 <div class="viewcode-block" id="LayeredFP">
 <a class="viewcode-back" href="../../../../api/qsprpred.data.descriptors.html#qsprpred.data.descriptors.fingerprints.LayeredFP">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">LayeredFP</span><span class="p">(</span><span class="n">Fingerprint</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Layered fingerprint.</span>
+<span class="w">    </span><span class="sd">"""Layered fingerprint.</span>
 
 <span class="sd">    Attributes:</span>
 <span class="sd">        minPath (int): minimum path length</span>
 <span class="sd">        maxPath (int): maximum path length</span>
 <span class="sd">        nBits (int): number of bits in the fingerprint</span>
 <span class="sd">        kwargs (dict):</span>
-<span class="sd">            additional keyword arguments to pass to RDKit&#39;s `LayeredFingerprint`</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">            additional keyword arguments to pass to RDKit's `LayeredFingerprint`</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">minPath</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">maxPath</span><span class="o">=</span><span class="mi">7</span><span class="p">,</span> <span class="n">nBits</span><span class="o">=</span><span class="mi">2048</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Initialize the layered fingerprint.</span>
+<span class="w">        </span><span class="sd">"""Initialize the layered fingerprint.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            minPath (int): minimum path length</span>
 <span class="sd">            maxPath (int): maximum path length</span>
 <span class="sd">            nBits (int): number of bits in the fingerprint</span>
 <span class="sd">            kwargs (dict):</span>
-<span class="sd">                additional keyword arguments to pass to RDKit&#39;s `LayeredFingerprint`</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">                additional keyword arguments to pass to RDKit's `LayeredFingerprint`</span>
+<span class="sd">        """</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">used_bits</span><span class="o">=</span><span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="n">nBits</span><span class="p">)))</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">minPath</span> <span class="o">=</span> <span class="n">minPath</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">maxPath</span> <span class="o">=</span> <span class="n">maxPath</span>
@@ -723,14 +723,14 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">getDescriptors</span><span class="p">(</span>
             <span class="bp">self</span><span class="p">,</span> <span class="n">mols</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Mol</span><span class="p">],</span> <span class="n">props</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="n">Any</span><span class="p">]],</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the layered fingerprints for the input molecules.</span>
+<span class="w">        </span><span class="sd">"""Calculate the layered fingerprints for the input molecules.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            mols (list): list of RDKit molecules</span>
 <span class="sd">            props (dict): dictionary of properties (not used)</span>
 <span class="sd">            *args: positional arguments (not used)</span>
 <span class="sd">            **kwargs: keyword arguments (not used, set in the constructor)</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">convertFP</span> <span class="o">=</span> <span class="n">DataStructs</span><span class="o">.</span><span class="n">ConvertToNumpyArray</span>
         <span class="n">ret</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="nb">len</span><span class="p">(</span><span class="n">mols</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="p">)))</span>
         <span class="k">for</span> <span class="n">idx</span><span class="p">,</span> <span class="n">mol</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">mols</span><span class="p">):</span>
@@ -751,7 +751,7 @@
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">nBits</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="k">return</span> <span class="s2">&quot;LayeredFP&quot;</span></div>
+        <span class="k">return</span> <span class="s2">"LayeredFP"</span></div>
 
 </pre></div>
 

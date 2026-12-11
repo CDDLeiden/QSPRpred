@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>qsprpred.data.chem.matching &mdash; QSPRpred 4.0.0a3.dev45+gdda37a341 documentation</title>
+  <title>qsprpred.data.chem.matching &mdash; QSPRpred 4.0.0a4.dev11+g21e769c4b documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=19f00094" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=95c83b7e" />
@@ -16,7 +16,7 @@
   
         <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
         <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-        <script src="../../../../_static/documentation_options.js?v=62314bab"></script>
+        <script src="../../../../_static/documentation_options.js?v=93e96b13"></script>
         <script src="../../../../_static/doctools.js?v=9a2dae69"></script>
         <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
         <script>
@@ -53,7 +53,7 @@
             QSPRpred
           </a>
               <div class="version">
-                v4.0.0a3.dev45+gdda37a341
+                v4.0.0a4.dev11+g21e769c4b
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
@@ -112,30 +112,30 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">match_mol_to_smarts</span><span class="p">(</span>
     <span class="n">mol</span><span class="p">:</span> <span class="n">Chem</span><span class="o">.</span><span class="n">Mol</span> <span class="o">|</span> <span class="nb">str</span><span class="p">,</span>
     <span class="n">smarts</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
-    <span class="n">operator</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">&quot;or&quot;</span><span class="p">,</span> <span class="s2">&quot;and&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;or&quot;</span><span class="p">,</span>
+    <span class="n">operator</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"or"</span><span class="p">,</span> <span class="s2">"and"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"or"</span><span class="p">,</span>
     <span class="n">use_chirality</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Check if a molecule matches a SMARTS pattern.</span>
+<span class="w">    </span><span class="sd">"""Check if a molecule matches a SMARTS pattern.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        mol (Chem.Mol or str): Molecule to check.</span>
 <span class="sd">        smarts (list[str]): List of SMARTS patterns to check.</span>
-<span class="sd">        operator (literal[&quot;or&quot;, &quot;and&quot;], optional):</span>
-<span class="sd">            Whether to use an &quot;or&quot; or &quot;and&quot; operator on patterns. Defaults to &quot;or&quot;.</span>
+<span class="sd">        operator (literal["or", "and"], optional):</span>
+<span class="sd">            Whether to use an "or" or "and" operator on patterns. Defaults to "or".</span>
 <span class="sd">            use_chirality: Whether to use chirality in the search.</span>
 <span class="sd">        use_chirality (bool, optional): Whether to use chirality in the search.</span>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        (bool): True if the molecule matches the pattern, False otherwise.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">mol</span> <span class="o">=</span> <span class="n">Chem</span><span class="o">.</span><span class="n">MolFromSmiles</span><span class="p">(</span><span class="n">mol</span><span class="p">)</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">mol</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="k">else</span> <span class="n">mol</span>
     <span class="n">ret</span> <span class="o">=</span> <span class="kc">False</span>
     <span class="k">for</span> <span class="n">smart</span> <span class="ow">in</span> <span class="p">[</span><span class="n">Chem</span><span class="o">.</span><span class="n">MolFromSmarts</span><span class="p">(</span><span class="n">smart</span><span class="p">)</span> <span class="k">for</span> <span class="n">smart</span> <span class="ow">in</span> <span class="n">smarts</span><span class="p">]:</span>
         <span class="n">ret</span> <span class="o">=</span> <span class="n">mol</span><span class="o">.</span><span class="n">HasSubstructMatch</span><span class="p">(</span><span class="n">smart</span><span class="p">,</span> <span class="n">useChirality</span><span class="o">=</span><span class="n">use_chirality</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">operator</span> <span class="o">==</span> <span class="s2">&quot;or&quot;</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">operator</span> <span class="o">==</span> <span class="s2">"or"</span><span class="p">:</span>
             <span class="k">if</span> <span class="n">ret</span><span class="p">:</span>
                 <span class="k">return</span> <span class="kc">True</span>
-        <span class="k">elif</span> <span class="n">operator</span> <span class="o">==</span> <span class="s2">&quot;and&quot;</span><span class="p">:</span>
+        <span class="k">elif</span> <span class="n">operator</span> <span class="o">==</span> <span class="s2">"and"</span><span class="p">:</span>
             <span class="k">if</span> <span class="n">ret</span><span class="p">:</span>
                 <span class="n">ret</span> <span class="o">=</span> <span class="kc">True</span>
             <span class="k">else</span><span class="p">:</span>
@@ -147,7 +147,7 @@
 <div class="viewcode-block" id="SMARTSMatchProcessor">
 <a class="viewcode-back" href="../../../../api/qsprpred.data.chem.html#qsprpred.data.chem.matching.SMARTSMatchProcessor">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">SMARTSMatchProcessor</span><span class="p">(</span><span class="n">MolProcessorWithID</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Processor that checks if molecules match a SMARTS pattern.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Processor that checks if molecules match a SMARTS pattern."""</span>
     <span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">mols</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span> <span class="o">|</span> <span class="n">Mol</span> <span class="o">|</span> <span class="n">StoredMol</span><span class="p">],</span>
@@ -155,7 +155,7 @@
         <span class="n">props</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">list</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="o">**</span><span class="n">kwargs</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Check if a molecule matches a SMARTS pattern.</span>
+<span class="w">        </span><span class="sd">"""Check if a molecule matches a SMARTS pattern.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            mols (list[str or Mol or StoredMol]): Molecules to check.</span>
@@ -165,7 +165,7 @@
 
 <span class="sd">        Returns:</span>
 <span class="sd">            pd.DataFrame: DataFrame with the results.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">mols</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
             <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="n">pd</span><span class="o">.</span><span class="n">Index</span><span class="p">([],</span> <span class="n">name</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">idProp</span><span class="p">))</span>
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">mols</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">StoredMol</span><span class="p">):</span>
@@ -179,11 +179,11 @@
         <span class="n">res</span> <span class="o">=</span> <span class="p">[]</span>
         <span class="k">for</span> <span class="n">mol</span> <span class="ow">in</span> <span class="n">mols</span><span class="p">:</span>
             <span class="n">res</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">match_mol_to_smarts</span><span class="p">(</span><span class="n">mol</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">))</span>
-        <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">&quot;match&quot;</span><span class="p">:</span> <span class="n">res</span><span class="p">},</span> <span class="n">index</span><span class="o">=</span><span class="n">pd</span><span class="o">.</span><span class="n">Index</span><span class="p">(</span><span class="n">ids</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">idProp</span><span class="p">))</span>
+        <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"match"</span><span class="p">:</span> <span class="n">res</span><span class="p">},</span> <span class="n">index</span><span class="o">=</span><span class="n">pd</span><span class="o">.</span><span class="n">Index</span><span class="p">(</span><span class="n">ids</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">idProp</span><span class="p">))</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">supportsParallel</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Check if the processor supports parallel processing.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Check if the processor supports parallel processing."""</span>
         <span class="k">return</span> <span class="kc">True</span></div>
 
 </pre></div>

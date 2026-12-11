@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>qsprpred.tasks &mdash; QSPRpred 4.0.0a3.dev45+gdda37a341 documentation</title>
+  <title>qsprpred.tasks &mdash; QSPRpred 4.0.0a4.dev11+g21e769c4b documentation</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=19f00094" />
       <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
@@ -16,7 +16,7 @@
   
         <script src="../../_static/jquery.js?v=5d32c60e"></script>
         <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-        <script src="../../_static/documentation_options.js?v=62314bab"></script>
+        <script src="../../_static/documentation_options.js?v=93e96b13"></script>
         <script src="../../_static/doctools.js?v=9a2dae69"></script>
         <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
         <script>
@@ -53,7 +53,7 @@
             QSPRpred
           </a>
               <div class="version">
-                v4.0.0a3.dev45+gdda37a341
+                v4.0.0a4.dev11+g21e769c4b
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
@@ -105,52 +105,52 @@
 <div class="viewcode-block" id="TargetTasks">
 <a class="viewcode-back" href="../../api/qsprpred.html#qsprpred.tasks.TargetTasks">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">TargetTasks</span><span class="p">(</span><span class="n">Enum</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Enum representing the type of task the model</span>
+<span class="w">    </span><span class="sd">"""Enum representing the type of task the model</span>
 <span class="sd">    is supposed to perform for a single target property.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
-    <span class="n">REGRESSION</span> <span class="o">=</span> <span class="s2">&quot;REGRESSION&quot;</span>
-    <span class="n">SINGLECLASS</span> <span class="o">=</span> <span class="s2">&quot;SINGLECLASS&quot;</span>
-    <span class="n">MULTICLASS</span> <span class="o">=</span> <span class="s2">&quot;MULTICLASS&quot;</span>
+    <span class="n">REGRESSION</span> <span class="o">=</span> <span class="s2">"REGRESSION"</span>
+    <span class="n">SINGLECLASS</span> <span class="o">=</span> <span class="s2">"SINGLECLASS"</span>
+    <span class="n">MULTICLASS</span> <span class="o">=</span> <span class="s2">"MULTICLASS"</span>
 
 <div class="viewcode-block" id="TargetTasks.isClassification">
 <a class="viewcode-back" href="../../api/qsprpred.html#qsprpred.tasks.TargetTasks.isClassification">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">isClassification</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Check if the task is a classification task.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Check if the task is a classification task."""</span>
         <span class="k">return</span> <span class="bp">self</span> <span class="ow">in</span> <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">SINGLECLASS</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">MULTICLASS</span><span class="p">]</span></div>
 
 
 <div class="viewcode-block" id="TargetTasks.isRegression">
 <a class="viewcode-back" href="../../api/qsprpred.html#qsprpred.tasks.TargetTasks.isRegression">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">isRegression</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Check if the task is a regression task.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Check if the task is a regression task."""</span>
         <span class="k">return</span> <span class="bp">self</span> <span class="ow">in</span> <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">REGRESSION</span><span class="p">]</span></div>
 
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return the name of the task.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Return the name of the task."""</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">name</span>
 
 <div class="viewcode-block" id="TargetTasks.getTaskFromTh">
 <a class="viewcode-back" href="../../api/qsprpred.html#qsprpred.tasks.TargetTasks.getTaskFromTh">[docs]</a>
     <span class="nd">@classmethod</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">getTaskFromTh</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">th</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="s2">&quot;TargetTasks&quot;</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Get the task type from the threshold.</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">getTaskFromTh</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">th</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="s2">"TargetTasks"</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Get the task type from the threshold.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            th (list[float]): threshold for a target task</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            TargetTasks: task type for the target property</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">th</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
             <span class="k">return</span> <span class="n">TargetTasks</span><span class="o">.</span><span class="n">SINGLECLASS</span>
         <span class="k">elif</span> <span class="nb">len</span><span class="p">(</span><span class="n">th</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">3</span><span class="p">:</span>
             <span class="k">return</span> <span class="n">TargetTasks</span><span class="o">.</span><span class="n">MULTICLASS</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-                <span class="s2">&quot;Threshold list must contain at least 4 values for multi-class classification.&quot;</span>
-                <span class="s2">&quot;Or only a single value for binary classification to infer the task type.&quot;</span>
+                <span class="s2">"Threshold list must contain at least 4 values for multi-class classification."</span>
+                <span class="s2">"Or only a single value for binary classification to infer the task type."</span>
             <span class="p">)</span></div>
 </div>
 
@@ -159,22 +159,22 @@
 <div class="viewcode-block" id="ModelTasks">
 <a class="viewcode-back" href="../../api/qsprpred.html#qsprpred.tasks.ModelTasks">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">ModelTasks</span><span class="p">(</span><span class="n">Enum</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Enum representing the general type of task the</span>
+<span class="w">    </span><span class="sd">"""Enum representing the general type of task the</span>
 <span class="sd">    model is supposed to perform for all target properties.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
-    <span class="n">REGRESSION</span> <span class="o">=</span> <span class="s2">&quot;REGRESSION&quot;</span>
-    <span class="n">SINGLECLASS</span> <span class="o">=</span> <span class="s2">&quot;SINGLECLASS&quot;</span>
-    <span class="n">MULTICLASS</span> <span class="o">=</span> <span class="s2">&quot;MULTICLASS&quot;</span>
-    <span class="n">MULTITASK_REGRESSION</span> <span class="o">=</span> <span class="s2">&quot;MULTITASK_REGRESSION&quot;</span>
-    <span class="n">MULTITASK_SINGLECLASS</span> <span class="o">=</span> <span class="s2">&quot;MULTITASK_SINGLECLASS&quot;</span>
-    <span class="n">MULTITASK_MULTICLASS</span> <span class="o">=</span> <span class="s2">&quot;MULTITASK_MULTICLASS&quot;</span>
-    <span class="n">MULTITASK_MIXED</span> <span class="o">=</span> <span class="s2">&quot;MULTITASK_MIXED&quot;</span>
+    <span class="n">REGRESSION</span> <span class="o">=</span> <span class="s2">"REGRESSION"</span>
+    <span class="n">SINGLECLASS</span> <span class="o">=</span> <span class="s2">"SINGLECLASS"</span>
+    <span class="n">MULTICLASS</span> <span class="o">=</span> <span class="s2">"MULTICLASS"</span>
+    <span class="n">MULTITASK_REGRESSION</span> <span class="o">=</span> <span class="s2">"MULTITASK_REGRESSION"</span>
+    <span class="n">MULTITASK_SINGLECLASS</span> <span class="o">=</span> <span class="s2">"MULTITASK_SINGLECLASS"</span>
+    <span class="n">MULTITASK_MULTICLASS</span> <span class="o">=</span> <span class="s2">"MULTITASK_MULTICLASS"</span>
+    <span class="n">MULTITASK_MIXED</span> <span class="o">=</span> <span class="s2">"MULTITASK_MIXED"</span>
 
 <div class="viewcode-block" id="ModelTasks.isClassification">
 <a class="viewcode-back" href="../../api/qsprpred.html#qsprpred.tasks.ModelTasks.isClassification">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">isClassification</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Check if the task is a classification task.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Check if the task is a classification task."""</span>
         <span class="k">return</span> <span class="bp">self</span> <span class="ow">in</span> <span class="p">[</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">SINGLECLASS</span><span class="p">,</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">MULTICLASS</span><span class="p">,</span>
@@ -186,21 +186,21 @@
 <div class="viewcode-block" id="ModelTasks.isRegression">
 <a class="viewcode-back" href="../../api/qsprpred.html#qsprpred.tasks.ModelTasks.isRegression">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">isRegression</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Check if the task is a regression task.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Check if the task is a regression task."""</span>
         <span class="k">return</span> <span class="bp">self</span> <span class="ow">in</span> <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">REGRESSION</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">MULTITASK_REGRESSION</span><span class="p">]</span></div>
 
 
 <div class="viewcode-block" id="ModelTasks.isMixed">
 <a class="viewcode-back" href="../../api/qsprpred.html#qsprpred.tasks.ModelTasks.isMixed">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">isMixed</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Check if the task is a mixed task.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Check if the task is a mixed task."""</span>
         <span class="k">return</span> <span class="bp">self</span> <span class="ow">in</span> <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">MULTITASK_MIXED</span><span class="p">]</span></div>
 
 
 <div class="viewcode-block" id="ModelTasks.isMultiTask">
 <a class="viewcode-back" href="../../api/qsprpred.html#qsprpred.tasks.ModelTasks.isMultiTask">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">isMultiTask</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Check if the task is a multitask task.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Check if the task is a multitask task."""</span>
         <span class="k">return</span> <span class="bp">self</span> <span class="ow">in</span> <span class="p">[</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">MULTITASK_REGRESSION</span><span class="p">,</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">MULTITASK_SINGLECLASS</span><span class="p">,</span>
@@ -210,14 +210,14 @@
 
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return the name of the task.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Return the name of the task."""</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">name</span>
 
 <div class="viewcode-block" id="ModelTasks.getModelTask">
 <a class="viewcode-back" href="../../api/qsprpred.html#qsprpred.tasks.ModelTasks.getModelTask">[docs]</a>
     <span class="nd">@staticmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">getModelTask</span><span class="p">(</span><span class="n">target_properties</span><span class="p">:</span> <span class="nb">list</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return the model type for a given list of target properties.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Return the model type for a given list of target properties."""</span>
         <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">target_properties</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
             <span class="k">return</span> <span class="n">ModelTasks</span><span class="p">[</span><span class="n">target_properties</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">task</span><span class="o">.</span><span class="n">name</span><span class="p">]</span>
         <span class="k">elif</span> <span class="nb">all</span><span class="p">(</span>
@@ -244,7 +244,7 @@
 <div class="viewcode-block" id="TargetSpec">
 <a class="viewcode-back" href="../../api/qsprpred.html#qsprpred.tasks.TargetSpec">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">TargetSpec</span><span class="p">(</span><span class="n">JSONSerializable</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Target specifications for a single target property.</span>
+<span class="w">    </span><span class="sd">"""Target specifications for a single target property.</span>
 
 <span class="sd">    Attributes:</span>
 <span class="sd">        name (str): name of the target property</span>
@@ -254,7 +254,7 @@
 <span class="sd">            classification tasks</span>
 <span class="sd">        nClasses (int): number of classes for the target property, only used for</span>
 <span class="sd">            classification tasks.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
@@ -264,7 +264,7 @@
         <span class="n">th</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">n_classes</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Initialize a TargetSpec object.</span>
+<span class="w">        </span><span class="sd">"""Initialize a TargetSpec object.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            name (str): name of the target property</span>
@@ -276,7 +276,7 @@
 <span class="sd">            n_classes (int): number of classes for the target property. Must be</span>
 <span class="sd">                specified if th is None and the target property is already discrete.</span>
 <span class="sd">                If th is provided, n_classes is inferred from it.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="n">name</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">task</span> <span class="o">=</span> <span class="n">task</span>
         <span class="k">if</span> <span class="n">task</span><span class="o">.</span><span class="n">isClassification</span><span class="p">():</span>
@@ -284,96 +284,96 @@
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">th</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Set the threshold for the target property.</span>
+<span class="w">        </span><span class="sd">"""Set the threshold for the target property.</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            th ([list[float] | None): threshold for the target property</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">task</span><span class="o">.</span><span class="n">isClassification</span><span class="p">():</span>
-            <span class="k">raise</span> <span class="ne">AttributeError</span><span class="p">(</span><span class="s2">&quot;Threshold is only available for classification tasks&quot;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">AttributeError</span><span class="p">(</span><span class="s2">"Threshold is only available for classification tasks"</span><span class="p">)</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_th</span>
     
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">nClasses</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Get the number of classes for the target property.</span>
+<span class="w">        </span><span class="sd">"""Get the number of classes for the target property.</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            nClasses (int): number of classes</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">task</span><span class="o">.</span><span class="n">isClassification</span><span class="p">(),</span> <span class="s2">&quot;Number of classes is only available for classification tasks&quot;</span>
+<span class="sd">        """</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">task</span><span class="o">.</span><span class="n">isClassification</span><span class="p">(),</span> <span class="s2">"Number of classes is only available for classification tasks"</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_nClasses</span>
 
 <div class="viewcode-block" id="TargetSpec.setTh">
 <a class="viewcode-back" href="../../api/qsprpred.html#qsprpred.tasks.TargetSpec.setTh">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">setTh</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">th</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">n_classes</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Set the threshold for the target property and the number of classes if th is</span>
+<span class="w">        </span><span class="sd">"""Set the threshold for the target property and the number of classes if th is</span>
 <span class="sd">        precomputed.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            th (list[float] | None): threshold for the target property</span>
 <span class="sd">            n_classes (int | None): number of classes for the target property</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">assert</span> <span class="p">(</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">task</span><span class="o">.</span><span class="n">isClassification</span><span class="p">()</span>
-        <span class="p">),</span> <span class="s2">&quot;Threshold can only be set for classification tasks&quot;</span>
+        <span class="p">),</span> <span class="s2">"Threshold can only be set for classification tasks"</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_th</span> <span class="o">=</span> <span class="n">th</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">th</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">assert</span> <span class="n">n_classes</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">,</span> <span class="p">(</span>
-                <span class="s2">&quot;If target property is a classification task, &quot;</span>
-                <span class="s2">&quot;either a threshold or the number of classes must be specified.&quot;</span>
-                <span class="s2">&quot;Make sure to set nClasses first if setting th to None.&quot;</span>
+                <span class="s2">"If target property is a classification task, "</span>
+                <span class="s2">"either a threshold or the number of classes must be specified."</span>
+                <span class="s2">"Make sure to set nClasses first if setting th to None."</span>
             <span class="p">)</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_nClasses</span> <span class="o">=</span> <span class="n">n_classes</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">th</span><span class="p">,</span> <span class="nb">list</span><span class="p">),</span> <span class="s2">&quot;Threshold must be a list of floats.&quot;</span>
-            <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">th</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">&quot;Threshold list must contain at least one value.&quot;</span>
+            <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">th</span><span class="p">,</span> <span class="nb">list</span><span class="p">),</span> <span class="s2">"Threshold must be a list of floats."</span>
+            <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">th</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"Threshold list must contain at least one value."</span>
             <span class="k">assert</span> <span class="n">n_classes</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">,</span> <span class="p">(</span>
-                <span class="s2">&quot;If th is provided, n_classes must be None. &quot;</span>
-                <span class="s2">&quot;Number of classes is inferred from the threshold.&quot;</span>
+                <span class="s2">"If th is provided, n_classes must be None. "</span>
+                <span class="s2">"Number of classes is inferred from the threshold."</span>
             <span class="p">)</span>
             <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">th</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
                 <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">task</span> <span class="o">==</span> <span class="n">TargetTasks</span><span class="o">.</span><span class="n">MULTICLASS</span><span class="p">,</span> <span class="p">(</span>
-                    <span class="sa">f</span><span class="s2">&quot;If multiple thresholds are provided, &quot;</span>
-                    <span class="sa">f</span><span class="s2">&quot;task must be </span><span class="si">{</span><span class="n">TargetTasks</span><span class="o">.</span><span class="n">MULTICLASS</span><span class="si">}</span><span class="s2">, &quot;</span>
-                    <span class="sa">f</span><span class="s2">&quot;but got </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">task</span><span class="si">}</span><span class="s2">.&quot;</span>
+                    <span class="sa">f</span><span class="s2">"If multiple thresholds are provided, "</span>
+                    <span class="sa">f</span><span class="s2">"task must be </span><span class="si">{</span><span class="n">TargetTasks</span><span class="o">.</span><span class="n">MULTICLASS</span><span class="si">}</span><span class="s2">, "</span>
+                    <span class="sa">f</span><span class="s2">"but got </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">task</span><span class="si">}</span><span class="s2">."</span>
                 <span class="p">)</span>
                 <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">th</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">3</span><span class="p">,</span> <span class="p">(</span>
-                    <span class="s2">&quot;For multi-class classification, set at least 4 thresholds. &quot;</span>
-                    <span class="s2">&quot;These define the lower and upper bounds of the bins, e.g. &quot;</span>
-                    <span class="s2">&quot;[1, 2, 3, 4] will create bins (1,2], (2,3], (3,4]. &quot;</span>
-                    <span class="s2">&quot;For binary classification, set a single threshold.&quot;</span>
+                    <span class="s2">"For multi-class classification, set at least 4 thresholds. "</span>
+                    <span class="s2">"These define the lower and upper bounds of the bins, e.g. "</span>
+                    <span class="s2">"[1, 2, 3, 4] will create bins (1,2], (2,3], (3,4]. "</span>
+                    <span class="s2">"For binary classification, set a single threshold."</span>
                 <span class="p">)</span>
             <span class="k">else</span><span class="p">:</span>
                 <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">task</span> <span class="o">==</span> <span class="n">TargetTasks</span><span class="o">.</span><span class="n">SINGLECLASS</span><span class="p">,</span> <span class="p">(</span>
-                    <span class="sa">f</span><span class="s2">&quot;If a single threshold is provided, &quot;</span>
-                    <span class="sa">f</span><span class="s2">&quot;task must be </span><span class="si">{</span><span class="n">TargetTasks</span><span class="o">.</span><span class="n">SINGLECLASS</span><span class="si">}</span><span class="s2">, &quot;</span>
-                    <span class="sa">f</span><span class="s2">&quot;but got </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">task</span><span class="si">}</span><span class="s2">.&quot;</span>
+                    <span class="sa">f</span><span class="s2">"If a single threshold is provided, "</span>
+                    <span class="sa">f</span><span class="s2">"task must be </span><span class="si">{</span><span class="n">TargetTasks</span><span class="o">.</span><span class="n">SINGLECLASS</span><span class="si">}</span><span class="s2">, "</span>
+                    <span class="sa">f</span><span class="s2">"but got </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">task</span><span class="si">}</span><span class="s2">."</span>
                 <span class="p">)</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_nClasses</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">th</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">th</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span> <span class="k">else</span> <span class="mi">2</span></div>
 
 
     <span class="nd">@th</span><span class="o">.</span><span class="n">deleter</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">th</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Delete the threshold for the target property and the number of classes.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Delete the threshold for the target property and the number of classes."""</span>
         <span class="k">del</span> <span class="bp">self</span><span class="o">.</span><span class="n">_th</span>
         <span class="k">del</span> <span class="bp">self</span><span class="o">.</span><span class="n">_nClasses</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Representation of the TargetSpec object.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Representation of the TargetSpec object."""</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">task</span><span class="o">.</span><span class="n">isClassification</span><span class="p">():</span>
-            <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;TargetSpec(name=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">, task=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">task</span><span class="si">}</span><span class="s2">, th=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">th</span><span class="si">}</span><span class="s2">, n_classes=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">nClasses</span><span class="si">}</span><span class="s2">)&quot;</span>
+            <span class="k">return</span> <span class="sa">f</span><span class="s2">"TargetSpec(name=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">, task=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">task</span><span class="si">}</span><span class="s2">, th=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">th</span><span class="si">}</span><span class="s2">, n_classes=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">nClasses</span><span class="si">}</span><span class="s2">)"</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;TargetSpec(name=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">, task=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">task</span><span class="si">}</span><span class="s2">)&quot;</span>
+            <span class="k">return</span> <span class="sa">f</span><span class="s2">"TargetSpec(name=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">, task=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">task</span><span class="si">}</span><span class="s2">)"</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return string identifier of the TargetSpec object.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Return string identifier of the TargetSpec object."""</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">name</span>
 
 <div class="viewcode-block" id="TargetSpec.fromDict">
 <a class="viewcode-back" href="../../api/qsprpred.html#qsprpred.tasks.TargetSpec.fromDict">[docs]</a>
     <span class="nd">@classmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">fromDict</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">d</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">|</span> <span class="nb">int</span><span class="p">]):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Create a TargetSpec object from a dictionary.</span>
+<span class="w">        </span><span class="sd">"""Create a TargetSpec object from a dictionary.</span>
 
 <span class="sd">        task can be specified as a string or as a TargetTasks object.</span>
 
@@ -381,14 +381,14 @@
 <span class="sd">            d (dict): dictionary containing the target property information</span>
 
 <span class="sd">        Example:</span>
-<span class="sd">            &gt;&gt;&gt; TargetSpec.fromDict({&quot;name&quot;: &quot;property_name&quot;, &quot;task&quot;: &quot;regression&quot;})</span>
+<span class="sd">            &gt;&gt;&gt; TargetSpec.fromDict({"name": "property_name", "task": "regression"})</span>
 <span class="sd">            TargetSpec(name=property_name, task=REGRESSION)</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            TargetSpec: TargetSpec object</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="s2">&quot;task&quot;</span><span class="p">],</span> <span class="nb">str</span><span class="p">):</span>
-            <span class="n">d</span><span class="p">[</span><span class="s2">&quot;task&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">TargetTasks</span><span class="p">[</span><span class="n">d</span><span class="p">[</span><span class="s2">&quot;task&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">upper</span><span class="p">()]</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="s2">"task"</span><span class="p">],</span> <span class="nb">str</span><span class="p">):</span>
+            <span class="n">d</span><span class="p">[</span><span class="s2">"task"</span><span class="p">]</span> <span class="o">=</span> <span class="n">TargetTasks</span><span class="p">[</span><span class="n">d</span><span class="p">[</span><span class="s2">"task"</span><span class="p">]</span><span class="o">.</span><span class="n">upper</span><span class="p">()]</span>
         <span class="k">return</span> <span class="n">TargetSpec</span><span class="p">(</span><span class="o">**</span><span class="n">d</span><span class="p">)</span></div>
 
 
@@ -396,7 +396,7 @@
 <a class="viewcode-back" href="../../api/qsprpred.html#qsprpred.tasks.TargetSpec.fromList">[docs]</a>
     <span class="nd">@classmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">fromList</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">_list</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">]):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Create a list of TargetSpec objects from a list of dictionaries.</span>
+<span class="w">        </span><span class="sd">"""Create a list of TargetSpec objects from a list of dictionaries.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            _list (list): list of dictionaries containing the target property</span>
@@ -404,7 +404,7 @@
 
 <span class="sd">        Returns:</span>
 <span class="sd">            list[TargetSpec]: list of TargetSpec objects</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="p">[</span><span class="bp">cls</span><span class="o">.</span><span class="n">fromDict</span><span class="p">(</span><span class="n">d</span><span class="p">)</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">_list</span><span class="p">]</span></div>
 
 
@@ -412,7 +412,7 @@
 <a class="viewcode-back" href="../../api/qsprpred.html#qsprpred.tasks.TargetSpec.toList">[docs]</a>
     <span class="nd">@staticmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">toList</span><span class="p">(</span><span class="n">_list</span><span class="p">:</span> <span class="nb">list</span><span class="p">,</span> <span class="n">task_as_str</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Convert a list of TargetSpec objects to a list of dictionaries.</span>
+<span class="w">        </span><span class="sd">"""Convert a list of TargetSpec objects to a list of dictionaries.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            _list (list): list of TargetSpec objects</span>
@@ -420,20 +420,20 @@
 
 <span class="sd">        Returns:</span>
 <span class="sd">            list[dict]: list of dictionaries containing the target property information</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">target_props</span> <span class="o">=</span> <span class="p">[]</span>
         <span class="k">for</span> <span class="n">target_prop</span> <span class="ow">in</span> <span class="n">_list</span><span class="p">:</span>
             <span class="n">target_props</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
                 <span class="p">{</span>
-                    <span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="n">target_prop</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
-                    <span class="s2">&quot;task&quot;</span><span class="p">:</span> <span class="n">target_prop</span><span class="o">.</span><span class="n">task</span><span class="o">.</span><span class="n">name</span> <span class="k">if</span> <span class="n">task_as_str</span> <span class="k">else</span> <span class="n">target_prop</span><span class="o">.</span><span class="n">task</span><span class="p">,</span>
+                    <span class="s2">"name"</span><span class="p">:</span> <span class="n">target_prop</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
+                    <span class="s2">"task"</span><span class="p">:</span> <span class="n">target_prop</span><span class="o">.</span><span class="n">task</span><span class="o">.</span><span class="n">name</span> <span class="k">if</span> <span class="n">task_as_str</span> <span class="k">else</span> <span class="n">target_prop</span><span class="o">.</span><span class="n">task</span><span class="p">,</span>
                 <span class="p">}</span>
             <span class="p">)</span>
             <span class="k">if</span> <span class="n">target_prop</span><span class="o">.</span><span class="n">task</span><span class="o">.</span><span class="n">isClassification</span><span class="p">():</span>
                 <span class="n">target_props</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">update</span><span class="p">(</span>
                     <span class="p">{</span>
-                        <span class="s2">&quot;th&quot;</span><span class="p">:</span> <span class="n">target_prop</span><span class="o">.</span><span class="n">th</span><span class="p">,</span>
-                        <span class="s2">&quot;n_classes&quot;</span><span class="p">:</span> <span class="n">target_prop</span><span class="o">.</span><span class="n">nClasses</span>
+                        <span class="s2">"th"</span><span class="p">:</span> <span class="n">target_prop</span><span class="o">.</span><span class="n">th</span><span class="p">,</span>
+                        <span class="s2">"n_classes"</span><span class="p">:</span> <span class="n">target_prop</span><span class="o">.</span><span class="n">nClasses</span>
                     <span class="p">}</span>
                 <span class="p">)</span>
         <span class="k">return</span> <span class="n">target_props</span></div>
@@ -443,7 +443,7 @@
 <a class="viewcode-back" href="../../api/qsprpred.html#qsprpred.tasks.TargetSpec.selectFromList">[docs]</a>
     <span class="nd">@staticmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">selectFromList</span><span class="p">(</span><span class="n">_list</span><span class="p">:</span> <span class="nb">list</span><span class="p">,</span> <span class="n">names</span><span class="p">:</span> <span class="nb">list</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Select a subset of TargetSpec objects from a list of TargetSpec</span>
+<span class="w">        </span><span class="sd">"""Select a subset of TargetSpec objects from a list of TargetSpec</span>
 <span class="sd">        objects.</span>
 
 <span class="sd">        Args:</span>
@@ -454,7 +454,7 @@
 
 <span class="sd">        Returns:</span>
 <span class="sd">            list[TargetSpec]: list of TargetSpec objects</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="p">[</span><span class="n">t</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">_list</span> <span class="k">if</span> <span class="n">t</span><span class="o">.</span><span class="n">name</span> <span class="ow">in</span> <span class="n">names</span><span class="p">]</span></div>
 
 
@@ -462,14 +462,14 @@
 <a class="viewcode-back" href="../../api/qsprpred.html#qsprpred.tasks.TargetSpec.getNames">[docs]</a>
     <span class="nd">@staticmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">getNames</span><span class="p">(</span><span class="n">_list</span><span class="p">:</span> <span class="nb">list</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Get the names of the target properties from a list of TargetSpec objects.</span>
+<span class="w">        </span><span class="sd">"""Get the names of the target properties from a list of TargetSpec objects.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            _list (list): list of TargetSpec objects</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            list[str]: list of names of the target properties</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="p">[</span><span class="n">t</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">_list</span><span class="p">]</span></div>
 </div>
 

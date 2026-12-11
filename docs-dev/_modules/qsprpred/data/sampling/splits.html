@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>qsprpred.data.sampling.splits &mdash; QSPRpred 4.0.0a3.dev45+gdda37a341 documentation</title>
+  <title>qsprpred.data.sampling.splits &mdash; QSPRpred 4.0.0a4.dev11+g21e769c4b documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=19f00094" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=95c83b7e" />
@@ -16,7 +16,7 @@
   
         <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
         <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-        <script src="../../../../_static/documentation_options.js?v=62314bab"></script>
+        <script src="../../../../_static/documentation_options.js?v=93e96b13"></script>
         <script src="../../../../_static/doctools.js?v=9a2dae69"></script>
         <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
         <script>
@@ -53,7 +53,7 @@
             QSPRpred
           </a>
               <div class="version">
-                v4.0.0a3.dev45+gdda37a341
+                v4.0.0a4.dev11+g21e769c4b
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
@@ -97,11 +97,11 @@
            <div itemprop="articleBody">
              
   <h1>Source code for qsprpred.data.sampling.splits</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;Different splitters to create train and tests for evalutating QSPR model performance.</span>
+<span></span><span class="sd">"""Different splitters to create train and tests for evalutating QSPR model performance.</span>
 
 <span class="sd">To add a new data splitter:</span>
 <span class="sd">* Add a DataSplit subclass for your new splitter</span>
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">platform</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">ABC</span><span class="p">,</span> <span class="n">abstractmethod</span>
@@ -129,7 +129,7 @@
 <div class="viewcode-block" id="DataSplit">
 <a class="viewcode-back" href="../../../../api/qsprpred.data.sampling.html#qsprpred.data.DataSplit">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">DataSplit</span><span class="p">(</span><span class="n">JSONSerializable</span><span class="p">,</span> <span class="n">ABC</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Defines a function to split a dataframe into train and test set.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Defines a function to split a dataframe into train and test set."""</span>
 
 <div class="viewcode-block" id="DataSplit.split">
 <a class="viewcode-back" href="../../../../api/qsprpred.data.sampling.html#qsprpred.data.DataSplit.split">[docs]</a>
@@ -137,7 +137,7 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">split</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span> <span class="n">X</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span> <span class="n">y</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span> <span class="o">|</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">],</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]]]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Split the given data into one or multiple train/test subsets.</span>
+<span class="w">        </span><span class="sd">"""Split the given data into one or multiple train/test subsets.</span>
 
 <span class="sd">        These classes handle partitioning of a feature matrix</span>
 <span class="sd">        by returning an generator of train</span>
@@ -154,7 +154,7 @@
 <span class="sd">            (train_indices, test_indices) where the indices are the row indices of the</span>
 <span class="sd">            input data matrix X (note that these are integer indices, rather than a</span>
 <span class="sd">            pandas index!)</span>
-<span class="sd">        &quot;&quot;&quot;</span></div>
+<span class="sd">        """</span></div>
 
 
 <div class="viewcode-block" id="DataSplit.splitDataset">
@@ -168,14 +168,14 @@
 <div class="viewcode-block" id="RandomSplit">
 <a class="viewcode-back" href="../../../../api/qsprpred.data.sampling.html#qsprpred.data.RandomSplit">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">RandomSplit</span><span class="p">(</span><span class="n">DataSplit</span><span class="p">,</span> <span class="n">Randomized</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Splits dataset in random train and test subsets.</span>
+<span class="w">    </span><span class="sd">"""Splits dataset in random train and test subsets.</span>
 
 <span class="sd">    Attributes:</span>
 <span class="sd">        testFraction (float):</span>
 <span class="sd">            fraction of total dataset to testset</span>
 <span class="sd">        seed (int):</span>
 <span class="sd">            Random state to use for shuffling and other random operations.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">test_fraction</span><span class="o">=</span><span class="mf">0.1</span><span class="p">,</span>
@@ -197,9 +197,9 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">split</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">):</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">randomState</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span>
-                <span class="s2">&quot;No random state supplied, &quot;</span>
-                <span class="s2">&quot;and could not find random state on the dataset.&quot;</span>
-                <span class="s2">&quot;Random seed will be set randomly.&quot;</span>
+                <span class="s2">"No random state supplied, "</span>
+                <span class="s2">"and could not find random state on the dataset."</span>
+                <span class="s2">"Random seed will be set randomly."</span>
             <span class="p">)</span>
         <span class="k">return</span> <span class="n">ShuffleSplit</span><span class="p">(</span>
             <span class="mi">1</span><span class="p">,</span> <span class="n">test_size</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">testFraction</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">randomState</span>
@@ -211,7 +211,7 @@
 <div class="viewcode-block" id="BootstrapSplit">
 <a class="viewcode-back" href="../../../../api/qsprpred.data.sampling.html#qsprpred.data.BootstrapSplit">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">BootstrapSplit</span><span class="p">(</span><span class="n">DataSplit</span><span class="p">,</span> <span class="n">Randomized</span><span class="p">,</span> <span class="n">DataSetDependent</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Splits dataset in random train and test subsets (bootstraps). Unlike</span>
+<span class="w">    </span><span class="sd">"""Splits dataset in random train and test subsets (bootstraps). Unlike</span>
 <span class="sd">    cross-validation, bootstrapping allows for repeated samples in the test set.</span>
 
 <span class="sd">    Attributes:</span>
@@ -219,9 +219,9 @@
 <span class="sd">            number of bootstraps to perform</span>
 <span class="sd">        seed (int):</span>
 <span class="sd">            Random state to use for shuffling and other random operations.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">split</span><span class="p">:</span> <span class="n">DataSplit</span><span class="p">,</span> <span class="n">n_bootstraps</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">dataset</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Initialize a BootstrapSplit object.</span>
+<span class="w">        </span><span class="sd">"""Initialize a BootstrapSplit object.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            split (DataSplit): the splitter to use for the bootstraps</span>
@@ -229,11 +229,11 @@
 <span class="sd">            seed (int): random seed to use for random operations</span>
 <span class="sd">            dataset (QSPRDataSet): dataset for the underlying splitter if it is</span>
 <span class="sd">                `DataSetDependent`</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">dataset</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_split</span> <span class="o">=</span> <span class="n">split</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_original_split_seed</span> <span class="o">=</span> <span class="p">(</span>
-            <span class="n">split</span><span class="o">.</span><span class="n">randomState</span> <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">split</span><span class="p">,</span> <span class="s2">&quot;randomState&quot;</span><span class="p">)</span> <span class="k">else</span> <span class="kc">None</span>
+            <span class="n">split</span><span class="o">.</span><span class="n">randomState</span> <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">split</span><span class="p">,</span> <span class="s2">"randomState"</span><span class="p">)</span> <span class="k">else</span> <span class="kc">None</span>
         <span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">nBootstraps</span> <span class="o">=</span> <span class="n">n_bootstraps</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_current</span> <span class="o">=</span> <span class="mi">0</span>
@@ -252,7 +252,7 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">split</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span> <span class="n">X</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span> <span class="n">y</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span> <span class="o">|</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">],</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]]]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Split the given data into `nBootstraps` training and test sets.</span>
+<span class="w">        </span><span class="sd">"""Split the given data into `nBootstraps` training and test sets.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            X (np.ndarray | pd.DataFrame): the input data matrix</span>
@@ -260,16 +260,16 @@
 
 <span class="sd">        Returns:</span>
 <span class="sd">            an generator over `nBootstraps` tuples generated by the underlying splitter</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">nBootstraps</span><span class="p">):</span>
-            <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_split</span><span class="p">,</span> <span class="s2">&quot;randomState&quot;</span><span class="p">)</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">randomState</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_split</span><span class="p">,</span> <span class="s2">"randomState"</span><span class="p">)</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">randomState</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
                 <span class="c1"># iterate the random state of the underlying splitter, to get different</span>
                 <span class="c1"># splits for each bootstrap</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">_split</span><span class="o">.</span><span class="n">randomState</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">randomState</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">_current</span>
             <span class="k">yield from</span> <span class="bp">self</span><span class="o">.</span><span class="n">_split</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_current</span> <span class="o">+=</span> <span class="mi">1</span>
         <span class="c1"># reset the random state of the underlying splitter</span>
-        <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_split</span><span class="p">,</span> <span class="s2">&quot;randomState&quot;</span><span class="p">):</span>
+        <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_split</span><span class="p">,</span> <span class="s2">"randomState"</span><span class="p">):</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_split</span><span class="o">.</span><span class="n">randomState</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_original_split_seed</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_current</span> <span class="o">=</span> <span class="mi">0</span></div>
 
@@ -277,9 +277,9 @@
 <div class="viewcode-block" id="BootstrapSplit.setDataSet">
 <a class="viewcode-back" href="../../../../api/qsprpred.data.sampling.html#qsprpred.data.BootstrapSplit.setDataSet">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">setDataSet</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">dataset</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Set the dataset for the underlying splitter.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Set the dataset for the underlying splitter."""</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">setDataSet</span><span class="p">(</span><span class="n">dataset</span><span class="p">)</span>
-        <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_split</span><span class="p">,</span> <span class="s2">&quot;setDataSet&quot;</span><span class="p">):</span>
+        <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_split</span><span class="p">,</span> <span class="s2">"setDataSet"</span><span class="p">):</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_split</span><span class="o">.</span><span class="n">setDataSet</span><span class="p">(</span><span class="n">dataset</span><span class="p">)</span></div>
 </div>
 
@@ -288,7 +288,7 @@
 <div class="viewcode-block" id="ManualSplit">
 <a class="viewcode-back" href="../../../../api/qsprpred.data.sampling.html#qsprpred.data.ManualSplit">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">ManualSplit</span><span class="p">(</span><span class="n">DataSplit</span><span class="p">,</span> <span class="n">DataSetDependent</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Splits dataset in train and test subsets based on a column in the dataframe.</span>
+<span class="w">    </span><span class="sd">"""Splits dataset in train and test subsets based on a column in the dataframe.</span>
 
 <span class="sd">    Attributes: </span>
 <span class="sd">        splitProp (str | list): name(s) of the column(s) in the dataset that contains the split</span>
@@ -297,7 +297,7 @@
 
 <span class="sd">    Raises:</span>
 <span class="sd">        ValueError: if there are more values in splitcol than trainval and testval</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">splitprop</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">list</span><span class="p">,</span>
@@ -305,7 +305,7 @@
         <span class="n">testval</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
         <span class="n">data_set</span><span class="p">:</span> <span class="n">QSPRDataSet</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Initialize the ManualSplit object with the splitcol, trainval and testval</span>
+<span class="w">        </span><span class="sd">"""Initialize the ManualSplit object with the splitcol, trainval and testval</span>
 <span class="sd">        attributes.</span>
 <span class="sd">        </span>
 <span class="sd">        One or more columns can be provided in splitprop to generate multiple splits,</span>
@@ -316,7 +316,7 @@
 <span class="sd">            trainval (str): value in a splitprop that will be used for training</span>
 <span class="sd">            testval (str): value in splitprop that will be used for testing</span>
 <span class="sd">            data_set (QSPRDataSet): dataset that this splitter will be acting on</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">data_set</span><span class="p">)</span>
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">splitprop</span><span class="p">,</span> <span class="nb">list</span><span class="p">):</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">splitProps</span> <span class="o">=</span> <span class="n">splitprop</span>
@@ -328,7 +328,7 @@
 <div class="viewcode-block" id="ManualSplit.split">
 <a class="viewcode-back" href="../../../../api/qsprpred.data.sampling.html#qsprpred.data.ManualSplit.split">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">split</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Split the given data into one or multiple train/test subsets based on the</span>
 <span class="sd">        predefined splitprop(s).</span>
 
@@ -340,28 +340,28 @@
 <span class="sd">            an generator over the generated subsets represented as a tuple of</span>
 <span class="sd">            (train_indices, test_indices) where the indices are the row indices of the</span>
 <span class="sd">            input data matrix</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">hasDataSet</span><span class="p">,</span> <span class="p">(</span>
-            <span class="s2">&quot;No dataset attached to this splitter, set dataset with setDataSet()&quot;</span>
+            <span class="s2">"No dataset attached to this splitter, set dataset with setDataSet()"</span>
         <span class="p">)</span>
 
         <span class="n">df</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">dataSet</span><span class="o">.</span><span class="n">getDF</span><span class="p">()</span>
         <span class="n">splits</span> <span class="o">=</span> <span class="p">[]</span>
         <span class="k">for</span> <span class="n">splitprop</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">splitProps</span><span class="p">:</span>
-            <span class="k">assert</span> <span class="n">splitprop</span> <span class="ow">in</span> <span class="n">df</span><span class="o">.</span><span class="n">columns</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;Column </span><span class="si">{</span><span class="n">splitprop</span><span class="si">}</span><span class="s2"> not found in dataset&quot;</span>
+            <span class="k">assert</span> <span class="n">splitprop</span> <span class="ow">in</span> <span class="n">df</span><span class="o">.</span><span class="n">columns</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"Column </span><span class="si">{</span><span class="n">splitprop</span><span class="si">}</span><span class="s2"> not found in dataset"</span>
 
             <span class="n">splitcol</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">splitprop</span><span class="p">]</span>
 
             <span class="c1"># check if only trainval and testval are present in splitcol</span>
             <span class="k">if</span> <span class="ow">not</span> <span class="nb">set</span><span class="p">(</span><span class="n">splitcol</span><span class="o">.</span><span class="n">unique</span><span class="p">())</span><span class="o">.</span><span class="n">issubset</span><span class="p">({</span><span class="bp">self</span><span class="o">.</span><span class="n">trainVal</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">testVal</span><span class="p">}):</span>
                 <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-                    <span class="sa">f</span><span class="s2">&quot;There are more values in splitprop </span><span class="si">{</span><span class="n">splitprop</span><span class="si">}</span><span class="s2"> than trainval and testval&quot;</span>
+                    <span class="sa">f</span><span class="s2">"There are more values in splitprop </span><span class="si">{</span><span class="n">splitprop</span><span class="si">}</span><span class="s2"> than trainval and testval"</span>
                 <span class="p">)</span>
 
             <span class="c1"># Check if all samples are assigned to either train or test</span>
             <span class="k">assert</span> <span class="nb">all</span><span class="p">(</span>
                 <span class="n">y</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="n">splitcol</span><span class="o">.</span><span class="n">index</span><span class="p">)</span>
-            <span class="p">),</span> <span class="s2">&quot;Not all samples are assigned to either train or test&quot;</span>
+            <span class="p">),</span> <span class="s2">"Not all samples are assigned to either train or test"</span>
 
             <span class="c1"># get indices of train and test samples</span>
             <span class="n">all_train</span> <span class="o">=</span> <span class="n">splitcol</span><span class="p">[</span><span class="n">splitcol</span> <span class="o">==</span> <span class="bp">self</span><span class="o">.</span><span class="n">trainVal</span><span class="p">]</span><span class="o">.</span><span class="n">index</span>
@@ -378,19 +378,19 @@
 <div class="viewcode-block" id="TemporalSplit">
 <a class="viewcode-back" href="../../../../api/qsprpred.data.sampling.html#qsprpred.data.TemporalSplit">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">TemporalSplit</span><span class="p">(</span><span class="n">DataSplit</span><span class="p">,</span> <span class="n">DataSetDependent</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Splits dataset train and test subsets based on a threshold in time.</span>
+<span class="w">    </span><span class="sd">"""Splits dataset train and test subsets based on a threshold in time.</span>
 
 <span class="sd">    Attributes:</span>
 <span class="sd">        timeSplit(float): time point after which sample to test set</span>
 <span class="sd">        timeCol (str): name of the column within the dataframe with timepoints</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">timesplit</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">],</span>
         <span class="n">timeprop</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
         <span class="n">data_set</span><span class="p">:</span> <span class="n">QSPRDataSet</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Initialize a TemporalSplit object.</span>
+<span class="w">        </span><span class="sd">"""Initialize a TemporalSplit object.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            timesplit (float | list[float]):</span>
@@ -401,7 +401,7 @@
 <span class="sd">                name of the column within the dataset with timepoints</span>
 <span class="sd">            dataset (QSPRDataSet):</span>
 <span class="sd">                dataset that this splitter will be acting on</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">data_set</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">timeSplit</span> <span class="o">=</span> <span class="n">timesplit</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">timeProp</span> <span class="o">=</span> <span class="n">timeprop</span>
@@ -409,7 +409,7 @@
 <div class="viewcode-block" id="TemporalSplit.split">
 <a class="viewcode-back" href="../../../../api/qsprpred.data.sampling.html#qsprpred.data.TemporalSplit.split">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">split</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Split single-task dataset based on a time threshold.</span>
+<span class="w">        </span><span class="sd">"""Split single-task dataset based on a time threshold.</span>
 <span class="sd">        </span>
 <span class="sd">        Args:</span>
 <span class="sd">            X (np.ndarray | pd.DataFrame): the input data matrix</span>
@@ -419,9 +419,9 @@
 <span class="sd">            an generator over the generated subsets represented as a tuple of</span>
 <span class="sd">            (train_indices, test_indices) where the indices are the row indices of the</span>
 <span class="sd">            input data matrix</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">hasDataSet</span><span class="p">,</span> <span class="p">(</span>
-            <span class="s2">&quot;No dataset attached to this splitter, set dataset with setDataSet()&quot;</span>
+            <span class="s2">"No dataset attached to this splitter, set dataset with setDataSet()"</span>
         <span class="p">)</span>
 
         <span class="n">timesplits</span> <span class="o">=</span> <span class="p">(</span>
@@ -437,9 +437,9 @@
 
             <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">task_names</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
                 <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span>
-                    <span class="s2">&quot;The TemporalSplit is not recommended for multitask &quot;</span>
-                    <span class="s2">&quot;or PCM datasets might lead to very unbalanced subsets &quot;</span>
-                    <span class="s2">&quot;for some tasks&quot;</span>
+                    <span class="s2">"The TemporalSplit is not recommended for multitask "</span>
+                    <span class="s2">"or PCM datasets might lead to very unbalanced subsets "</span>
+                    <span class="s2">"for some tasks"</span>
                 <span class="p">)</span>
 
             <span class="c1"># make indices numeric</span>
@@ -452,9 +452,9 @@
             <span class="c1"># Check if there are any test samples for each task</span>
             <span class="k">for</span> <span class="n">task</span> <span class="ow">in</span> <span class="n">task_names</span><span class="p">:</span>
                 <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">y_copy</span><span class="p">[</span><span class="n">task</span><span class="p">][</span><span class="n">mask</span><span class="p">])</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
-                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;No test samples found for task </span><span class="si">{</span><span class="n">task</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"No test samples found for task </span><span class="si">{</span><span class="n">task</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
                 <span class="k">elif</span> <span class="nb">len</span><span class="p">(</span><span class="n">y_copy</span><span class="p">[</span><span class="n">task</span><span class="p">][</span><span class="o">~</span><span class="n">mask</span><span class="p">])</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
-                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;No train samples found for task </span><span class="si">{</span><span class="n">task</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"No train samples found for task </span><span class="si">{</span><span class="n">task</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
             <span class="n">train</span> <span class="o">=</span> <span class="n">indices</span><span class="p">[</span><span class="o">~</span><span class="n">mask</span><span class="p">]</span>
 
@@ -466,7 +466,7 @@
 <div class="viewcode-block" id="GBMTDataSplit">
 <a class="viewcode-back" href="../../../../api/qsprpred.data.sampling.html#qsprpred.data.GBMTDataSplit">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">GBMTDataSplit</span><span class="p">(</span><span class="n">DataSplit</span><span class="p">,</span> <span class="n">DataSetDependent</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Splits dataset into balanced train and test subsets</span>
+<span class="w">    </span><span class="sd">"""Splits dataset into balanced train and test subsets</span>
 <span class="sd">    based on an initial clustering algorithm. If `nFolds` is specified,</span>
 <span class="sd">    the determined clusters will be split into `nFolds` groups of approximately</span>
 <span class="sd">    equal size, and the splits will be generated by leaving out one group at a time.</span>
@@ -487,7 +487,7 @@
 <span class="sd">            ignored if `nFolds` &gt; 1</span>
 <span class="sd">        splitKwargs (dict):</span>
 <span class="sd">            additional arguments to be passed to the GloballyBalancedSplit</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">clustering</span><span class="p">:</span> <span class="n">MoleculeClusters</span> <span class="o">=</span> <span class="n">FPSimilarityMaxMinClusters</span><span class="p">(),</span>
@@ -497,7 +497,7 @@
         <span class="n">data_set</span><span class="p">:</span> <span class="n">QSPRDataSet</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="o">**</span><span class="n">split_kwargs</span><span class="p">,</span>
     <span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Initialize a GBMTDataSplit object.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Initialize a GBMTDataSplit object."""</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">data_set</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">testFraction</span> <span class="o">=</span> <span class="n">test_fraction</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">customTestList</span> <span class="o">=</span> <span class="n">custom_test_list</span>
@@ -513,7 +513,7 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">split</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span> <span class="n">X</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span> <span class="n">y</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span> <span class="o">|</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">],</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]]]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Split dataset into balanced train and test subsets</span>
+<span class="w">        </span><span class="sd">"""Split dataset into balanced train and test subsets</span>
 <span class="sd">        based on an initial clustering algorithm.</span>
 
 <span class="sd">        Args:</span>
@@ -524,22 +524,22 @@
 <span class="sd">            an generator over the generated subsets represented as a tuple of</span>
 <span class="sd">            (train_indices, test_indices) where the indices are the row indices of the</span>
 <span class="sd">            input data matrix</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">hasDataSet</span><span class="p">,</span> <span class="p">(</span>
-            <span class="s2">&quot;No dataset attached to this splitter, set dataset with setDataSet()&quot;</span>
+            <span class="s2">"No dataset attached to this splitter, set dataset with setDataSet()"</span>
         <span class="p">)</span>
         <span class="c1"># if we are on Windows, raise an error</span>
-        <span class="k">if</span> <span class="n">platform</span><span class="o">.</span><span class="n">system</span><span class="p">()</span> <span class="o">==</span> <span class="s2">&quot;Windows&quot;</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">platform</span><span class="o">.</span><span class="n">system</span><span class="p">()</span> <span class="o">==</span> <span class="s2">"Windows"</span><span class="p">:</span>
             <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span>
-                <span class="s2">&quot;The GBMTDataSplit currently has a problem on Windows:&quot;</span>
-                <span class="s2">&quot;https://github.com/coin-or/pulp/issues/671 and might hang up...&quot;</span>
+                <span class="s2">"The GBMTDataSplit currently has a problem on Windows:"</span>
+                <span class="s2">"https://github.com/coin-or/pulp/issues/671 and might hang up..."</span>
             <span class="p">)</span>
         <span class="c1"># Get dataset, dataframe and tasks</span>
         <span class="n">y_index</span> <span class="o">=</span> <span class="n">y</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
         <span class="n">smiles</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">dataSet</span><span class="o">.</span><span class="n">getDF</span><span class="p">()[</span><span class="bp">self</span><span class="o">.</span><span class="n">dataSet</span><span class="o">.</span><span class="n">smilesProp</span><span class="p">][</span><span class="n">y_index</span><span class="p">]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
         <span class="n">y</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">inplace</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="c1"># need numeric index splits</span>
         <span class="n">task_names</span> <span class="o">=</span> <span class="n">y</span><span class="o">.</span><span class="n">columns</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">)</span> <span class="k">else</span> <span class="p">[</span><span class="n">y</span><span class="o">.</span><span class="n">name</span><span class="p">]</span>
-        <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">task_names</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">&quot;No target properties found.&quot;</span>
+        <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">task_names</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"No target properties found."</span>
         <span class="c1"># Get clusters</span>
         <span class="n">clusters</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">clustering</span><span class="o">.</span><span class="n">getClusters</span><span class="p">(</span><span class="n">smiles</span><span class="o">.</span><span class="n">to_list</span><span class="p">())</span>
         <span class="c1"># Pre-assign smiles of custom_test_list to test set</span>
@@ -549,7 +549,7 @@
                 <span class="k">for</span> <span class="n">qspridx</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">customTestList</span>
             <span class="p">}</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">customTestList</span> <span class="k">else</span> <span class="kc">None</span>
         <span class="p">)</span>
-        <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Split arguments: </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">splitKwargs</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Split arguments: </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">splitKwargs</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
         <span class="c1"># Split dataset</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">nFolds</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
             <span class="n">sizes</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">testFraction</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">testFraction</span><span class="p">]</span>
@@ -563,24 +563,24 @@
             <span class="o">**</span><span class="bp">self</span><span class="o">.</span><span class="n">splitKwargs</span><span class="p">,</span>
         <span class="p">)</span>
         <span class="n">y_copy</span> <span class="o">=</span> <span class="n">y</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
-        <span class="n">y_copy</span><span class="p">[</span><span class="s2">&quot;SMILES&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">smiles</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="n">y_copy</span><span class="p">[</span><span class="s2">"SMILES"</span><span class="p">]</span> <span class="o">=</span> <span class="n">smiles</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 
         <span class="n">y_split</span> <span class="o">=</span> <span class="n">splitter</span><span class="p">(</span>
             <span class="n">y_copy</span><span class="p">,</span>
-            <span class="s2">&quot;SMILES&quot;</span><span class="p">,</span>
+            <span class="s2">"SMILES"</span><span class="p">,</span>
             <span class="n">task_names</span><span class="p">,</span>
             <span class="n">preassigned_smiles</span><span class="o">=</span><span class="n">preassigned_smiles</span><span class="p">,</span>
         <span class="p">)</span>
         <span class="c1"># Get indices</span>
-        <span class="k">for</span> <span class="n">split</span> <span class="ow">in</span> <span class="p">(</span><span class="n">y_split</span><span class="p">[</span><span class="s2">&quot;Split&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">unique</span><span class="p">()</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">nFolds</span> <span class="o">&gt;</span> <span class="mi">1</span> <span class="k">else</span> <span class="p">[</span>
+        <span class="k">for</span> <span class="n">split</span> <span class="ow">in</span> <span class="p">(</span><span class="n">y_split</span><span class="p">[</span><span class="s2">"Split"</span><span class="p">]</span><span class="o">.</span><span class="n">unique</span><span class="p">()</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">nFolds</span> <span class="o">&gt;</span> <span class="mi">1</span> <span class="k">else</span> <span class="p">[</span>
             <span class="mi">1</span><span class="p">,</span>
         <span class="p">]):</span>
             <span class="n">split</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">split</span><span class="p">)</span>
-            <span class="n">test_indices</span> <span class="o">=</span> <span class="n">y_split</span><span class="p">[</span><span class="n">y_split</span><span class="p">[</span><span class="s2">&quot;Split&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="n">split</span><span class="p">]</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">values</span>
-            <span class="n">train_indices</span> <span class="o">=</span> <span class="n">y_split</span><span class="p">[</span><span class="n">y_split</span><span class="p">[</span><span class="s2">&quot;Split&quot;</span><span class="p">]</span> <span class="o">!=</span> <span class="n">split</span><span class="p">]</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">values</span>
+            <span class="n">test_indices</span> <span class="o">=</span> <span class="n">y_split</span><span class="p">[</span><span class="n">y_split</span><span class="p">[</span><span class="s2">"Split"</span><span class="p">]</span> <span class="o">==</span> <span class="n">split</span><span class="p">]</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">values</span>
+            <span class="n">train_indices</span> <span class="o">=</span> <span class="n">y_split</span><span class="p">[</span><span class="n">y_split</span><span class="p">[</span><span class="s2">"Split"</span><span class="p">]</span> <span class="o">!=</span> <span class="n">split</span><span class="p">]</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">values</span>
             <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">train_indices</span><span class="p">)</span> <span class="o">+</span> <span class="nb">len</span><span class="p">(</span><span class="n">test_indices</span><span class="p">)</span> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span>
                 <span class="n">y</span>
-            <span class="p">),</span> <span class="s2">&quot;Not all samples were assigned to a split&quot;</span>
+            <span class="p">),</span> <span class="s2">"Not all samples were assigned to a split"</span>
             <span class="c1"># Reset index back to QSPRID</span>
             <span class="n">y</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="n">y_index</span><span class="p">,</span> <span class="n">inplace</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">drop</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
             <span class="k">yield</span> <span class="n">train_indices</span><span class="p">,</span> <span class="n">test_indices</span></div>
@@ -591,7 +591,7 @@
 <div class="viewcode-block" id="GBMTRandomSplit">
 <a class="viewcode-back" href="../../../../api/qsprpred.data.sampling.html#qsprpred.data.GBMTRandomSplit">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">GBMTRandomSplit</span><span class="p">(</span><span class="n">GBMTDataSplit</span><span class="p">,</span> <span class="n">Randomized</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Splits dataset into balanced random train and test subsets.</span>
 
 <span class="sd">    Attributes:</span>
@@ -601,7 +601,7 @@
 <span class="sd">            list of molecule indexes to force in test set</span>
 <span class="sd">        split_kwargs (dict):</span>
 <span class="sd">            additional arguments to be passed to the GloballyBalancedSplit</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">test_fraction</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.1</span><span class="p">,</span>
@@ -613,7 +613,7 @@
         <span class="o">**</span><span class="n">split_kwargs</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="k">if</span> <span class="n">seed</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;No random state supplied&quot;</span><span class="p">)</span>
+            <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"No random state supplied"</span><span class="p">)</span>
 
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span>
             <span class="n">RandomClusters</span><span class="p">(</span><span class="n">seed</span><span class="p">,</span> <span class="n">n_initial_clusters</span><span class="p">),</span>
@@ -647,7 +647,7 @@
 <div class="viewcode-block" id="ScaffoldSplit">
 <a class="viewcode-back" href="../../../../api/qsprpred.data.sampling.html#qsprpred.data.ScaffoldSplit">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">ScaffoldSplit</span><span class="p">(</span><span class="n">GBMTDataSplit</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Splits dataset into balanced train and test subsets based on molecular scaffolds.</span>
 
 <span class="sd">    Attributes:</span>
@@ -657,7 +657,7 @@
 <span class="sd">            list of molecule indexes to force in test set</span>
 <span class="sd">        split_kwargs (dict):</span>
 <span class="sd">            additional arguments to be passed to the GloballyBalancedSplit</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">scaffold</span><span class="p">:</span> <span class="n">Scaffold</span> <span class="o">=</span> <span class="n">BemisMurckoRDKit</span><span class="p">(),</span>
@@ -681,7 +681,7 @@
 <div class="viewcode-block" id="ClusterSplit">
 <a class="viewcode-back" href="../../../../api/qsprpred.data.sampling.html#qsprpred.data.ClusterSplit">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">ClusterSplit</span><span class="p">(</span><span class="n">GBMTDataSplit</span><span class="p">,</span> <span class="n">Randomized</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Splits dataset into balanced train and test subsets based on clusters of similar</span>
+<span class="w">    </span><span class="sd">"""Splits dataset into balanced train and test subsets based on clusters of similar</span>
 <span class="sd">    molecules.</span>
 
 <span class="sd">    Attributes:</span>
@@ -693,7 +693,7 @@
 <span class="sd">            Random state to use for shuffling and other random operations.</span>
 <span class="sd">        split_kwargs (dict):</span>
 <span class="sd">            additional arguments to be passed to the GloballyBalancedSplit</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">test_fraction</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.1</span><span class="p">,</span>
@@ -706,9 +706,9 @@
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="k">if</span> <span class="n">seed</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span>
-                <span class="s2">&quot;No random state supplied, &quot;</span>
-                <span class="s2">&quot;and could not find random state on the dataset.&quot;</span>
-                <span class="s2">&quot;Random seed will be set randomly.&quot;</span>
+                <span class="s2">"No random state supplied, "</span>
+                <span class="s2">"and could not find random state on the dataset."</span>
+                <span class="s2">"Random seed will be set randomly."</span>
             <span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">clustering</span> <span class="o">=</span> <span class="p">(</span>
             <span class="n">clustering</span>
@@ -733,7 +733,7 @@
     <span class="nd">@randomState</span><span class="o">.</span><span class="n">setter</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">randomState</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">seed</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span><span class="p">):</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_seed</span> <span class="o">=</span> <span class="n">seed</span>
-        <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">clustering</span><span class="p">,</span> <span class="s2">&quot;seed&quot;</span><span class="p">):</span>
+        <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">clustering</span><span class="p">,</span> <span class="s2">"seed"</span><span class="p">):</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">clustering</span><span class="o">.</span><span class="n">seed</span> <span class="o">=</span> <span class="n">seed</span></div>
 
 </pre></div>

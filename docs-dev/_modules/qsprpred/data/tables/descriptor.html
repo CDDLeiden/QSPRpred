@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>qsprpred.data.tables.descriptor &mdash; QSPRpred 4.0.0a3.dev45+gdda37a341 documentation</title>
+  <title>qsprpred.data.tables.descriptor &mdash; QSPRpred 4.0.0a4.dev11+g21e769c4b documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=19f00094" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=95c83b7e" />
@@ -16,7 +16,7 @@
   
         <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
         <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-        <script src="../../../../_static/documentation_options.js?v=62314bab"></script>
+        <script src="../../../../_static/documentation_options.js?v=93e96b13"></script>
         <script src="../../../../_static/doctools.js?v=9a2dae69"></script>
         <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
         <script>
@@ -53,7 +53,7 @@
             QSPRpred
           </a>
               <div class="version">
-                v4.0.0a3.dev45+gdda37a341
+                v4.0.0a4.dev11+g21e769c4b
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
@@ -107,29 +107,29 @@
 <div class="viewcode-block" id="DescriptorTable">
 <a class="viewcode-back" href="../../../../api/qsprpred.data.tables.html#qsprpred.data.tables.descriptor.DescriptorTable">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">DescriptorTable</span><span class="p">(</span><span class="n">PandasDataTable</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Pandas table that holds descriptor data for modelling and other analyses.</span>
+<span class="w">    </span><span class="sd">"""Pandas table that holds descriptor data for modelling and other analyses.</span>
 
 <span class="sd">    Attributes:</span>
 <span class="sd">        calculator (DescriptorSet):</span>
 <span class="sd">            `DescriptorSet` used for descriptor calculation.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
             <span class="bp">self</span><span class="p">,</span>
             <span class="n">calculator</span><span class="p">:</span> <span class="n">DescriptorSet</span><span class="p">,</span>
             <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
             <span class="n">df</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-            <span class="n">store_dir</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;.&quot;</span><span class="p">,</span>
+            <span class="n">store_dir</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"."</span><span class="p">,</span>
             <span class="n">overwrite</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
             <span class="n">index_cols</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
             <span class="n">n_jobs</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
             <span class="n">chunk_size</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
             <span class="n">autoindex_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
             <span class="n">random_state</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-            <span class="n">store_format</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;pkl&quot;</span><span class="p">,</span>
+            <span class="n">store_format</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"pkl"</span><span class="p">,</span>
             <span class="n">parallel_generator</span><span class="p">:</span> <span class="n">ParallelGenerator</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Initialize a `DescriptorTable` object.</span>
+<span class="w">        </span><span class="sd">"""Initialize a `DescriptorTable` object.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            calculator (DescriptorSet):</span>
@@ -140,7 +140,7 @@
 <span class="sd">                data frame containing the descriptors. If you provide a</span>
 <span class="sd">                dataframe for a dataset that already exists on disk,</span>
 <span class="sd">                the dataframe from disk will override the supplied data</span>
-<span class="sd">                frame. Set &#39;overwrite&#39; to `True` to override</span>
+<span class="sd">                frame. Set 'overwrite' to `True` to override</span>
 <span class="sd">                the data frame on disk.</span>
 <span class="sd">            store_dir (str):</span>
 <span class="sd">                Directory to store the dataset files. Defaults to the</span>
@@ -161,11 +161,11 @@
 <span class="sd">            random_state (int):</span>
 <span class="sd">                Random state to use for shuffling and other random ops.</span>
 <span class="sd">            store_format (str):</span>
-<span class="sd">                Format to use for storing the data (&#39;pkl&#39; or &#39;csv&#39;).</span>
+<span class="sd">                Format to use for storing the data ('pkl' or 'csv').</span>
 <span class="sd">            parallel_generator (ParallelGenerator):</span>
 <span class="sd">                Generator to use for parallel processing. If None, a new</span>
 <span class="sd">                generator will be created.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span>
             <span class="n">name</span><span class="p">,</span>
             <span class="n">df</span><span class="p">,</span>
@@ -190,8 +190,8 @@
             <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
             <span class="n">path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
             <span class="n">ignore_missing</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
-    <span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">&quot;DescriptorTable&quot;</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Get a subset of the descriptor table.</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">"DescriptorTable"</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Get a subset of the descriptor table.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            properties (list): List of properties to include in the subset.</span>
@@ -202,7 +202,7 @@
 
 <span class="sd">        Returns:</span>
 <span class="sd">            DescriptorTable: The subset of the descriptor table.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">pd_data</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">getSubset</span><span class="p">(</span><span class="n">properties</span><span class="p">,</span> <span class="n">ids</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="n">ignore_missing</span><span class="p">)</span>
         <span class="n">pd_data</span><span class="o">.</span><span class="n">calculator</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">calculator</span>
         <span class="n">pd_data</span><span class="o">.</span><span class="vm">__class__</span> <span class="o">=</span> <span class="n">DescriptorTable</span>
@@ -212,21 +212,21 @@
 <div class="viewcode-block" id="DescriptorTable.getDescriptors">
 <a class="viewcode-back" href="../../../../api/qsprpred.data.tables.html#qsprpred.data.tables.descriptor.DescriptorTable.getDescriptors">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">getDescriptors</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">active_only</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Get the descriptors stored in this table.</span>
+<span class="w">        </span><span class="sd">"""Get the descriptors stored in this table.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            active_only (bool): Whether to return only active descriptors.</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            pd.DataFrame: The descriptors.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">df</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">getDescriptorNames</span><span class="p">(</span><span class="n">active_only</span><span class="o">=</span><span class="n">active_only</span><span class="p">)]</span></div>
 
 
 <div class="viewcode-block" id="DescriptorTable.getDescriptorNames">
 <a class="viewcode-back" href="../../../../api/qsprpred.data.tables.html#qsprpred.data.tables.descriptor.DescriptorTable.getDescriptorNames">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">getDescriptorNames</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">active_only</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Get the names of the descriptors in this represented by this table.</span>
+<span class="w">        </span><span class="sd">"""Get the names of the descriptors in this represented by this table.</span>
 <span class="sd">        By default, only active descriptors are returned. You can use active_only=False</span>
 <span class="sd">        to get all descriptors saved in the table.</span>
 
@@ -236,7 +236,7 @@
 
 <span class="sd">        Returns:</span>
 <span class="sd">            (list): list of descriptor names</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">if</span> <span class="n">active_only</span><span class="p">:</span>
             <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">calculator</span><span class="o">.</span><span class="n">transformToFeatureNames</span><span class="p">()</span>
         <span class="k">else</span><span class="p">:</span>
@@ -246,13 +246,13 @@
 <div class="viewcode-block" id="DescriptorTable.fillMissing">
 <a class="viewcode-back" href="../../../../api/qsprpred.data.tables.html#qsprpred.data.tables.descriptor.DescriptorTable.fillMissing">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">fillMissing</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">fill_value</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">names</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Fill missing values in the descriptor table.</span>
+<span class="w">        </span><span class="sd">"""Fill missing values in the descriptor table.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            fill_value (float): Value to fill missing values with.</span>
 <span class="sd">            names (list): List of descriptor names to fill. If `None`, all descriptors</span>
 <span class="sd">                are filled.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">columns</span> <span class="o">=</span> <span class="n">names</span> <span class="k">if</span> <span class="n">names</span> <span class="k">else</span> <span class="bp">self</span><span class="o">.</span><span class="n">getDescriptorNames</span><span class="p">()</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">df</span><span class="p">[</span><span class="n">columns</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">df</span><span class="p">[</span><span class="n">columns</span><span class="p">]</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="n">fill_value</span><span class="p">)</span></div>
 
@@ -260,7 +260,7 @@
 <div class="viewcode-block" id="DescriptorTable.keepDescriptors">
 <a class="viewcode-back" href="../../../../api/qsprpred.data.tables.html#qsprpred.data.tables.descriptor.DescriptorTable.keepDescriptors">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">keepDescriptors</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">descriptors</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Mark only the given descriptors as active in this set.</span>
+<span class="w">        </span><span class="sd">"""Mark only the given descriptors as active in this set.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            descriptors (list): list of descriptor names to keep</span>
@@ -270,12 +270,12 @@
 
 <span class="sd">        Raises:</span>
 <span class="sd">            ValueError: If any of the descriptors are not present in the table.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">all_descs</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">getDescriptorNames</span><span class="p">(</span><span class="n">active_only</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
         <span class="n">to_keep</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">all_descs</span><span class="p">)</span> <span class="o">&amp;</span> <span class="nb">set</span><span class="p">(</span><span class="n">descriptors</span><span class="p">)</span>
-        <span class="n">prefix</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">calculator</span><span class="p">)</span> <span class="o">+</span> <span class="s2">&quot;_&quot;</span>
+        <span class="n">prefix</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">calculator</span><span class="p">)</span> <span class="o">+</span> <span class="s2">"_"</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">calculator</span><span class="o">.</span><span class="n">descriptors</span> <span class="o">=</span> <span class="p">[</span>
-            <span class="n">x</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">prefix</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>  <span class="c1"># remove prefix</span>
+            <span class="n">x</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">prefix</span><span class="p">,</span> <span class="s2">""</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>  <span class="c1"># remove prefix</span>
             <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">calculator</span><span class="o">.</span><span class="n">transformToFeatureNames</span><span class="p">()</span> <span class="k">if</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">to_keep</span>
         <span class="p">]</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">getDescriptorNames</span><span class="p">()</span></div>
@@ -284,15 +284,15 @@
 <div class="viewcode-block" id="DescriptorTable.restoreDescriptors">
 <a class="viewcode-back" href="../../../../api/qsprpred.data.tables.html#qsprpred.data.tables.descriptor.DescriptorTable.restoreDescriptors">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">restoreDescriptors</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Restore all descriptors to active in this set.</span>
+<span class="w">        </span><span class="sd">"""Restore all descriptors to active in this set.</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            list[str]: list of all active descriptor names</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">all_descs</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">getDescriptorNames</span><span class="p">(</span><span class="n">active_only</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-        <span class="n">prefix</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">calculator</span><span class="p">)</span> <span class="o">+</span> <span class="s2">&quot;_&quot;</span>
+        <span class="n">prefix</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">calculator</span><span class="p">)</span> <span class="o">+</span> <span class="s2">"_"</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">calculator</span><span class="o">.</span><span class="n">descriptors</span> <span class="o">=</span> <span class="p">[</span>
-            <span class="n">x</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">prefix</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">all_descs</span>  <span class="c1"># remove prefix</span>
+            <span class="n">x</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">prefix</span><span class="p">,</span> <span class="s2">""</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">all_descs</span>  <span class="c1"># remove prefix</span>
         <span class="p">]</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">getDescriptorNames</span><span class="p">()</span></div>
 </div>
