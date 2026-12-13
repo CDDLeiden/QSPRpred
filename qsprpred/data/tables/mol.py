@@ -431,7 +431,7 @@ class MoleculeTable(MoleculeDataSet, Parallelizable):
         scaffolds = self.getScaffolds(include_mols=False)
         for scaffold in scaffolds.columns:
             scaffolds = self.getDF()[scaffold]
-            counts = pd.value_counts(scaffolds)
+            counts = scaffolds.value_counts()
             mask = counts.lt(mols_per_group)
             name = f"ScaffoldGroup_{scaffold}_{mols_per_group}"
             groups = np.where(
